@@ -8087,6 +8087,14 @@ routeInfoText = function () {
 
   pickCard = window.v431PickCard;
 
+  /* wild 池已并入常规池（品质表走 reg）→ 卡包 pool 标记同步归一到 reg，
+     否则「未开卡」里会出现卡背界面找不到的 wild 包。site（异象卡包）独立处理。 */
+  var _stashUnopened431 = stashUnopened;
+  stashUnopened = function (cid, pool) { return _stashUnopened431(cid, pool === 'wild' ? 'reg' : pool); };
+  var _storeLoot431 = storeLoot;
+  storeLoot = function (cid, pool) { return _storeLoot431(cid, pool === 'wild' ? 'reg' : pool); };
+  if (POOL_NAME && !POOL_NAME.site) POOL_NAME.site = '异象';
+
   /* ===================== B. 怪物 → 卡池映射 ===================== */
 
   var V431_ELITE_KEYS = ['brute', 'pangshi', 'patrol', 'tide', 'boss', 'mechlord', 'abyss',
@@ -8315,10 +8323,12 @@ routeInfoText = function () {
     for (var i = 0; i < V431_POOL_BACKS.length; i++) {
       var k = V431_POOL_BACKS[i][0], nm = V431_POOL_BACKS[i][1], bg = V431_POOL_BACKS[i][2], bd = V431_POOL_BACKS[i][3];
       var cnt = u[k] || 0;
+      if (k === 'reg') cnt += (u.wild || 0);   /* 旧存档里的 wild 包并入常规卡背 */
       h += '<button class="v431-back" data-act="choose-pool" data-arg="' + k + '"' + (cnt > 0 ? '' : ' disabled')
         + ' style="background:' + bg + ';border-color:' + bd + '">' + nm
         + '<small>' + (cnt > 0 ? '剩 ' + cnt + ' 张' : '已空') + '</small></button>';
     }
+    if (u.site) h += '<button class="v431-back" data-act="choose-pool" data-arg="site" style="background:linear-gradient(135deg,#3a2a55,#1a1330);border-color:#b6a3ff">异象<small>剩 ' + u.site + ' 张</small></button>';
     h += '</div><p>翻牌后收下，装备和物资入库，能力直接生效。每抽 1 张，收下后可再选下一张卡背。</p>';
     return { title: '安全屋 · 开卡', body: h, actions: btn('稍后再开', 'choose-cancel') };
   };
@@ -8328,7 +8338,9 @@ routeInfoText = function () {
     var packs = packList();
     for (var i = 0; i < packs.length; i++) {
       var p = packs[i];
-      if (p.cards && p.cards.length && packKind(p) === pool) {
+      var pk = packKind(p);
+      var hit = (pk === pool) || (pool === 'reg' && pk === 'wild');
+      if (p.cards && p.cards.length && hit) {
         var it = p.cards.shift();
         OPEN_CHOICE = false;
         OPEN = { cid: it.cid, pool: it.pool, flipped: false, pack: p };
