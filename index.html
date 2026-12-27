@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>末世开卡生存 · 围城十五日 | v4.3.1-DeepSeek</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>明日将至 | v4.3.1-DeepSeek</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -270,7 +270,6 @@ const CARDS = {
   'G-13':{lvl:1,name:'双管猎枪',form:'equip',sub:'weapon',wt:'long',size:[4,1],dmg:20,sc:17,mag:2,tr:{extra:{p:35,kind:'stagger'}},trText:'重型：普攻耗 17 体；震慑 35% 目标下次命中 ×0.6'},
   'G-15':{lvl:1,name:'左轮手枪',form:'equip',sub:'weapon',wt:'pistol',size:[1,2],dmg:19,sc:14,mag:6,tr:{crit:{p:18,m:1.6}},trText:'暴击：18% 概率 ×1.6'},
   'G-16':{lvl:1,name:'冲锋枪',form:'equip',sub:'weapon',wt:'pistol',size:[3,1],dmg:16,sc:13,mag:8,tr:{extra:{p:25,m:0.5,kind:'burst'}},trText:'连发：命中后 25% 补一枪 ×0.5（再耗 1 弹）'},
-  'G-17':{lvl:1,name:'复合弓',form:'equip',sub:'weapon',wt:'bow',size:[3,2],dmg:12,sc:13,tr:{hit:10},trText:'精准：命中 +10%（不耗子弹）'},
   'G-18':{lvl:1,name:'战术背心',form:'equip',sub:'armor',armor:3,size:[1,1]},
   /* ---- 绿 · 底牌 ---- */
   'G-05':{lvl:1,name:'烟雾弹',form:'zc',zc:'smoke',desc:'强制脱战一次'},
@@ -290,7 +289,7 @@ const CARDS = {
   'B-02':{lvl:2,name:'防弹背心',form:'equip',sub:'armor',armor:4,size:[1,1]},
   'B-10':{lvl:2,name:'战术砍刀',form:'equip',sub:'weapon',wt:'melee',size:[3,1],dmg:15,sc:15,tr:{crit:{p:25,m:1.7}},trText:'暴击：25% 概率 ×1.7'},
   'B-11':{lvl:2,name:'防暴斧',form:'equip',sub:'weapon',wt:'melee',size:[5,2],dmg:16,sc:18,tr:{extra:{p:25,kind:'stun'}},trText:'重型：普攻耗 18 体；震晕 25% 使目标眩晕 1 回合'},
-  'B-12':{lvl:2,name:'战术步枪',form:'equip',sub:'weapon',wt:'long',size:[5,2],dmg:25,sc:15,mag:10,tr:{extra:{p:30,m:0.5,kind:'burst'}},trText:'连发：命中后 30% 补一枪 ×0.5（再耗 1 弹）'},
+  'B-12':{lvl:2,name:'战术步枪',form:'equip',sub:'weapon',wt:'long',size:[5,2],dmg:25,sc:15,mag:10,tr:{pierce:1},trText:'破甲：命中时无视目标护甲'},
   'B-13':{lvl:2,name:'狙击步枪',form:'equip',sub:'weapon',wt:'long',size:[5,2],dmg:29,sc:19,mag:4,tr:{hit:15},trText:'重型：普攻耗 19 体；精准命中 +15%'},
   'B-14':{lvl:2,name:'战术弩',form:'equip',sub:'weapon',wt:'bow',size:[3,1],dmg:15,sc:13,tr:{hit:15},trText:'精准：命中 +15%（不耗子弹）'},
   'B-15':{lvl:2,name:'重型防弹衣',form:'equip',sub:'armor',armor:5,size:[1,2]},
@@ -498,7 +497,7 @@ const MOBS = {
   patrol :{key:'patrol', name:'巡逻队（2 人）', hp:34, atk:7, hit:78, agi:5, heavy:2.0, chargeP:0.20, pounceP:0.15, comboP:0.35, normal:'压制射击'},
   
   runner :{key:'runner', name:'疾行者', hp:16, atk:6, hit:82, agi:9, heavy:2.0, chargeP:0.05, pounceP:0.30, comboP:0.35, first:true, normal:'扑咬'},
-  brute  :{key:'brute',  name:'铁甲尸', hp:50, atk:8, hit:70, agi:2, heavy:2.2, chargeP:0.30, pounceP:0.05, comboP:0.10, armor:3, normal:'铁拳'},
+  brute  :{key:'brute',  name:'铁甲尸', hp:42, atk:8, hit:70, agi:2, heavy:2.2, chargeP:0.30, pounceP:0.05, comboP:0.10, armor:3, normal:'铁拳'},
   /* v3.0 二阶段怪物（第 15 天潮汐后混入遭遇） */
   shigu  :{key:'shigu',  name:'蚀骨者', hp:32, atk:8, hit:76, agi:4, heavy:2.0, chargeP:0.22, pounceP:0.18, comboP:0.18, armor:2, normal:'腐蚀爪'},
   aoyue  :{key:'aoyue',  name:'嚎月兽', hp:28, atk:8, hit:80, agi:7, heavy:2.2, chargeP:0.10, pounceP:0.26, comboP:0.30, first:true, normal:'撕裂'},
@@ -958,7 +957,7 @@ function starveTick(){
     if(dmg > 0 && st.hp > 0){
       const b = st.hp; st.hp = st.hp - dmg;
       addLog(`重度饥饿：−${b - st.hp} 血（剩 ${Math.max(0, st.hp)}）`, 'log-hi');
-      if(st.hp <= 0){ die(); return; }
+      if(st.hp <= 0){ st.__deathSrc='饿死'; die(); return; }
     }
     return;
   }
@@ -1373,10 +1372,10 @@ function applyCard(id){
     return;
   }
   if(c.form==='skill'){
-    /* v2.32：技能卡 = 技能书，进仓库；回家在「整备 → 能力」里选学什么 / 遗忘 / 研习 */
+    /* v2.32：技能卡 = 技能书，进仓库；回家在「整备 → 技能」里选学什么 / 遗忘 / 研习 */
     st.ware.skills = st.ware.skills || {};
     st.ware.skills[id] = (st.ware.skills[id] || 0) + 1;
-    addLog(`获得 ${tag} ${c.name}（技能书）—— 进仓库（整备 → 能力：学习 / 研习 / 遗忘）`, 'log-hi');
+    addLog(`获得 ${tag} ${c.name}（技能书）—— 进仓库（整备 → 技能：学习 / 研习 / 遗忘）`, 'log-hi');
     return;
   }
   if(c.form==='equip'){
@@ -1484,7 +1483,7 @@ function wildNight(){
     const d = ri(_pN.nightAmbushMin, _pN.nightAmbushMax);
     st.hp = _pN.nightAmbushLethal ? st.hp - d : Math.max(1, st.hp - d);
     addLog(`半夜遭到夜袭 —— 被扑了一下：−${d} 血。`);
-    if(st.hp<=0){ die(); render(); return; }
+    if(st.hp<=0){ st.__deathSrc='夜袭'; die(); render(); return; }
   }
   addLog('天亮了 —— 你在野外硬撑了一夜。');
   st.hp = Math.min(maxHp(), st.hp + 15);
@@ -1500,7 +1499,7 @@ function nextDay(){
     const d=Math.max(1,Math.round(maxHp()*_pT.tideEndurePct));
     st.hp=_pT.tideEndureLethal?st.hp-d:Math.max(1,st.hp-d);
     addLog(`🌊 潮汐在你沉睡时碾过安全屋 —— 你重伤撑到天亮（−${d} 血，未获潮汐馈赠）。`, 'log-hi');
-    if(st.hp<=0){ die(); return; }
+    if(st.hp<=0){ st.__deathSrc='被潮汐碾过（硬撑过夜）'; die(); return; }
     noteAnomaly(`第 ${cycle()} 轮潮汐：硬撑过夜，未获馈赠`);
   }
   st.day++;
@@ -1635,7 +1634,7 @@ function move(q,r){
     let p = ENC_RATE[nh.zone] !== undefined ? ENC_RATE[nh.zone] : 0.08;   
     if(isBloodMoon()) p *= 2;   
     if(cycleDay()>=11 && cycleDay()<=14) p *= 1.15;   /* v3.0 灾变预兆：第 11–14 天遇怪率 +15% */
-    if(Math.random() < p){
+    if(!v431PityBlock() && Math.random() < p){   /* 遭遇保底：4h 静默期内不刷随机怪 */
       addLog('路上撞见一只怪！');
       startEncounter(pickMob(nh.zone), nh.zone);
       return render();
@@ -1644,7 +1643,7 @@ function move(q,r){
   /* 门况文案 / 虚掩遭遇 */
   if(isCity(nh)){
     if(cell && cell.door==='ajar'){
-      if(ajarFight && !safe){
+      if(!v431PityBlock() && ajarFight && !safe){   /* 遭遇保底 */
         addLog('门虚掩着 —— 推门进去，屋里有动静。');
         startEncounter(pickMob(nh.zone), nh.zone);
         return render();
@@ -1685,13 +1684,14 @@ function searchSec(){
   if(st.well && st.well.left>0 && Math.random()<0.25){ n += 1; tags.push('精神饱满 +1'); }
   if(st.luck>0){ n += 1; tags.push('幸运 双搜 +1'); }
   if(hasRelic('luck')){ n += 1; tags.push('命运之骰 双搜 +1'); }
+  if(typeof window.v431EarlyEliteCap==='function') n = window.v431EarlyEliteCap('elite', n);
   let lost = 0;
   for(let i=0;i<n;i++){ if(!stashUnopened(pickCard('elite', null, hx.zone), 'elite')) lost++; }
   noticeLoot(n,lost,'elite');
   addLog(`搜暗房 1 小时：翻到 ${n} 张未开卡（精英池${tags.length?' · '+tags.join(' · '):''}）。`+(lost?`卡包放不下 —— ${lost} 张没带走。`:''));
   trySpecialDrop('search'); maybeAlloyFrom('search');
   if(tick(1)) return render();
-  if(!PATROL && distHome()>1 && Math.random()<0.10){
+  if(!PATROL && !v431PityBlock() && distHome()>1 && Math.random()<0.10){   /* 遭遇保底 */
     addLog('暗房里也有东西动了 ——');
     startEncounter(pickMob(hx.zone), hx.zone);
   }
@@ -1720,6 +1720,7 @@ function search(){
   if(st.luck>0){ n += 1; tags.push('幸运 双搜 +1'); }
   if(hasRelic('luck')){ n += 1; tags.push('命运之骰 双搜 +1'); }
   const pool = cell.pool || 'reg';
+  if(typeof window.v431EarlyEliteCap==='function') n = window.v431EarlyEliteCap(pool, n);
   let lost = 0;
   for(let i=0;i<n;i++){ if(!stashUnopened(pickCard(pool, hx.lm, hx.zone), pool)) lost++; }
   addLog(`搜索 1 小时：翻到 ${n} 张未开卡（${POOL_NAME[pool]}池${tags.length?' · '+tags.join(' · '):''}）。`+(lost?`卡包放不下 —— ${lost} 张没带走（胸挂/背包没空位）。`:''));
@@ -1727,7 +1728,7 @@ function search(){
   noticeLoot(n,lost,pool,cell.secFound?'发现暗房！':'');   
   trySpecialDrop('search'); maybeAlloyFrom('search');
   if(tick(1)) return render();
-  if(!PATROL && distHome()>1 && Math.random()<0.10){
+  if(!PATROL && !v431PityBlock() && distHome()>1 && Math.random()<0.10){   /* 遭遇保底 */
     addLog('搜到一半，有东西动了 ——');
     startEncounter(pickMob(hx.zone), hx.zone);
   }
@@ -1807,7 +1808,7 @@ function smashDoor(){
   cell.opened = true;
   addLog(`砸门 ${hrs} 小时 —— 咣咣咣（引怪 ${Math.round(alert*100)}%）。`);
   if(tick(hrs)) return render();
-  if(!PATROL && Math.random() < alert){
+  if(!PATROL && !v431PityBlock() && Math.random() < alert){   /* 遭遇保底 */
     addLog('响声引来了一只怪！');
     startEncounter(pickMob(curHex().zone), curHex().zone);
     return render();
@@ -1925,32 +1926,39 @@ function pickCorpse(){
   const cp = st.corpses.splice(i,1)[0];
   let bag = cp.bag.slice(), eq = {weapon: cp.equip.weapon, armor: cp.equip.armor};
   const r = Math.random();
-  if(r < 0.70){ addLog('尸体完整 —— 全拿回来了（已放回仓库）。', 'log-hi'); }
+  if(r < 0.70){ addLog('尸体完整 —— 全拿回来了（先装到随身，放不下的进仓库）。', 'log-hi'); }
   else {
     const lose=Math.min(ri(1,2),Math.max(0,bag.length-1));
-    bag=bag.slice(0,bag.length-lose);addLog('找回遗物，损失 '+lose+' 件。其余已放入仓库。');
+    bag=bag.slice(0,bag.length-lose);addLog('找回遗物，损失 '+lose+' 件。其余已带回（放不下的进仓库）。');
   }
+  /* v4.3.1：先带到身上（随身优先装 胸挂 → 背包 → 口袋），放不下的才回仓库 */
   for(const it of bag){
+    if(tryPlaceBag(it)) continue;
     if(it.kind==='pack'){ st.ware.packs.push(it); continue; }
     const c = CARDS[it.cid];
     if(c.form==='equip') st.ware.equips.push(it);
     else if(c.form==='zc') st.ware.zc[it.cid] = (st.ware.zc[it.cid]||0)+1;
     else deposit(it);
   }
-  if(eq.weapon) st.ware.equips.push(eq.weapon);
-  if(eq.armor) st.ware.equips.push(eq.armor);
+  for(const slot of ['weapon','armor']){
+    const it = eq[slot]; if(!it) continue;
+    const old = st.loadout.equip[slot];
+    if(old && !tryPlaceBag(old)) st.ware.equips.push(old);
+    st.loadout.equip[slot] = it;
+    addLog('自动装备 ' + (CARDS[it.cid]?CARDS[it.cid].name:'遗物') + '。');
+  }
   render();
 }
 
 /* ================= 背包格子 / 整备 ================= */
 function layoutItems(list){
-  const boxes = [
-    {key:'pocket', name:'口袋', cols:5, rows:1, cells:new Array(5).fill(null),  rule:'c1'},
-  ];
+  /* v4.3.1：随身优先装 胸挂 → 背包 → 口袋（拾取遗物时先把东西带到身上，放不下的才回仓库） */
+  const boxes = [];
   for(const slot of ['rig','pack']){
     const c=CARDS[st[slot]];if(!c)continue;
     boxes.push({key:slot==='rig'?'chest':'bag',name:c.name,cols:c.cols,rows:c.rows,cells:Array(c.cols*c.rows).fill(null),rule:slot==='rig'?'v':'any'});
   }
+  boxes.push({key:'pocket', name:'口袋', cols:5, rows:1, cells:new Array(5).fill(null),  rule:'c1'});
   const placed = []; const overflow = [];
   list.map((it,idx)=>({it,idx})).sort((a,b)=>priority(b.it)-priority(a.it)).forEach(({it,idx})=>{
     const c = CARDS[it.cid];
@@ -2041,7 +2049,7 @@ function wZcTake(cid){
   st.ware.zc[cid]--; if(!st.ware.zc[cid]) delete st.ware.zc[cid];
   renderOverlay();
 }
-/* v2.32 技能书：学习 / 研习 / 遗忘（仓库 → 整备 → 能力） */
+/* v2.32 技能书：学习 / 研习 / 遗忘（仓库 → 整备 → 技能） */
 function skLearn(id){
   const c = CARDS[id]; if(!c || c.form!=='skill') return;
   const w = st.ware.skills || (st.ware.skills = {});
@@ -2228,7 +2236,7 @@ const CYCLE_THEMES = [
 ];
 const ROUTES = {
   xiuxian:{name:'修仙', theme:'掌握世界法则', from:'山脚 / 旧书店、学校、文化建筑',
-    skill:{name:'灵气弹', desc:'被动：每回合 +2 灵力（上限 10）、命中 +4%、回合回体 +2；精神 +2。主动「灵气弹」：耗 3 灵力，造成 (8+精神×3) 点无视护甲、必中的伤害（占 1 回合）。'}},
+    skill:{name:'灵气弹', desc:'被动：命中 +4%、回合回体 +2；精神 +2。主动「灵气弹」：不耗气点，造成 (8+精神×3) 点无视护甲、必中的伤害，命中后 +1 气点；气点上限于四个阶段依次为 3/4/5/7 并跨战斗保留。第 3 阶段解锁大招「神识冲击」：消耗全部气点，每多 1 点伤害 +100%；消耗超过 3 点眩晕 1 回合、超过 5 点眩晕 2 回合。悟道：灵气弹 +1 层、神识冲击 +2 层（上限 8 层），每层使灵气技伤害提高；叠满 8 层后本场战斗一直保持，不再消耗。'}},
   yibian:{name:'血肉异变', theme:'成为更高阶的捕食者', from:'郊野、林地 / 怪物巢穴、尸群聚集区',
     skill:{name:'血肉捕食', desc:'近战伤害 +15%；每次命中获得 1 血脉（上限 10）；吸取造成伤害的 4% 回复生命；力量 +1。'}},
   jixie:{name:'机械飞升', theme:'以技术重构生命', from:'工业区、维修厂 / 车库、仓储、电力设施',
@@ -2252,7 +2260,8 @@ const UNK_CARD = {xiuxian:'UNK-X', yibian:'UNK-Y', jixie:'UNK-J'};
 function cycle(){ const d=(st&&st.day)||1; return Math.floor((d-1)/15)+1; }
 function cycleDay(){ const d=(st&&st.day)||1; return ((d-1)%15)+1; }
 function cycleTheme(){ return CYCLE_THEMES[(cycle()-1)%CYCLE_THEMES.length]; }
-function tier(){ return Math.floor((cycleDay()-1)/3) + (cycle()-1)*5; }
+/* 2026-12-27：威胁档位改为每 2 天升一档（连续天数，跨轮不回落）：day1-2 tier0 … day13-14 tier6, day15 tier7 */
+function tier(){ return Math.floor((((st&&st.day)||1)-1)/2); }
 function routeShort(){ return st.route ? ROUTES[st.route].name+'·'+ROUTE_STAGE_NAMES[st.routeStage||1] : ''; }
 /* 异常记录规则：未获得未知物品前只弹窗告知、不记录；获得之后才写入异常记录（在「未知物品」/「进化」页面可查） */
 function noteAnomaly(text){
@@ -2691,7 +2700,7 @@ function routeStrikeBonus(d){
 }
 function routeInfoText(){
   if(!st.route || !CB) return '';
-  if(st.route==='xiuxian') return `灵力 ${CB.qi}/${CB.qiMax} · 悟道 ${CB.xiuStacks||0}`;
+  if(st.route==='xiuxian') return `气点 ${CB.qi}/${CB.qiMax} · 悟道 ${CB.xiuStacks||0}`;
   if(st.route==='yibian') return `血脉 ${CB.blood||0}/10${CB.mutRage>0?` · 狂化 ${CB.mutRage} 回合`:''} · 亢奋 ${st.bloodlust||0} 层`;
   if(st.route==='jixie') return `护盾 ${CB.shield}/${CB.shieldMax} · 应急充能 ${CB.emergencyLeft||0}`;
   return '';
@@ -2716,9 +2725,9 @@ function xiuOnSkillCardCast(id){
 function routeAbilities(){
   if(!CB || st.route!=='xiuxian') return [];
   const xc = CURVE.xiuxian, xs = xStage();
-  const arr = [{id:'qi', name:'灵气弹', desc:`${xiuBoltDmg('qi')} 伤害 · 无视护甲 · 必中 · 叠悟道（本回合暴击/普攻外释放）`, cost:`${xc.boltCost} 灵力`, can:(CB.qi||0)>=xc.boltCost}];
+  const arr = [{id:'qi', name:'灵气弹', desc:`${xiuBoltDmg('qi')} 伤害 · 无视护甲 · 必中 · 叠悟道（本回合暴击/普攻外释放）`, cost:`${xc.boltCost} 气点`, can:(CB.qi||0)>=xc.boltCost}];
   if(xStage() >= 2){   /* 高阶仙法：第 3 阶解锁神识冲击（xStage>=2 即 routeStage 3） */
-    arr.push({id:'mind', name:'神识冲击', desc:`${xiuBoltDmg('mind')} 伤害 · 无视护甲 · 必中 · 眩晕打断 1 回合`, cost:`${xc.mindCost} 灵力`, can:(CB.qi||0)>=xc.mindCost});
+    arr.push({id:'mind', name:'神识冲击', desc:`${xiuBoltDmg('mind')} 伤害 · 无视护甲 · 必中 · 眩晕打断 1 回合`, cost:`${xc.mindCost} 气点`, can:(CB.qi||0)>=xc.mindCost});
   }
   return arr;
 }
@@ -2727,7 +2736,7 @@ function cRoute(id){
   const xc = CURVE.xiuxian, xs = xStage();
   const cost = id==='mind' ? xc.mindCost : xc.boltCost;
   if(id==='mind' && xStage() < 2) return toast('尚未领悟此能力');
-  if((CB.qi||0) < cost) return toast(`灵力不足（需 ${cost}）`);
+  if((CB.qi||0) < cost) return toast(`气点不足（需 ${cost}）`);
   CB.qi -= cost;
   const d = xiuBoltDmg(id);
   CB.xiuStacks = Math.min(xc.stackMax[xs], (CB.xiuStacks||0) + 1);
@@ -2739,7 +2748,7 @@ function cRoute(id){
     cLog(`神识冲击！命中：−${d} 血（无视护甲 · 眩晕打断 1 回合 · ${CB.name} 剩 ${CB.hp} · 悟道 ${CB.xiuStacks}）`);
   } else {
     if(st.routeStats) st.routeStats.bolt++;
-    cLog(`灵气弹！命中：−${d} 血（无视护甲 · ${CB.name} 剩 ${CB.hp} · 灵力 ${CB.qi}/${CB.qiMax} · 悟道 ${CB.xiuStacks}）`);
+    cLog(`灵气弹！命中：−${d} 血（无视护甲 · ${CB.name} 剩 ${CB.hp} · 气点 ${CB.qi}/${CB.qiMax} · 悟道 ${CB.xiuStacks}）`);
   }
   curveGain(CURVE_GAIN.xiuCast);
   if(CB.hp<=0){
@@ -2810,13 +2819,13 @@ function curveStageLines(rt, s){
   if(rt==='xiuxian'){
     const x = CURVE.xiuxian;
     const L = [
-      `灵力上限 ${x.qiMax[i]}、每回合回灵 +${x.qiRegen[i]}、回合额外回体 +${x.staRegen[i]}、命中 +${x.hitBonus[i]}%`,
-      `灵气弹：耗 ${x.boltCost} 灵力，造成 ${x.boltBase[i]}+精神×${x.boltMult[i]} 无视护甲必中伤害；击杀返还 ${x.killRefund[i]} 灵力`,
-      `先手爆发：战斗前 2 回合灵气类伤害 ×${x.preempt[i]}；悟道：每场灵气技释放后下次灵气技伤害 +${Math.round(x.stackPct[i]*100)}%（最多叠 ${x.stackMax[i]} 层）`,
-      `灵气护体：灵力大于 0 时受伤 −${Math.round(x.guard[i]*100)}%`,
+      `气点上限 ${x.qiMax[i]}（气点跨战斗保留）、回合额外回体 +${x.staRegen[i]}、命中 +${x.hitBonus[i]}%`,
+      `灵气弹：不耗气点，造成 ${x.boltBase[i]}+精神×${x.boltMult[i]} 无视护甲必中伤害，命中后 +1 气点`,
+      `先手爆发：战斗前 2 回合灵气类伤害 ×${x.preempt[i]}；悟道：灵气弹 +1 层、神识冲击 +2 层（上限 8 层），每层灵气技伤害 +${Math.round(x.stackPct[i]*100)}%；叠满后本场战斗一直保持、不再消耗`,
+      `灵气护体：气点大于 0 时受伤 −${Math.round(x.guard[i]*100)}%`,
       `技能成长（悟性）：每次释放技能卡额外熟练 +${x.skillProf[i]}、技能卡伤害 +${Math.round(x.skillDmg[i]*100)}%`
     ];
-    if(s>=3) L.push(`新主动「神识冲击」：耗 ${x.mindCost} 灵力，${x.mindBase[i]}+精神×${x.mindMult[i]} 伤害，必中无视护甲，眩晕打断 1 回合`);
+    if(s>=3) L.push(`新主动「神识冲击」（大招）：消耗全部气点，${x.mindBase[i]}+精神×${x.mindMult[i]} 伤害 ×气点倍率（1 点 ×1.00，每多 1 点 +100%）；必中无视护甲；消耗超过 3 点眩晕 1 回合、超过 5 点眩晕 2 回合`);
     L.push(`属性变化：${curveAttrText(rt, s)}`);
     return L;
   }
@@ -2952,7 +2961,7 @@ function evolvePanel(){
   const need = curveNextNeed(), cur = curveCurrency();
   if(need !== null){
     const condDesc = st.route==='xiuxian'
-      ? '修为通过静修（每日清晨）、战斗回合运转灵力、释放灵气技与技能卡、击杀敌人累积'
+      ? '修为通过静修（每日清晨）、战斗回合运转气点、释放灵气技与技能卡、击杀敌人累积'
       : st.route==='yibian'
         ? '基因值通过击杀敌人吸收基因（普通怪、精英怪差异）与每日代谢累积'
         : '校准值通过战斗回合交火、承受攻击、赢得战斗与每日装甲自检累积';
@@ -2991,7 +3000,7 @@ function startCombat(key, mates,jobId=-1){
   const job=contracts[jobId];
   const m = MOBS[key];
   const moon = (key !== 'patrol') && isBloodMoon();   
-  let hp0=Math.round((job?job.hp:m.hp*(1+.20*tier()))*(moon?1.5:1));
+  let hp0=Math.round((job?job.hp:m.hp*(1.84*Math.pow(1.2,tier())))*(moon?1.5:1));   /* 2026-12-27：非 job 怪 HP 每档复利 ×1.2，整体再 ×1.84（每 2 天升一档） */
   if(typeof window.v431HpOverride==='function'){const __h431=window.v431HpOverride(key,hp0); if(__h431!=null)hp0=__h431;}
   const atk0=Math.round(10*(job?job.atk:m.atk*(1+.12*tier()))*(moon?1.3:1))/10;
   CB = {key,jobId,name:job?job.title:m.name, hp:hp0, max:hp0, atk:atk0, hit:m.hit, agi:m.agi, moon,
@@ -3000,7 +3009,7 @@ function startCombat(key, mates,jobId=-1){
         dodgeLeft:2, stagger:0, staggerUsed:false, rage:1, buff: st.buffBattle || null, combo:0,
         buffs:{}, buffVal:{}, buffFresh:{}, followUsed:false,   /* v2.33：进攻增益首回合不扣层；身法参数可区分 */
         mates: mates ? mates.slice() : []};
-  routeCombatInit();   /* v3.0 路线资源（灵力 / 血脉 / 护盾） */
+  routeCombatInit();   /* v3.0 路线资源（气点 / 血脉 / 护盾） */
   if(typeof window.v431PostInit==='function')window.v431PostInit(CB);
   st.buffBattle = null;      /* 「下一场战斗」的 buff 在本场生效，打完/逃跑就没了 */
   cLog(`遭遇 ${CB.name}${moon?'（血月强化：血 +50% · 攻 +30%）':''}！`);
@@ -3044,7 +3053,7 @@ function cStartTurn(){
     else if(r < cp+pp+kp) CB.intent = 'combo';
     else CB.intent = 'atk';
   }
-  routeTurnStart();   /* v3.0 回合开始：灵力/护盾回复 · 结丹回元 · 自动炮台 */
+  routeTurnStart();   /* v3.0 回合开始：气点/护盾回复 · 结丹回元 · 自动炮台 */
   renderCombat();
 }
 
@@ -3226,7 +3235,7 @@ function strikePlan(mult, hitBonus){
   if(CB && CB.counter && CB.counter>1) d *= CB.counter;
   if(CB && CB.combo){ const cc = st.route==='yibian' ? CURVE.yibian.comboPer[yStage()] : 0.03, cm = st.route==='yibian' ? CURVE.yibian.comboCap[yStage()] : 6; d *= 1 + Math.min(cm, CB.combo) * cc; }   
   if(CB && CB.buffs && CB.buffs.roar>0) d *= 1 + (((CB.buffVal && CB.buffVal.roar) || 30) / 100);   /* v2.32 怒吼增伤 */
-  if(CB && MOBS[CB.key].armor) d -= MOBS[CB.key].armor;   
+  if(CB && MOBS[CB.key].armor && !(tr && tr.pierce)) d -= MOBS[CB.key].armor;   /* v4.3.1 破甲武器无视护甲 */
   const ci = critInfo();
   return {w, tr, hitP, dmg: Math.max(1, Math.round(d)), critP: ci.p, critM: ci.m};
 }
@@ -3326,8 +3335,9 @@ function cWin(){
   else if(['hunter','lingyao','shith'].includes(CB.key)) addXp(1,'击败异变生物 '+CB.name);
   else if(CB.key==='mechlord'||CB.key==='abyss') addXp(3,'击败区域精英 '+CB.name);
   const loot0 = job?job.loot:(CB.key==='abyss') ? 4 : (['pangshi','patrol','brute','tide','boss','mechlord','v43shock','v43poison','v43regen','v43bullet','v43thorn','v43guard'].includes(CB.key)) ? 3 : 1;
-  const loot = (typeof window.v431LootCount==='function') ? window.v431LootCount(CB, loot0) : loot0;
+  let loot = (typeof window.v431LootCount==='function') ? window.v431LootCount(CB, loot0) : loot0;
   const lootPool = (typeof window.v431LootPool==='function') ? window.v431LootPool(CB) : (isBloodMoon() ? 'blood' : 'elite');
+  if(typeof window.v431EarlyEliteCap==='function') loot = window.v431EarlyEliteCap(lootPool, loot);
   st.goals.kill = true;
   let lootLost = 0;
   for(let i=0;i<loot;i++){ {
@@ -3555,7 +3565,7 @@ function die(){
     const lo = st.loadout;
     st.corpses.push({pos: st.pos.slice(), bag: lo.bag.slice(), equip: lo.equip});
     st.loadout = {equip:{weapon:null, armor:null}, bag:[]};
-    st.hp = Math.round(maxHp()*0.3);
+    st.hp = Math.round(maxHp()*0.5);
     st.sta = 20;
     st.pos = HOME.slice();
     st.hour = 8;
@@ -3688,7 +3698,7 @@ function grids(use='use-bag'){
 function eqSlots(home=false){
  return '<div class="slots">'+Object.keys(slotName).map(key=>{
  let it=key==='rig'||key==='pack'?(st[key]?{cid:st[key]}:null):st.loadout.equip[key];
- return `<div>${it?tile(it,home?'lo-unequip':'inspect',key):`<button class="empty" data-act="${home?'gear-tab':'loadout'}" data-arg="gear" data-tip="未装备${slotName[key]}">＋</button>`}<small>${slotName[key]}${it?.dur!=null?((isGunCard(CARDS[it.cid])||CARDS[it.cid].inf)?' ∞':' '+it.dur):''}</small></div>`
+ return `<div>${it?tile(it,home?'lo-unequip':'inspect',key):`<button class="empty" data-act="${home?'gear-tab':'loadout'}" data-arg="gear" data-tip="未装备${slotName[key]}">＋</button>`}<small>${key==='weapon'?'武器耐久':slotName[key]}${it?.dur!=null?((isGunCard(CARDS[it.cid])||CARDS[it.cid].inf)?' ∞':' '+it.dur):''}</small></div>`
  }).join('')+'</div>'
 }
 function shortest(dest){
@@ -3742,7 +3752,7 @@ function renderMap(){
 }
 function bar(now,max,type='hp'){return `<div class="bar ${type}"><i style="width:${Math.max(0,Math.min(100,now/max*100))}%"></i></div>`}
 function renderTop(){
- $('top').innerHTML=`<div class="brand"><i>✥</i> 末世开卡生存</div><div class="day">第 ${st.day} 天${worldRevealed()?` <em>世界周期 · 第 ${cycle()} 轮 ${cycleDay()}/15</em>`:''}</div><div class="time">${st.hour<18?'☀':'☾'} ${fmtTime(st.hour)}</div><span class="resource" data-tip="随身口粮｜08:00 和 18:00 自动用餐">${art(0)}口粮 ${rationCount().n}</span><span class="resource" data-tip="随身弹药｜白 → 绿 → 蓝 → 紫 → 金｜枪械只吃不低于自身颜色的子弹，自动先消耗最低级">${art(4)}子弹 ${ammoSummary()}</span><span class="resource" data-tip="随身 ${fieldCards()} · 仓库 ${totalUnopened()-fieldCards()}">${art(6)}未开卡 ${atHome()?totalUnopened():fieldCards()}</span><div class="tools">${st.unknown?btn(st.unknown.awake?'进化':'未知物品','evolve'):''}${btn('图鉴','codex')}${btn('手册','help',{cls:st.guideManual===1?'guide-hl':''})}${btn('菜单','menu')}</div>`;
+ $('top').innerHTML=`<div class="brand"><i>✥</i> 明日将至</div><div class="day">第 ${st.day} 天${worldRevealed()?` <em>世界周期 · 第 ${cycle()} 轮 ${cycleDay()}/15</em>`:''}</div><div class="time">${st.hour<18?'☀':'☾'} ${fmtTime(st.hour)}</div><span class="resource" data-tip="随身口粮｜08:00 和 18:00 自动用餐">${art(0)}口粮 ${rationCount().n}</span><span class="resource" data-tip="随身弹药｜白 → 绿 → 蓝 → 紫 → 金｜枪械只吃不低于自身颜色的子弹，自动先消耗最低级">${art(4)}子弹 ${ammoSummary()}</span><span class="resource" data-tip="随身 ${fieldCards()} · 仓库 ${totalUnopened()-fieldCards()}">${art(6)}未开卡 ${atHome()?totalUnopened():fieldCards()}</span><div class="tools">${st.unknown?btn(st.unknown.awake?'进化':'未知物品','evolve'):''}${btn('图鉴','codex')}${btn('手册','help',{cls:st.guideManual===1?'guide-hl':''})}${btn('菜单','menu')}</div>`;
 }
 function status(){
  let a=[hungerLv()===2?'重度饥饿 · 每小时失血 2':hungerLv()?'饥饿 · '+hungerToHeavy()+'h 后转重':'饱食',st.moon?(isBloodMoon()?'血月生效':'今晚血月'):'',st.hype?'兴奋 '+st.hype+'h':'',(luckLevel()?(st.luck>0?'幸运 '+luckLevel()+'/6（含补给 '+st.luck+'h）':'幸运 '+luckLevel()+'/6'):''),st.staRegenT?'回体 '+st.staRegenT+'h':'',st.well?'饱满 ×'+st.well.left:'',st.buffBattle?.label,st.heat?'戒备 '+st.heat+'h':''];
@@ -3781,7 +3791,7 @@ function worldRevealed(){ return (st.day||1) > 15 || !!st.tideDue || !!st.tideFo
 const contracts=[
  {name:'清剿游尸',enemy:'youshi',title:'落单游尸',hp:20,atk:5,loot:1,lv:1},
  {name:'重锤悬赏',enemy:'pangshi',title:'重锤暴徒',hp:135,atk:14,loot:3,lv:2},
- {name:'铁壁悬赏',enemy:'brute',title:'铁壁守卫',hp:260,atk:19,loot:4,lv:2}
+ {name:'铁壁悬赏',enemy:'brute',title:'铁壁守卫',hp:220,atk:17,loot:4,lv:2}
 ];
 function availableJob(){return contracts.findIndex((j,i)=>!st.jobs[i]&&tier()>=i&&distHome()>=(i?2:1))}
 function objective(){
@@ -3851,6 +3861,7 @@ function warehouse(){
  }else if(pageTab==='cons'){
  const ct = (typeof window.v423ConsTab === 'function') ? window.v423ConsTab() : 'cons';
  for(let [id,n] of Object.entries(w.cons)) if(((CARDS[id]||{}).cls||'cons')===ct) h+=wcell({cid:id,dur:st.tools[id]?.[0]},btn('携带','w-cons',{arg:id}),n);
+ if(ct==='ammo') for(let [id,n] of Object.entries(w.cons)) if(AMMO_BOX_BY_LV.indexOf(id)>=0) h+=wcell({cid:id},btn('开启','ammo-box-open',{arg:id}),n);
  if(ct==='tactic') for(let [id,n] of Object.entries(w.zc)) h+=wcell({cid:id},btn('携带','w-zc',{arg:id}),n);
  if(ct==='cons') {   /* 卡包按级别堆叠：普通卡包 ×N / 精英卡包 ×N … */
    const pg={}; for(const p of w.packs){ const k=packKind(p); (pg[k]=pg[k]||[]).push(p); }
@@ -3869,7 +3880,7 @@ function warehouse(){
  }
  const two = pageTab==='gear'||pageTab==='cons';
  const hasBagPack = (st.loadout.bag||[]).some(it=>it && it.kind==='pack');
- return `<div class="storage">${st.guideBag===1?`<p class="guidebar"><b>提示</b>　把鼠标移到物品上，可以看到它的详细属性（名称、伤害、耐久与说明）。</p>`:''}<div><h3>已穿戴</h3>${eqSlots(true)}<h3>随身</h3>${hasBagPack?`<p class="stashp">${btn('卡包全部存入仓库','lo-stashpacks')}</p>`:''}${grids('lo-bag')}</div><div><nav>${Object.entries({gear:'装备',cons:'物资',skills:'能力',recycle:'回收'}).map(([k,t])=>btn(t,'gear-tab',{cls:pageTab===k?'primary':'',arg:k})).join('')}</nav><div class="stock ${two?'two':''}">${pageTab==='cons'?window.v423ConsTabs():''}${h||'<p>暂无库存。</p>'}</div></div></div>`
+ return `<div class="storage">${st.guideBag===1?`<p class="guidebar"><b>提示</b>　把鼠标移到物品上，可以看到它的详细属性（名称、伤害、耐久与说明）。</p>`:''}<div><h3>已穿戴</h3>${eqSlots(true)}<h3>随身</h3>${hasBagPack?`<p class="stashp">${btn('卡包全部存入仓库','lo-stashpacks')}</p>`:''}${grids('lo-bag')}</div><div><nav>${Object.entries({gear:'装备',cons:'物资',skills:'技能',recycle:'回收'}).map(([k,t])=>btn(t,'gear-tab',{cls:pageTab===k?'primary':'',arg:k})).join('')}</nav><div class="stock ${two?'two':''}">${pageTab==='cons'?window.v423ConsTabs():''}${h||'<p>暂无库存。</p>'}</div></div></div>`
 }
 function skillBook(edit){
  const w = st.ware.skills || {};
@@ -3884,14 +3895,14 @@ function skillBook(edit){
  }).join('');
  const nUse=st.skills.filter(x=>x!=='X-01').length;
  const hasBeng=st.skills.includes('X-01')||!!st.martial;
- return `<p>力量 ${st.attrs.str}　敏捷 ${st.attrs.agi}　体质 ${st.attrs.con}　精神 ${st.attrs.spi}　幸运 ${luckLevel()}/6 · ${(typeof window.v427LuckParts==='function'?window.v427LuckParts():'')}</p><p>敏捷：先手判定（≥ 敌敏捷先手）· 闪避 +2%/点 · 暴击率 +1%/点（武器暴击特性另加）· 命中 +1%/点</p><p>枪械：必定先手（敌方抢先时仍先手，但命中 −20%）· 命中 60% + 敏捷 1.5%/点 · 伤害吃敏捷 · 不磨耐久 · 只吃不低于自身级别的子弹（先耗最低级）</p><p>开锁 Lv.${lockLv()}（${st.locksmith||0} 熟练 · 只靠成功撬锁 +1）　观察 ${st.obs}　暗房察觉率 ${obsRate()}%</p><p>精通 · 近战 ${st.mast.melee}　手枪 ${st.mast.pistol}　长枪 ${st.mast.long}　弓 ${st.mast.bow}　躲避 ${st.mast.dodge}</p><h3>技能槽 ${nUse}/4${hasBeng?'（崩拳不占技能槽）':''}</h3>${learned||'<p>还没学技能：技能卡会作为「技能书」进仓库，在这里选学什么。</p>'}${edit?'<p>「遗忘」把技能退回仓库变成技能书（再学回来不亏）；重复技能书点「研习」熟练 +10（每 10 点 1 级，伤害/增益 +5%）。</p>':''}<h3>技能书 · 仓库</h3>${books||'<p>仓库没有技能书。</p>'}<h3>奇物</h3><p>${Object.keys(st.relics).map(k=>RELIC_NAME[k]).join(' · ')||'尚未获得'}</p>`;
+ return `<p>力量 ${st.attrs.str}　敏捷 ${st.attrs.agi}　体质 ${st.attrs.con}　精神 ${st.attrs.spi}　幸运 ${luckLevel()}/6 · ${(typeof window.v427LuckParts==='function'?window.v427LuckParts():'')}　｜　开锁 Lv.${lockLv()}（${st.locksmith||0} 熟练）　观察 ${st.obs}　暗房察觉率 ${obsRate()}%</p><p>精通 · 近战 ${st.mast.melee}　手枪 ${st.mast.pistol}　长枪 ${st.mast.long}　弓 ${st.mast.bow}　躲避 ${st.mast.dodge}</p><h3>技能槽 ${nUse}/4${hasBeng?'（崩拳不占技能槽）':''}</h3>${learned||'<p>还没学技能：技能卡会作为「技能书」进仓库，在这里选学什么。</p>'}<h3>技能书 · 仓库</h3>${books||'<p>仓库没有技能书。</p>'}<h3>奇物</h3><p>${Object.keys(st.relics).map(k=>RELIC_NAME[k]).join(' · ')||'尚未获得'}</p>`;
 }
 function fighter(i,name,hp,max,info,who){return `<div class="fighter" id="${who}">${face(i)}<div class="bio"><h2>${name} <small>${hp}/${max}</small></h2>${bar(hp,max)}<small>${info}</small></div></div>`}
 function fight(){
  const c=CB,w=weaponInfo(),m=MOBS[c.key],d=intentDmg(),intent=c.stun?'眩晕 · 无法行动':({charge:'正在蓄力 · 下回合重击',combo:'连击 · 两次攻击，闪避只躲首击',heavy:'重击 · 建议闪避或防守',pounce:'猛扑 · 必中，建议防守',atk:m.normal})[c.intent];
  const action=(a,t,cost,info,disable=false,arg='',cls='')=>btn(`<b>${t}</b><strong>${info}</strong><em>${cost<0?'恢复 '+(-cost):'消耗 '+cost} 体力</em>`,'c-'+a,{arg,dis:disable||cost>st.sta,cls});
  const p=strikePlan(1,0), ci=critInfo();
- let moves=action('atk','普通攻击',w.sc,`${p.dmg} 伤害 · ${p.hitP}% 命中 · 暴击 ${ci.p}%${w.gun?' · 耗 1 发'+LV_NAME[w.gunLvl]+'弹':''}${p.dmg>=c.hp?' · 可击杀':' · 命中剩 '+(c.hp-p.dmg)}`,false,'','primary');
+ let moves=action('atk','普通攻击',w.sc,`${p.dmg} 伤害 · ${p.hitP}% 命中 · 暴击率 ${ci.p}%${w.gun?' · 耗 1 发'+LV_NAME[w.gunLvl]+'弹':''}${p.dmg>=c.hp?' · 可击杀':' · 命中剩 '+(c.hp-p.dmg)}`,false,'','primary');
  for(const id of st.skills){
   const s=CARDS[id], pay=skillPay(s);
   let bad=false, txt='';
@@ -3912,10 +3923,10 @@ function fight(){
  let meds='';
  st.loadout.bag.forEach((it,i)=>{ const cc=CARDS[it.cid]; if(cc.form==='zc') meds+=tile(it,'c-zc',i); else if(usableNow(it.cid,true)) meds+=tile(it,'c-item',it.cid); });
  const bf=[]; if(c.buffs) for(const k in c.buffs) if(c.buffs[k]>0) bf.push(`${BUFF_NAME[k]||k} ${c.buffs[k]}回合`);
- return `<div class="between fighttitle">遭遇战　·　第 ${c.turns+1} 回合 ${c.enemyFirst?'· 敌方先手':(c.gunFirst?(c.gunPreempt?'· 你先手（枪械强抢先 · 命中 −'+GUN_PREEMPT_HIT+'%）':'· 你先手（枪械必定先手）'):'· 你先手')} ${c.moon?'　血月':''} ${c.rage>1?'　狂暴 ×'+c.rage.toFixed(2):''}<small>${c.mates.length?'增援即将抵达':ZNAME[curHex().zone]}　${fmtTime(st.hour)}</small></div>
- <div class="duel">${fighter(0,'幸存者',st.hp,maxHp(),w.name+(w.cid?(w.gun?'（'+LV_NAME[w.gunLvl]+'色枪 · 可用弹 '+ammoUsable(w.gunLvl)+'）':(CARDS[w.cid].inf?' ∞':st.loadout.equip.weapon.dur+'/10')):'')+' · 护甲 '+armorVal()+' · 敏捷 '+st.attrs.agi+' · 暴击 '+ci.p+'%×'+ci.m+' · 子弹 '+ammoSummary(),'hero')}${fighter(MOB_FACE[c.key]||1,c.name,c.hp,c.max,'威胁 '+(tier()+1)+' · 护甲 '+mobArmor()+' · 攻击 '+c.atk+' · 敏捷 '+m.agi,'foe')}</div>
+ return `<div class="between fighttitle">遭遇战　·　第 ${c.turns+1} 回合 ${c.enemyFirst?'· 敌方先手':(c.gunFirst?(c.gunPreempt?'· 你先手（枪械强抢先 · 命中 −'+GUN_PREEMPT_HIT+'%）':'· 你先手（枪械必定先手）'):'· 你先手')} ${c.moon?'　血月':''} ${c.rage>1?'　狂暴 ×'+c.rage.toFixed(2):''}<small>${c.mates.length?'增援即将抵达':ZNAME[curHex().zone]}　${fmtTime(st.hour)}${c.key==='boss'?'　☠ 血雾光环 · 回合回体 −20%':''}</small></div>
+ <div class="duel">${fighter(0,'幸存者',st.hp,maxHp(),w.name+(w.cid?(w.gun?'（'+LV_NAME[w.gunLvl]+'色枪 · 可用弹 '+ammoUsable(w.gunLvl)+'）':(CARDS[w.cid].inf?' ∞':st.loadout.equip.weapon.dur+'/10')):'')+' · 护甲 '+armorVal()+' · 敏捷 '+st.attrs.agi+' · 暴击率 '+ci.p+'% · 暴击伤害 ×'+ci.m+' · 子弹 '+ammoSummary(),'hero')}${fighter(MOB_FACE[c.key]||1,c.name,c.hp,c.max,'<span title="威胁等级：每 2 天升 1 级（按当前天数算的怪物档位）">威胁 '+(tier()+1)+'</span> · 护甲 '+mobArmor()+' · 攻击 '+Math.round(c.atk)+' · 敏捷 '+m.agi,'foe')}</div>
  <div class="intent">${intent}${d?'　命中共 '+d+' 伤害 · 剩 '+Math.max(0,st.hp-d)+' 生命':''}</div>
- <div class="energy">体力 ${st.sta}/${staMax()} ${bar(st.sta,staMax(),'sta')}<small>回合回体 +${staRegenTotal()}　暴击 ${ci.p}%×${ci.m}　连击 ×${c.combo}${c.counter?'　反击 ×'+c.counter:''}${routeInfoText()?'　'+routeInfoText():''}${bf.length?'　'+bf.join(' · '):''}</small></div>
+ <div class="energy">体力 ${st.sta}/${staMax()} ${bar(st.sta,staMax(),'sta')}<small>回合回体 +${staRegenTotal()}　暴击率 ${ci.p}% · 暴击伤害 ×${ci.m}　连击 ×${c.combo}${c.counter?'　反击 ×'+c.counter:''}${routeInfoText()?'　'+routeInfoText():''}${bf.length?'　'+bf.join(' · '):''}</small></div>
  <div class="moves">${moves}</div><div class="moves aux">${aux}</div>
  <div class="supplies">${meds?'<small>瞬发道具（底牌 / 消耗品）</small>'+meds:'无瞬发道具'}<small>第 5 回合起狂暴 · 预估不含暴击、追加攻击及后续连击</small></div>
  <div class="clog">${c.log.slice(0,6).join('<br>')}</div>`
@@ -3938,13 +3949,13 @@ function mythFlash(delay=0){
 }
 function statsLine(){let s=st.stats;return `第 ${st.day} 天 · 开卡 ${s.opened} 张 · 击败 ${s.kills} 名敌人 · 复活 ${Math.min(s.deaths,1+(['学校','农贸','医院'].filter(x=>st.landmarks[x]).length===3?1:0))} 次 · 缺餐 ${s.hungry} 天`}
 function goalsPanel(){return `<p>${statsLine()}</p><h3>生存目标 · 完成四个目标</h3>${Object.entries({trip:'外出后返回安全屋',open:'翻开并收下一张探索卡',lm:'抵达任一地标',kill:'赢得一场战斗'}).map(([k,t])=>'<p>'+(st.goals[k]?'◆　':'◇　')+t+'</p>').join('')}
- <p>额外奖励 · 三处地标各搜一次，获得复活十字架。已搜 ${['学校','农贸','医院'].filter(x=>st.landmarks[x]).length}/3。</p><h3>可选悬赏</h3>${contracts.map((j,i)=>'<p>'+(st.jobs[i]?'◆ 已清剿':'◇ 第 '+(1+i*3)+' 天起')+' · '+j.name+' · 离家至少 '+(i?2:1)+' 步</p>').join('')}${worldPanel()}`}
+ <p>额外奖励 · 三处地标各搜一次，获得复活十字架。已搜 ${['学校','农贸','医院'].filter(x=>st.landmarks[x]).length}/3。</p><h3>可选悬赏</h3>${contracts.map((j,i)=>'<p>'+(st.jobs[i]?'◆ 已清剿':'◇ 第 '+(1+i*2)+' 天起')+' · '+j.name+' · 离家至少 '+(i?2:1)+' 步</p>').join('')}${worldPanel()}`}
 const manual=`<h3>怎么玩</h3><p>白天出门搜集物资、开卡变强，天黑前回安全屋过夜，一天一天活下去。</p>
 <h3>移动与搜索</h3><p>点亮边的相邻格子移动，一步 30 分钟；点远处会自动规划路线。河只能走桥，山不能通过。搜索房屋、开郊野箱或击败怪物都会得到<b>未开卡</b>，带回家在「开卡」里翻开。</p>
 <h3>开卡与仓库</h3><p>每 5 张未开卡装成一包，占胸挂或背包 1 格。开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。</p>
-<h3>战斗</h3><p>体力每回合恢复 8；普攻、技能、防守、闪避、撤离都要消耗体力。近战武器会磨损耐久；枪械不磨耐久，但要消耗不低于枪械颜色的子弹（先耗最低级），且必定先手。弹药箱拿到后要先打开（使用）才会计入随身弹药；换枪时若没有可用子弹，会弹出缺弹提醒。敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。第 5 回合起敌人会越来越狂暴。</p>
+<h3>属性与判定</h3><p>力量、敏捷、体质、精神、幸运与开锁、观察、暗房察觉率、各项精通的当前数值，在「整备 → 技能」顶部显示。</p><p>敏捷：先手判定（≥ 敌敏捷先手）· 闪避 +2%/点 · 暴击率 +1%/点（武器暴击特性另加）· 命中 +1%/点。</p><p>枪械：必定先手（敌方抢先时仍先手，但命中 −20%）· 命中 60% + 敏捷 1.5%/点 · 伤害吃敏捷 · 不磨耐久 · 只吃不低于自身级别的子弹（先耗最低级）。</p><p>开锁：只靠成功撬锁 +1 熟练，每 10 点 1 级。</p><p>技能：「遗忘」把技能退回仓库变成技能书（再学回来不亏）；重复技能书点「研习」熟练 +10（每 10 点 1 级，伤害/增益 +5%）。</p><h3>战斗</h3><p>体力每回合恢复 8；普攻、技能、防守、闪避、撤离都要消耗体力。近战武器会磨损耐久；枪械不磨耐久，但要消耗不低于枪械颜色的子弹（先耗最低级），且必定先手。弹药箱拿到后要先打开（使用）才会计入随身弹药；换枪时若没有可用子弹，会弹出缺弹提醒。敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。第 5 回合起敌人会越来越狂暴。</p>
 <h3>吃饭与睡觉</h3><p>08:00 和 18:00 自动吃口粮，没口粮会饿肚子、掉命中与伤害。22:00 前在安全屋睡下，次日头两场战斗「精神饱满」；24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。</p>
-<h3>变强</h3><p>开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。三处地标首次搜索有额外奖励，悬赏任务可接。第 9 天后夜里可能出现血月：怪物更强，掉落也更好。</p><h3>卡池与品质（v4.3.1）</h3><p>卡池分四档：常规 / 精英 / 血月 / 传奇 —— 品质越高越难出，每个池子内部的品质概率从低到高「单调不增」。普通怪掉常规池；精英怪与悬赏任务掉精英池（悬赏首张保底等级照旧）。血月夜：普通怪 → 精英池，精英怪 → 血月池。血雾变异体：平时掉血月池 ×3，血月夜掉传奇池 ×1。品质修饰只剩「幸运」（其它区域/幸存者等级/金武节奏等一律不再影响品质）。开卡时可自选四色卡背（常规 / 精英 / 血月 / 传奇）。传奇池里有新品质「红」，共 4 张：R-08 所罗门之剑（红 · 近战武器 · 伤害 36 · 耗体 19 · 耐久无限）、R-09 不动明王（红 · 护甲 14 · 每场战斗第一次受到的伤害归零）、R-10 泣血（红 · 技能 · 耗 30 体力 · 伤害 ×6 必中 · 自损当前生命 20%，不致死，不耗武器耐久）、R-11 不朽之心（红 · 奇物 · 每场战斗一次，致命伤害时以 50% 生命留下）。</p><p>悬赏令：每天会在地图上用「悬」字标出今日悬赏格（每种悬赏各一处，离安全屋太近或地标/红雾格不会出）。走到那一格才会出现接取按钮。</p><h3>血雾变异体（第 12 天起）</h3><p>第 12 天起，每天清晨会在你已探索的地图上出现几处「红雾」（地图红圈「雾」）。走到那一格，可点击「挑战红雾」迎战一只血雾变异体：血量 / 攻击与同阶段的悬赏怪相当，但有 6 种特殊机制之一 —— 震荡（命中令你眩晕 1 回合）、剧毒（叠中毒层数、闪避极高：普攻/技能全部打不中，只有底牌道具必中并按品质造成伤害；固定 40 血）、再生（每 4 回合回满）、防弹（枪械伤害 −50%）、荆棘（近战反伤 30%，单次上限 12）、五重护体（前 5 回合免疫伤害）。战斗中会显示机制说明、剩余回合数与状态。击败后掉落血月池未开卡 ×3；血月夜击败则掉落传奇池 ×1。红雾全天可挑战。</p><h3>被困者（第 13–14 天）</h3><p>第 13 天清晨，河对岸（过桥后的那一边）会有一个被畸变体围困的幸存者（地图蓝标「困 · 幸存者」，位置随机）。第 13–14 天赶去营救，击退围猎畸变体即可救出，必得 15 格「远征背包」（未救出则第 15 天清晨消失）。</p>` + `<h3>第 15 天 · 世界大异变（第二阶段）</h3><p>第 15 天清晨世界会发生大异变：原有地图不变，但各区域进入不同异变生态，出现新怪物与资源倾向；地图上每日刷新 ✦ 异变富集点，可在原地「调查异变富集点」获取区域资源（也可能惊动怪物）。抽卡与开卡仍是核心，异变后开卡可能触发额外成长共鸣；前期的装备、补给、唱片等物品后期也有新的价值。</p><p>若在探索中触发了自身的超凡进化，打开顶部「进化」面板即可查看属于你的专属成长循环与阶段突破条件。</p>`;
+<h3>变强</h3><p>开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。三处地标首次搜索有额外奖励，悬赏任务可接。第 9 天后夜里可能出现血月：怪物更强，掉落也更好。</p><p><b>修仙 · 气点</b>：灵气弹不耗气点、命中后 +1（气点上限 3/4/5/7，跨战斗保留）；第 3 阶段解锁「神识冲击」——消耗全部气点，每 1 点伤害 ×1（N 点 ×N），超过 3 / 5 点附带眩晕 1 / 2 回合；同阶段还要在「杀敌回气」（每次击杀 +2）与「回合回气」（每回合开始 +1）之间二选一，选定不可更改。<br><b>修仙 · 悟道</b>：灵气弹 +1 层、神识冲击 +2 层，上限 8 层；每层使灵气技伤害 +5%～12%（随阶段，见曲线预设）。叠满 8 层后，本场战斗一直保持满层增伤——<b>不再消耗、不再清零</b>；下一场战斗重新从 0 层叠起。</p><h3>卡池与品质（v4.3.1）</h3><p>卡池分四档：常规 / 精英 / 血月 / 传奇 —— 品质越高越难出，每个池子内部的品质概率从低到高「单调不增」。普通怪掉常规池；精英怪与悬赏任务掉精英池（悬赏首张保底等级照旧）。血月夜：普通怪 → 精英池，精英怪 → 血月池。血雾变异体：平时掉血月池 ×3，血月夜掉传奇池 ×1。品质修饰只剩「幸运」（其它区域/幸存者等级/金武节奏等一律不再影响品质）。开卡时可自选四色卡背（常规灰白 / 精英蓝 / 血月紫 / 传奇金），每个池子都能单抽或十连（同一池一次最多翻 10 张）。传奇池里有新品质「红」，共 4 张：R-08 所罗门之剑（红 · 近战武器 · 伤害 36 · 耗体 19 · 耐久无限）、R-09 不动明王（红 · 护甲 14 · 每场战斗第一次受到的伤害归零）、R-10 泣血（红 · 技能 · 耗 30 体力 · 伤害 ×6 必中 · 自损当前生命 20%，不致死，不耗武器耐久）、R-11 不朽之心（红 · 奇物 · 每场战斗一次，致命伤害时以 50% 生命留下）。</p><p>怪物攻击力（2026-12-27 重整）：按玩家最大生命定档 —— 小怪约 10–15 刀、精英 5–7 刀、史诗 4–5 刀、传奇 3–4 刀；有特殊机制的变异体带机制占模，攻击下压到约 5 刀档；剧毒变异体（高闪避）不变。重击按「蓄力 1 回合 + 重击 1 回合」整轮摊平：每回合期望 = 普攻的 1.3–1.4 倍（重击命中 +15%）；连击两段各 0.7× → 期望 1.4 倍；猛扑 0.8×必中不变。</p><p>赤面屠夫 · 血雾光环：与赤面屠夫战斗时，每回合体力恢复只有正常的 80%（回合回体 −20%）。</p><p>遭遇保底（2026-12-27）：同一格连续完成 2 场遭遇战后，接下来 4 小时（游戏内时间）不再发生随机遭遇（路上撞怪 / 虚掩门 / 搜索 / 暗房 / 砸门），换格也照样生效；主动寻怪以及红雾、富集点、悬赏、潮汐、首领等主动挑战不受限制。</p><p>悬赏令：每天会在地图上用「赏」字标出今日悬赏格（每种悬赏各一处，离安全屋太近或地标/红雾格不会出）。走到那一格才会出现接取按钮。</p><h3>血雾变异体（第 12 天起）</h3><p>第 12 天起，每天清晨会在你已探索的地图上出现几处「红雾」（地图红圈「雾」）。走到那一格，可点击「挑战红雾」迎战一只血雾变异体：血量 / 攻击与同阶段的悬赏怪相当，但有 6 种特殊机制之一 —— 震荡（命中令你眩晕 1 回合）、剧毒（叠中毒层数、闪避极高：普攻/技能全部打不中，只有底牌道具必中并按品质造成伤害；固定 40 血）、再生（每 4 回合回满）、防弹（枪械伤害 −50%）、荆棘（近战反伤 30%，单次上限 12）、五重护体（前 5 回合免疫伤害）。战斗中会显示机制说明、剩余回合数与状态。击败后掉落血月池未开卡 ×3；血月夜击败则掉落传奇池 ×1。红雾全天可挑战。</p><h3>被困者（第 13–14 天）</h3><p>第 13 天清晨，河对岸（过桥后的那一边）会有一个被畸变体围困的幸存者（地图蓝标「困 · 幸存者」，位置随机）。第 13–14 天赶去营救，击退围猎畸变体即可救出，必得 15 格「远征背包」（未救出则第 15 天清晨消失）。</p>` + `<h3>第 15 天 · 世界大异变（第二阶段）</h3><p>第 15 天清晨世界会发生大异变：原有地图不变，但各区域进入不同异变生态，出现新怪物与资源倾向；地图上每日刷新 ✦ 异变富集点，可在原地「调查异变富集点」获取区域资源（也可能惊动怪物）。抽卡与开卡仍是核心，异变后开卡可能触发额外成长共鸣；前期的装备、补给、唱片等物品后期也有新的价值。</p><p>若在探索中触发了自身的超凡进化，打开顶部「进化」面板即可查看属于你的专属成长循环与阶段突破条件。</p>`;
 function renderOverlay(){
  const ov=$('overlay'),close=btn('返回','dismiss'),n=totalUnopened(),m=modal||{};
  const show=(title,body,actions='',cls='')=>{
@@ -3956,7 +3967,8 @@ function renderOverlay(){
   const np=ov.querySelector('.panel'); if(oldPanelTop&&np&&np.getAttribute('aria-label')===oldPanelLabel)np.scrollTop=oldPanelTop
  };
  if(st.guideManual===0)return show('生存手册',manual,btn('看完了','help-ok',{cls:'primary'}));   /* v3.1 新手引导：第一天默认弹出生存手册 */
- if(st.dead||(st.won&&!receipts.length))return show(st.won?'黎明到来 · 成功生还':`失守 · 生存结束（第 ${st.day} 天 · 第 ${cycle()} 轮）`,'<p>'+statsLine()+'</p>'+goalsPanel().split('</p>').slice(1).join('</p>'),btn('再来一局','restart',{cls:'primary'}));
+ if(st.dead)return show('失守 · 生存结束', (typeof window.v431DeathBody==='function'?window.v431DeathBody():'<p>'+statsLine()+'</p>'), btn('再来一局','restart',{cls:'primary'}));
+ if(st.won&&!receipts.length)return show('黎明到来 · 成功生还','<p>'+statsLine()+'</p>'+goalsPanel().split('</p>').slice(1).join('</p>'),btn('再来一局','restart',{cls:'primary'}));
  if(CB)return show('',fight(),'','battle');
  if(receipts.length)return show('战斗胜利 · 战利品',receipts.map(t=>`<article>${art(6)}<div><b>${t.name} · 获得 ${POOL_NAME[t.pool]}未开卡 ×${t.got}</b><small>${t.turns} 回合 · ${t.hrs} 小时 · 本场生命${!t.delta?'无变化':(t.delta>0?' +':' ')+t.delta}${t.back?' · 追回 '+t.back+' 张入库':''}</small><small>${[t.wear?'武器耐久 −'+t.wear:'',t.awear?'护甲耐久 −'+t.awear:'',t.ammo?'弹药变化 '+(t.ammo>0?'+':'')+t.ammo:''].filter(Boolean).join(' · ')}</small></div></article>${t.lost?'<p class="danger">空间不足，未带走 '+t.lost+' 张。</p>':''}${t.broken.length?'<p class="danger">装备损坏 · '+t.broken.join('、')+'</p>':''}`).join('')+'<p>已自动装包，返回安全屋后翻开。随身共 '+fieldCards()+' 张。</p>',btn('继续探索','loot-ok',{cls:'primary'}),'receipt');
  if(PATROL)return show('行政区 · 巡逻队拦路','<p>两名巡逻兵索要 '+PATROL.fee+' 张未开卡。你随身有 '+fieldCards()+' 张，优先交出低品质卡。仓库物品安全。</p><p>打赢可获得 3 张卡并追回之前被收走的卡，随后一小时巡逻加强。</p>',btn('交卡放行','patrol-pay',{dis:fieldCards()<PATROL.fee})+btn('迎战巡逻队','patrol-fight',{cls:'warn'}));
@@ -3966,6 +3978,7 @@ function renderOverlay(){
  if(st.pendingOmens && st.pendingOmens.length)return show((OMEN_COPY[st.pendingOmens[0].kind]||OMEN_COPY.xiuxian).title, omenBody(st.pendingOmens[0]), btn('回过神来','omen-ok',{cls:'primary'}),'omen-panel');
  if(st.clueNews)return show('某种共鸣', clueNewsText(), btn('知道了','clue-ok',{cls:'primary'}));
  if(st.curveNews)return show(st.curveNews.title, st.curveNews.lines.map(x=>`<p>· ${x}</p>`).join('')+'<p><small>这是进化之后身体与能力的持续成长，完全来自你自身。</small></p>', btn('感受这股力量','curve-ok',{cls:'primary'}));
+ if(window.v431QiPathReady && window.v431QiPathReady())return show('第 3 阶段 · 气点之道', window.v431QiPathBody(), window.v431QiPathActions());
  if(st.morning){ const m=st.morning; const dh=m.hp-m.hp0; const mt=missionToday(); let mtTxt='';
    if(mt){
      if(mt.type==='haul') mtTxt=`<p><b>今日任务 · ${mt.title}</b>：单次出门带回 ${mt.need} 张未开卡，回到安全屋即交付（奖励 ${mt.rewardText}）。</p>`;
@@ -3974,10 +3987,10 @@ function renderOverlay(){
    }
    return show(`第 ${m.day} 天 · 清晨`,`<p>昨夜睡在：<b>${m.where}</b></p>${m.lines.length?m.lines.map(x=>`<p>· ${x}</p>`).join(''):'<p>一夜无事。</p>'}${mtTxt}<p>第 ${m.day} 天 08:00 —— 生命 ${m.hp}/${m.maxHp}${dh?`（${dh>0?'+':''}${dh}）`:''} · 体力 ${m.sta}</p>`,btn('起床','morning-ok',{cls:'primary'})); }
  if(m.type==='starter')return show('首日补给 · 已自动穿戴',`<div class="present">${face(7)}<h2>${CARDS[st.rig].name}</h2><p>${descOf(CARDS[st.rig])}</p></div><p>点相邻街区移动；搜集 5 张未开卡带回安全屋。</p>`,btn('开始探索','dismiss',{cls:'primary'}));
- if(m.type==='revive')return show('十字架碎裂 · 已复活','<p>你在安全屋醒来。胸挂和背包仍在，随身物资和武器留在遗物标记处。前往取回，至少可保留一件原有物品。</p>',close+btn('标记遗物','dest',{arg:hexKey(...st.corpses.at(-1).pos)}));
+ if(m.type==='revive')return show('十字架碎裂 · 已复活','<p>你在安全屋醒来。胸挂和背包仍在，随身物资和武器留在遗物标记处。前往取回，至少可保留一件原有物品。</p>'+((typeof window.v431ReviveNote==='function')?window.v431ReviveNote():''),close+btn('标记遗物','dest',{arg:hexKey(...st.corpses.at(-1).pos)}));
  if(m.type==='job'){
  let j=contracts[m.id],moon=isBloodMoon();
- return show(j.name,'<p>'+j.title+' · 生命 '+Math.round(j.hp*(moon?1.5:1))+' · 攻击 '+(j.atk*(moon?1.3:1)).toFixed(1)+' · 护甲 '+(MOBS[j.enemy].armor||0)+'</p><p>击败后获得 '+j.loot+' 张'+(moon?'血月':'精英')+'卡（首张至少'+LV_NAME[j.lv]+'色）。</p>',close+btn('开始战斗','engage',{cls:'warn',dis:space()<j.loot}))
+ return show(j.name,'<p>'+j.title+' · 生命 '+Math.round(j.hp*(moon?1.5:1))+' · 攻击 '+Math.round(j.atk*(moon?1.3:1))+' · 护甲 '+(MOBS[j.enemy].armor||0)+'</p><p>击败后获得 '+j.loot+' 张'+(moon?'血月':'精英')+'卡（首张至少'+LV_NAME[j.lv]+'色）。</p>',close+btn('开始战斗','engage',{cls:'warn',dis:space()<j.loot}))
  }
  if(m.type==='routes')return show('地标寻路','<p>选择目的地，地图将显示最短可通行路线。地标首搜有额外奖励。</p>'+Object.entries(LM).map(([k,lm])=>`<article><div><b>${lm}　${shortest(k).length} 步</b><small>${st.landmarks[lm]?'首搜奖励已领取':{医院:'治疗 25 · 绷带入库',农贸:'两份口粮入库',学校:'开锁熟练 +5 · 简易撬锁器入库'}[lm]}</small></div>${btn('标记','dest',{arg:k})}</article>`).join('')+((st.bossTask&&!st.bossTask.done)?`<article><div><b>首领 · ${ZNAME[WORLD[hexKey(st.bossTask.q,st.bossTask.r)].zone]||''}　${shortest(hexKey(st.bossTask.q,st.bossTask.r)).length} 步</b><small>讨伐目标 · 入夜 20:00 后现身</small></div>${btn('标记','dest',{arg:hexKey(st.bossTask.q,st.bossTask.r)})}</article>`:'')+st.corpses.map(c=>btn('找回遗物','dest',{arg:hexKey(...c.pos)})).join(''),close+(!atHome()?btn('安全屋','homepath'):''));
  if(m.type==='journal')return show('行动记录',st.log.map(l=>'<p><time>'+l.t+'</time>'+l.msg+'</p>').join(''),close);
@@ -3987,7 +4000,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('围城十五日 · v4.3.1-DeepSeek','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v4.3.1-DeepSeek','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -4627,7 +4640,7 @@ function mutOnCardOpened(cid) {
 /* ==================== 4.0 P0-B：修仙路线 —— 万物皆可修炼（消耗物品 → 属性经验 → 属性成长 → 境界突破） ==================== */
 const XIU_SYS = {
   tracks: {
-    shen: { name: '神识', attr: 'spi', effect: '精神 +1', hint: '主修神识与心灵，灵气弹、神识冲击与灵力体系的核心属性' },
+    shen: { name: '神识', attr: 'spi', effect: '精神 +1', hint: '主修神识与心灵，灵气弹、神识冲击与气点体系的核心属性' },
     lei:  { name: '雷灵', attr: 'agi', effect: '敏捷 +1，灵气技雷罚 +4', hint: '雷灵炼身提速，每级敏捷 +1，且灵气弹/神识冲击额外附带 4 点无视护甲雷罚伤害' },
     ti:   { name: '体魄', attr: 'con', effect: '体质 +1（生命上限 +5）', hint: '炼化食物精华淬炼肉身，体质提升直接提高生命上限与容错' },
     yuan: { name: '生元', attr: null, effect: '生命上限 +4 · 回合回血 +1 · 清晨回血 +5', hint: '炼化药品灵液温养气血，形成持续自我恢复能力' }
@@ -5307,6 +5320,7 @@ function evolvePanel() {
   const sub = ROUTE_40_STAGE_SUB[st.route][cs];
   h += `<p>当前阶段：<b>${ROUTE_STAGE_NAMES[cs]} · ${sub}</b>（第 ${cs}/4 阶段）　生命 ${st.hp}/${maxHp()}　力/敏/体/精 ${st.attrs.str}/${st.attrs.agi}/${st.attrs.con}/${st.attrs.spi}</p>`;
   const ck = routeCanBreakthrough();
+  if (typeof window.v431QiPathLine === 'function') h += window.v431QiPathLine();
   if (ck.maxed) {
     h += '<h3>已达当前版本最高进化阶段</h3><p>你的境界已至顶端，但仍可在「成长循环」页继续炼化/改造/吞噬提升基础属性，或挑战更深层的无尽周期。</p>';
   } else {
@@ -5742,7 +5756,7 @@ const PRESS40_DEFAULT = {
   apexUnEvoAtkD30: 1.6,   // 未进化者第 capDay 天 apex ATK 额外倍率（同理）
 
   /* 复活脆弱窗口（首死→终死转化杠杆，方案 v2 预留补偿包 reviveHurt 参数化，分组独立配置） */
-  reviveHurtMult: 1.6,     // 未进化者碎十字架复活后接下来 reviveHurtDays 天内受伤倍率（1=关闭）
+  reviveHurtMult: 1.3,     // 未进化者碎十字架复活后接下来 reviveHurtDays 天内受伤倍率（1=关闭）
   reviveHurtEvoMult: 1.0,  // 已进化者碎十字架复活后受伤倍率（1=关闭）
   reviveHurtDays: 3,       // 脆弱持续天数（按跨天日界计）
   reviveSleepHealMult: 0.2,// 脆弱期内在家睡觉回血量倍率（1=原 40 点；0.25=只回 10 点，压缩复活者一夜回满循环）
@@ -6105,7 +6119,7 @@ hurtPlayer = function (raw, txt, heavy) {
  *   血肉：真实 HP 损失 → 本场临时生命上限；狂化提高转化；吸血/击杀回复可填充。
  *   机械：护盾吸收 / 本体实损 → 受击回能（每回合封顶）；Apex 来袭时耗能「相位稳流」降低本次穿盾比例，
  *         回能驱动相位稳流与 40_mech 的力场、电弧、轨道炮，让护盾在 Apex 下仍能参与循环。
- *   修仙：精神成长提高灵力上限/回复；满层悟道 → 破势归一（消耗悟道、强化本次仙法，Apex 削血上限短暂放宽）。
+ *   修仙：精神成长提高气点上限/回复；满层悟道 → 破势归一（消耗悟道、强化本次仙法，Apex 削血上限短暂放宽）。
  * 命名统一带 41 后缀，避免与 40_* 的 v4.0 钩子冲突。
  * ========================================================================= */
 const V41_CFG = {
@@ -6301,7 +6315,7 @@ jixieAfterHit = function (absorbed) {
   return _jixieAfterHit41.apply(this, arguments);
 };
 
-/* ---------- 修仙：精神 → 灵力上限/回复；满悟道 → 破势归一 ---------- */
+/* ---------- 修仙：精神 → 气点上限/回复；满悟道 → 破势归一 ---------- */
 function v41XiuBonus(per, cap) {
   const p = V41_CFG.xiu;
   const d = Math.max(0, (st.attrs.spi || 0) - (p.baseSpi || 0));
@@ -6328,7 +6342,7 @@ routeCombatInit = function () {
 
 const _routeTurnStart41 = routeTurnStart;
 routeTurnStart = function () {
-  /* 开战前先刷新灵力上限，让原版回灵按最新阶段/精神结算；回灵后额外再加精神加成。 */
+  /* 开战前先刷新气点上限，让原版回灵按最新阶段/精神结算；回灵后额外再加精神加成。 */
   if (V41_CFG.enabled && CB && st && !CB.over && st.route === 'xiuxian') {
     CB.qiMax = CURVE.xiuxian.qiMax[xStage()] + v41XiuQiMaxBonus();
   }
@@ -6472,7 +6486,7 @@ routeInfoText = function () {
 /* v4.2.2-DeepSeek 增量模块（在 v4.2.1 模块之后、boot 之前装配）
  *  A 伤害乘区：技能熟练伤害上限 5 级（+25%），修仙「技能增伤」并进同一加算区（skillDmgMult422）→ 不再互相连乘
  *  B 潮汐之兽：单回合承伤上限 34%（吸收/上限有日志与面板）+ 蓄力→重击可读节奏 + 二阶段狂潮（×2.2→×2.6）+ 眩晕 55% 挣脱
- *  C 精英：mechlord「超载脉冲」（蓄力→×2.52 + 过载 2 回合：受伤 +20%）
+ *  C 精英：mechlord「超载脉冲」（蓄力→×2.31 + 过载 2 回合：受伤 +20%）
  *           abyss「深渊侵蚀」（每次命中叠 1 层，每层受伤 +5% 并回血，未命中掉 1 层）
  *  D D20+ 阶段配值（普通怪/巡逻队各自 D20→D30 线性）+ 巡逻队「交替掩护」（未眩晕时每回合首击 −30%）
  * 所有开关集中在 window.V422_CFG；版本键 window.__V422_VERSION（存档键/美术哈希/v4.2.1 配置均不动）。
@@ -6492,11 +6506,11 @@ routeInfoText = function () {
       tideTurnLossCap: 0.34,  // 潮汐之兽单回合最大承伤 = 最大生命 × 34%
       tideTenacity: 0.55,     // 眩晕挣脱概率
       tidePhase2At: 0.50,     // 生命 ≤ 50% 进入二阶段
-      tidePhase2Heavy: 2.6    // 二阶段重击倍率（原 2.2）
+      tidePhase2Heavy: 2.3    // 2026-12-27：整轮摊平期望 1.3–1.4 倍 → 2.6→2.3
     },
     c: {
       mechPulseEvery: 3,      // 每 3 回合一次「超载脉冲」蓄力
-      mechPulseHeavyMult: 1.2,// 2.1 × 1.2 = 2.52
+      mechPulseHeavyMult: 1.05,// 2026-12-27：重击本体 2.2 × 1.05 = 2.31（原 2.1 × 1.2 = 2.52）
       mechOverloadTurns: 2,   // 命中后「过载」持续 2 个回合
       mechOverloadTaken: 0.20,// 过载期间你受到的伤害 +20%
       abyssErosionMax: 4,
@@ -7975,7 +7989,7 @@ routeInfoText = function () {
  *     变异体：非血月夜 → 血月池 ×3 ；血月夜 → 传奇池 ×1
  *  C) 剧毒变异体：命中 0（必中技能也落空）· 固定 40 血 · 底牌道具必中按品质基准伤害
  *  D) 红雾：全天可打（血月夜败 → 传奇池）
- *  E) 悬赏令：每日随机格（地图「悬」标记），走到该格才能接
+ *  E) 悬赏令：每日随机格（地图「赏」标记），走到该格才能接
  * ===================================================================== */
 (function () {
   'use strict';
@@ -8259,13 +8273,13 @@ routeInfoText = function () {
         v431EnsureJobs();
         var any = false;
         for (var i = 0; i < contracts.length; i++) if (st.v431Jobs && st.v431Jobs[i]) { any = true; break; }
-        if (any) addLog('📜 今日悬赏令已刷新 —— 看地图上的「悬」标记，走到那一格才能接。', 'log-hi');
+        if (any) addLog('📜 今日悬赏令已刷新 —— 看地图上的「赏」标记，走到那一格才能接。', 'log-hi');
       }
     } catch (e) { if (window.console) window.console.error(e); }
     return r;
   };
 
-  /* 地图：在悬赏格上画「悬」标记 */
+  /* 地图：在悬赏格上画「赏」标记 */
   function v431DrawJobs() {
     if (!st) return;
     v431EnsureJobs();
@@ -8280,7 +8294,7 @@ routeInfoText = function () {
       var p = hexXY(e.q, e.r), x = p.x - px.x, y = p.y - px.y;
       out += '<g transform="translate(' + x + ' ' + (y - 20 * f) + ') scale(' + (f * 0.92) + ')">'
         + '<rect x="-16" y="-13" width="32" height="26" rx="2" fill="#f3e2b0" stroke="#8a3a1e" stroke-width="1.2"/>'
-        + '<text y="5" font-size="15" fill="#8a1f16" font-weight="bold">悬</text></g>';
+        + '<text y="5" font-size="15" fill="#8a1f16" font-weight="bold">赏</text></g>';
     }
     if (out) land.insertAdjacentHTML('beforeend',
       '<g pointer-events="none" text-anchor="middle" font-weight="bold">' + out + '</g>');
@@ -8294,11 +8308,12 @@ routeInfoText = function () {
 
   /* ===================== F. 开卡：四色卡背自选卡池 ===================== */
 
+  /* 2026-12-27：常规灰白 / 精英蓝 / 血月紫 / 传奇金；每池可单抽或十连 */
   var V431_POOL_BACKS = [
-    ['reg',    '常规', 'linear-gradient(135deg,#8f8f83,#3b3b35)', '#c7c0ac'],
-    ['elite',  '精英', 'linear-gradient(135deg,#2f7a45,#12321f)', '#76bf85'],
-    ['blood',  '血月', 'linear-gradient(135deg,#5a2b8a,#1d0f33)', '#d1a0ff'],
-    ['legend', '传奇', 'linear-gradient(135deg,#a8321e,#3d0f0a)', '#ffcb50']
+    ['reg',    '常规', 'linear-gradient(135deg,#ecebe4,#8f8d84)', '#f2efe4', '#23211d'],
+    ['elite',  '精英', 'linear-gradient(135deg,#2f6fd0,#12325e)', '#7fb0ff', '#ffffff'],
+    ['blood',  '血月', 'linear-gradient(135deg,#5a2b8a,#1d0f33)', '#d1a0ff', '#ffffff'],
+    ['legend', '传奇', 'linear-gradient(135deg,#c9962a,#6a4a0c)', '#ffd76a', '#ffffff']
   ];
 
   (function () {
@@ -8309,52 +8324,115 @@ routeInfoText = function () {
       '.v431-pools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}' +
       '.v431-back{height:132px;border-radius:12px;border:2px solid;color:#fff;cursor:pointer;font-size:16px;font-weight:700;' +
       'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0;letter-spacing:2px;' +
-      'font-family:inherit;text-shadow:0 1px 3px rgba(0,0,0,.7);transition:transform .12s,box-shadow .12s}' +
+      'font-family:inherit;text-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s}' +
       '.v431-back small{font-weight:400;opacity:.85;font-size:12px;letter-spacing:0}' +
       '.v431-back:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 0 14px rgba(255,203,80,.5)}' +
-      '.v431-back:disabled{filter:grayscale(1);opacity:.32;cursor:not-allowed}';
+      '.v431-back:disabled{filter:grayscale(1);opacity:.32;cursor:not-allowed}' +
+      '.v431-tenline{margin:12px 0 6px;font-size:13px;opacity:.85}' +
+      '.v431-tenrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}' +
+      '.v431-tenbtn{padding:8px 4px;border-radius:8px;border:1.5px solid #8a6a3c;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;background:#0000000d;color:#372814}' +
+      '.v431-tenbtn:not(:disabled):hover{background:#83603422}' +
+      '.v431-tenbtn:disabled{opacity:.3;cursor:not-allowed}' +
+      '.stock.two>.v423-cons-tabs{grid-column:1/-1}' +
+      '.v431-xwrap{position:sticky;top:0;margin-right:-26px;height:0;display:flex;justify-content:flex-end;z-index:30;pointer-events:none}' +
+      '.v431-x{pointer-events:auto;transform:translateY(-22px);width:30px;height:30px;border-radius:50%;border:1px solid #836034;' +
+      'background:#f6ecd8;color:#5a3a1c;font-size:14px;line-height:1;cursor:pointer;z-index:20;padding:0;font-family:inherit;box-shadow:0 1px 4px #0002}' +
+      '.v431-x:hover{background:#e9d9b9}';
     if (document.head) document.head.appendChild(el);
   })();
+
+  /* 已点开的卡池：开卡页显示「翻开」（单抽）/「十连」两个按钮 */
+  var V431_POOL_SEL = null;
+  window.v431PoolSel = function () { return V431_POOL_SEL; };
 
   window.v431ChooseUI = function () {
     var u = unopenedStats();
     var n = totalUnopened();
-    var h = '<p>未开卡共 ' + n + ' 张 —— 选一张卡背，翻出这个池子的下一张卡。</p><div class="v431-pools">';
-    for (var i = 0; i < V431_POOL_BACKS.length; i++) {
-      var k = V431_POOL_BACKS[i][0], nm = V431_POOL_BACKS[i][1], bg = V431_POOL_BACKS[i][2], bd = V431_POOL_BACKS[i][3];
-      var cnt = u[k] || 0;
+    var i, k, nm, bg, bd, fg, cnt;
+    /* 已点开某个池子 → 这一池的开卡页 */
+    if (V431_POOL_SEL) {
+      var sel = V431_POOL_SEL, sNm = '', sBg = '', sBd = '', sFg = '#fff';
+      for (i = 0; i < V431_POOL_BACKS.length; i++) {
+        if (V431_POOL_BACKS[i][0] === sel) {
+          sNm = V431_POOL_BACKS[i][1]; sBg = V431_POOL_BACKS[i][2]; sBd = V431_POOL_BACKS[i][3]; sFg = V431_POOL_BACKS[i][4];
+        }
+      }
+      if (sel === 'site') { sNm = '异象'; sBg = 'linear-gradient(135deg,#2c6e6a,#123331)'; sBd = '#7fd8d0'; sFg = '#fff'; }
+      cnt = u[sel] || 0;
+      if (sel === 'reg') cnt += (u.wild || 0);
+      if (!sNm || cnt <= 0) { V431_POOL_SEL = null; }
+      else {
+        var h2 = '<p>已点开 <b>' + sNm + '池</b> 的卡背 —— 这个池子还有 <b>' + cnt + '</b> 张未开卡。</p>';
+        h2 += '<div style="display:flex;justify-content:center;margin:16px 0"><div class="v431-back" style="width:170px;cursor:default;background:' + sBg + ';border-color:' + sBd + ';color:' + sFg + '">' + sNm + '<small>剩 ' + cnt + ' 张</small></div></div>';
+        h2 += '<p><b>翻开</b>：翻出这个池子的下一张卡。<br><b>十连</b>：一次翻开这一池最多 10 张（不足 10 张就全开）。</p>';
+        h2 += '<p>翻牌后收下，装备和物资入库，能力直接生效。</p>';
+        var acts = btn('翻开', 'choose-pool1', { cls: 'primary' }) + btn('十连', 'choose-pool10', { dis: cnt < 2 }) + btn('返回', 'choose-back') + btn('稍后再开', 'choose-cancel');
+        return { title: '安全屋 · 开卡 · ' + sNm + '池', body: h2, actions: acts };
+      }
+    }
+    var h = '<p>未开卡共 ' + n + ' 张 —— 点一张卡背进入这个池子的开卡页，里面可选「翻开」或「十连」。</p><div class="v431-pools">';
+    for (i = 0; i < V431_POOL_BACKS.length; i++) {
+      k = V431_POOL_BACKS[i][0]; nm = V431_POOL_BACKS[i][1]; bg = V431_POOL_BACKS[i][2]; bd = V431_POOL_BACKS[i][3]; fg = V431_POOL_BACKS[i][4];
+      cnt = u[k] || 0;
       if (k === 'reg') cnt += (u.wild || 0);   /* 旧存档里的 wild 包并入常规卡背 */
       h += '<button class="v431-back" data-act="choose-pool" data-arg="' + k + '"' + (cnt > 0 ? '' : ' disabled')
-        + ' style="background:' + bg + ';border-color:' + bd + '">' + nm
+        + ' style="background:' + bg + ';border-color:' + bd + ';color:' + fg + '">' + nm
         + '<small>' + (cnt > 0 ? '剩 ' + cnt + ' 张' : '已空') + '</small></button>';
     }
-    if (u.site) h += '<button class="v431-back" data-act="choose-pool" data-arg="site" style="background:linear-gradient(135deg,#3a2a55,#1a1330);border-color:#b6a3ff">异象<small>剩 ' + u.site + ' 张</small></button>';
-    h += '</div><p>翻牌后收下，装备和物资入库，能力直接生效。每抽 1 张，收下后可再选下一张卡背。</p>';
+    if (u.site) h += '<button class="v431-back" data-act="choose-pool" data-arg="site" style="background:linear-gradient(135deg,#2c6e6a,#123331);border-color:#7fd8d0">异象<small>剩 ' + u.site + ' 张</small></button>';
+    h += '</div>';
+    h += '<p>点开卡包后可选「翻开」（单抽）或「十连」（一次摊开同一池最多 10 张）。翻牌后收下，装备和物资入库，能力直接生效。</p>';
     return { title: '安全屋 · 开卡', body: h, actions: btn('稍后再开', 'choose-cancel') };
   };
 
-  function v431DrawPool(pool) {
-    if (OPEN || OPEN10) return;
+  /* 从某个池里取出下一张未开卡（返回 {it, pack}，没有则 null） */
+  function v431TakePool(pool) {
     var packs = packList();
     for (var i = 0; i < packs.length; i++) {
       var p = packs[i];
       var pk = packKind(p);
       var hit = (pk === pool) || (pool === 'reg' && pk === 'wild');
       if (p.cards && p.cards.length && hit) {
-        var it = p.cards.shift();
-        OPEN_CHOICE = false;
-        OPEN = { cid: it.cid, pool: it.pool, flipped: false, pack: p };
-        render();
-        return;
+        return { it: p.cards.shift(), pack: p };
       }
     }
-    toast('这个池子今天没有未开卡了');
+    return null;
+  }
+
+  /* count 省略 = 单抽；10 = 十连（不足 10 张就全开） */
+  function v431DrawPool(pool, count) {
+    if (!pool) return;
+    if (OPEN || OPEN10) return;
+    var want = count || 1;
+    var picks = [];
+    for (var n = 0; n < want; n++) {
+      var r = v431TakePool(pool);
+      if (!r) break;
+      picks.push(r);
+    }
+    if (!picks.length) { toast('这个池子今天没有未开卡了'); return; }
+    OPEN_CHOICE = false;
+    if (want === 1) {
+      OPEN = { cid: picks[0].it.cid, pool: picks[0].it.pool, flipped: false, pack: picks[0].pack };
+      render();
+      return;
+    }
+    OPEN10 = { cards: picks.map(function (r) { return { cid: r.it.cid, pool: r.it.pool }; }), phase: 'back' };
+    render();
   }
   window.v431DrawPool = v431DrawPool;
 
+  /* 重新打开开卡（startOpen）时总是回到卡背列表 */
+  var _startOpen431 = startOpen;
+  startOpen = function () { V431_POOL_SEL = null; return _startOpen431.apply(this, arguments); };
+
   var _dispatch431 = dispatch;
   dispatch = function (a, arg) {
-    if (a === 'choose-pool') { if (OPEN_CHOICE) v431DrawPool(arg); return true; }
+    if (a === 'choose-pool') { if (OPEN_CHOICE) { V431_POOL_SEL = arg; render(); } return true; }
+    if (a === 'choose-pool1') { if (OPEN_CHOICE) v431DrawPool(V431_POOL_SEL, 1); return true; }
+    if (a === 'choose-pool10') { if (OPEN_CHOICE) v431DrawPool(V431_POOL_SEL, 10); return true; }
+    if (a === 'choose-back') { V431_POOL_SEL = null; render(); return true; }
+    if (a === 'choose-cancel') { V431_POOL_SEL = null; return _dispatch431.apply(this, arguments); }
     return _dispatch431.apply(this, arguments);
   };
 
@@ -8415,6 +8493,33 @@ routeInfoText = function () {
     return _die431.apply(this, arguments);
   };
 
+  /* ===================== H. 弹窗右上角关闭按钮 ===================== */
+  (function () {
+    var X_ACTS = { dismiss: 1, 'lo-close': 1, 'help-ok': 1 };
+    var _renderOverlay431x = renderOverlay;
+    renderOverlay = function () {
+      var r = _renderOverlay431x.apply(this, arguments);
+      try { v431AddPanelX(); } catch (e) { if (window.console) window.console.error(e); }
+      return r;
+    };
+    function v431AddPanelX() {
+      var ov = document.getElementById('overlay'); if (!ov) return;
+      var panel = ov.querySelector('.panel'); if (!panel || panel.querySelector('.v431-x')) return;
+      var foot = panel.querySelector('footer'); if (!foot) return;
+      var all = foot.querySelectorAll('button[data-act]'); var act = null;
+      for (var i = 0; i < all.length; i++) { if (X_ACTS[all[i].getAttribute('data-act')]) { act = all[i].getAttribute('data-act'); break; } }
+      if (!act) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'v431-x'; b.setAttribute('data-act', act);
+      b.setAttribute('aria-label', '关闭'); b.title = '关闭';
+      b.innerHTML = '✕';
+      var wrap = document.createElement('div');
+      wrap.className = 'v431-xwrap';
+      wrap.appendChild(b);
+      panel.insertBefore(wrap, panel.firstChild);
+    }
+  })();
+
   /* 测试钩子 */
   window.__v431 = {
     QLW: V431_QLW, ZC_BASE: V431_ZC_BASE, ELITE_KEYS: V431_ELITE_KEYS,
@@ -8422,6 +8527,892 @@ routeInfoText = function () {
     isElite: window.v431IsElite, isMutant: window.v431IsMutant, hpOverride: window.v431HpOverride, postInit: window.v431PostInit,
     ensureJobs: v431EnsureJobs, jobHere: window.v431JobHere, pickJobCell: v431PickJobCell,
     chooseUI: window.v431ChooseUI, drawPool: v431DrawPool, poolBacks: V431_POOL_BACKS
+  };
+})();
+
+
+/* =====================================================================
+ * v4.3.1-DeepSeek 增量模块 · 遭遇保底（2026-12-27）
+ *
+ *   同一格连续战斗 2 场 → 之后 4 小时（游戏内时间）内不再发生「随机遭遇」：
+ *     · 路上撞怪 / 虚掩门 / 搜索惊怪 / 暗房惊怪 / 砸门引怪 —— 全部屏蔽
+ *     · 换地图格子也照样屏蔽（保底挂在 st 上，不随格子重置）
+ *     · 主动寻怪 hunt() 与一切主动挑战不受限制
+ *       （红雾变异体 / 异变富集点调查 / 悬赏接取 / 潮汐之兽 / 讨伐首领 / 营救 / 巡逻队）
+ *   计数：每次「遭遇」= 1 场（组队连战按 1 场算）；战斗结束（胜 / 逃）后结算。
+ *   状态：st.pity = {k: 上一场所在格, n: 该格连续场数, until: 保底到期时刻(day*24+hour)}
+ * ===================================================================== */
+(function () {
+  'use strict';
+
+  function nowH() { return ((st && st.day) || 1) * 24 + ((st && st.hour) || 0); }
+  function tileK() { return (st && st.pos) ? (st.pos[0] + ',' + st.pos[1]) : ''; }
+  function P() {
+    if (!st.pity || typeof st.pity !== 'object') st.pity = { k: '', n: 0, until: 0 };
+    if (typeof st.pity.until !== 'number') st.pity.until = 0;
+    if (typeof st.pity.n !== 'number') st.pity.n = 0;
+    if (typeof st.pity.k !== 'string') st.pity.k = '';
+    return st.pity;
+  }
+
+  /* 随机遭遇是否被保底屏蔽（4 小时静默期内为 true） */
+  window.v431PityBlock = function () {
+    if (!st || st.dead) return false;
+    return P().until > nowH();
+  };
+  window.v431PityState = function () { return P(); };
+
+  /* 每开一场「遭遇」记 1 场：同格累加；换格重置为 1。
+     组队连战（cWin 里 mates 再 startCombat）算同一场：_inWin > 0 时不重复计数。 */
+  var _inWin = 0;
+  var _sc = startCombat;
+  startCombat = function () {
+    if (st && !st.dead && !_inWin) {
+      var p = P(), k = tileK();
+      if (p.k === k) p.n = (p.n || 0) + 1; else { p.k = k; p.n = 1; }
+    }
+    return _sc.apply(this, arguments);
+  };
+
+  /* 战斗结束（胜 / 逃）后结算：该格连续 2 场 → 4 小时静默（until = 结束时刻 + 4h） */
+  function arm() {
+    if (!st || st.dead) return;
+    var p = P();
+    if ((p.n || 0) >= 2) {
+      p.until = nowH() + 4;
+      p.n = 0;
+      addLog('这片地方暂时安静下来了 —— 接下来 4 小时不会再有随机遭遇（主动寻怪 / 挑战不受影响）。', 'log-hi');
+      if (typeof render === 'function' && !CB) { try { render(); } catch (e) {} }
+    }
+  }
+  var _cWin = cWin;
+  cWin = function () {
+    _inWin++;
+    try { return _cWin.apply(this, arguments); }
+    finally { _inWin--; if (_inWin === 0) arm(); }
+  };
+  var _cFlee = cFlee;
+  cFlee = function () {
+    var r = _cFlee.apply(this, arguments);
+    if (_inWin === 0) arm();
+    return r;
+  };
+})();
+
+
+/* =====================================================================
+ * v4.3.1-DeepSeek 增量模块 · 怪物攻击力重整 + 重击倍率 + 赤面屠夫「血雾光环」（2026-12-27）
+ *
+ * 一、攻击力目标（按玩家当前最大生命 H 的百分比；乘 pressAtkP 后落到目标刀数）
+ *    小怪 6.7–10% H（10–15 刀）· 精英 14.3–20%（5–7 刀）· 史诗 20–25%（4–5 刀）
+ *    传奇 25–33%（3–4 刀）· 首领 20–33%
+ *    改的是基础 m.atk：第 1 天 p=1 时即命中目标，第 15 天 p=1.408。
+ *    机制变异体（震荡 / 再生 / 防弹 / 荆棘 / 五重护体）有机制占模，攻击下压到史诗档
+ *      （约 5 刀）；HP 不动。
+ *    闪避怪 = 剧毒变异体 v43poison：不在调整范围，保持 13.6。
+ *    悬赏 job.atk 不走 MOBS.atk，不受本表影响。
+ * 二、重击倍率（2026-12-27 第二批）：整轮「蓄力 1 回合 + 重击 1 回合」摊平后，
+ *      每回合期望 = 普攻每回合期望 × 1.3–1.4。
+ *      口径：R = (min(95, hit+15)/100 × heavy) / (2 × min(95, hit)/100)
+ *          （重击命中 +15%；普攻命中 = m.hit；双方同吃闪避/护甲/狂暴，故同比消掉）
+ *      连击 = 0.7 × 2 段 = 正常伤害 × 1.4，已在此区间内，数值不动。
+ *      猛扑 0.8×必中不在本次口径内，不动。
+ *      特殊重击：潮汐二阶段「狂潮重击」2.6 → 2.3（R 1.38）；精密构造体「超载脉冲」
+ *        = m.heavy × CFG.c.mechPulseHeavyMult（1.2 → 1.05）→ 2.2×1.05 = 2.31（R 1.38），
+ *        m.heavy 本体取 2.2（R 1.31）。两处 CFG 由 build_v431.py 的 rep 改字面量。
+ * 三、赤面屠夫「血雾光环」：与 boss 战斗的整场，回合回体 = 正常值 ×0.8（四舍五入）。
+ * ===================================================================== */
+(function () {
+  'use strict';
+  if (typeof MOBS === 'undefined') return;
+
+  var ATK = {
+    /* 小怪（普通） */
+    youshi: 7.2, runner: 8.0, pashi: 8.8, tiegu: 8.8, shigu: 9.0, aoyue: 9.2,
+    hunter: 10.2, lingyao: 10.6, shith: 9.6, v43rescue: 10.2,
+    /* 精英 */
+    pangshi: 15.5, patrol: 16.0, brute: 15.5,
+    /* 史诗（apex） */
+    mechlord: 22.5, abyss: 25.5,
+    /* 首领 */
+    tide: 22.0, boss: 30.0,
+    /* 传奇 · 机制变异体（攻击下压；v43poison 闪避怪不动） */
+    v43shock: 20.5, v43regen: 20.5, v43bullet: 21.5, v43thorn: 21.0, v43guard: 19.5
+  };
+  for (var k in ATK) if (MOBS[k]) MOBS[k].atk = ATK[k];
+  window.v431MobAtk = ATK;
+
+  /* ---- 重击倍率：整轮摊平后期望 = 普攻 1.3–1.4 倍 ---- */
+  var HEAVY = {
+    youshi: 2.2, runner: 2.3, pashi: 2.25, tiegu: 2.2, shigu: 2.25, aoyue: 2.25,
+    hunter: 2.25, lingyao: 2.4, shith: 2.25, v43rescue: 2.25,
+    pangshi: 2.2, patrol: 2.25, brute: 2.2,
+    mechlord: 2.2, abyss: 2.3,
+    tide: 2.25, boss: 2.25,
+    v43shock: 2.25, v43regen: 2.25, v43bullet: 2.25, v43thorn: 2.25, v43guard: 2.25,
+    v43poison: 2.25   /* 闪避怪：攻击力不动（13.6），重击倍率同表拉齐到 1.34× */
+  };
+  for (var hk in HEAVY) if (MOBS[hk]) MOBS[hk].heavy = HEAVY[hk];
+  window.v431MobHeavy = HEAVY;
+  /* 重击期望倍率（供测试/调参）：整轮摊平 vs 普攻 */
+  window.v431HeavyRatio = function (key) {
+    var m = MOBS[key]; if (!m) return 0;
+    var p = Math.min(95, m.hit) / 100, pp = Math.min(95, m.hit + 15) / 100;
+    return pp * (m.heavy || 2) / (2 * p);
+  };
+
+  /* ---- 赤面屠夫光环：回合回体 ×0.8 ---- */
+  var _staRegenTotal = staRegenTotal;
+  staRegenTotal = function () {
+    var v = _staRegenTotal.apply(this, arguments);
+    if (typeof CB !== 'undefined' && CB && CB.key === 'boss') v = Math.round(v * 0.8);
+    return v;
+  };
+  window.v431BossAura = function () { return !!(typeof CB !== 'undefined' && CB && CB.key === 'boss'); };
+
+  var _sc = startCombat;
+  startCombat = function () {
+    var r = _sc.apply(this, arguments);
+    if (typeof CB !== 'undefined' && CB && CB.key === 'boss') cLog('赤面屠夫张开「血雾光环」—— 本场战斗回合回体只有正常的 80%。');
+    return r;
+  };
+})();
+
+
+/* =====================================================================
+ * v4.3.1-DeepSeek 增量模块 · 修仙「气点」体系重做（2026-12-27）
+ *
+ *  旧：灵力每回合自动回满、灵气弹耗 3、神识冲击耗 5 且必眩晕 1 回合
+ *      → 技能循环没有约束（灵气弹 / 眩晕冲击可无限连放）。
+ *  新：灵力改名「气点」，不再自动回复，改由「灵气弹」攒点：
+ *    · 四阶段气点上限：3 / 4 / 5 / 7（三套曲线预设统一，精神不再加气点上限/回复）
+ *    · 气点跨战斗保留（存在 st.qiPoints，开战读取，不因开战/胜利清零）
+ *    · 灵气弹：不耗气点，命中后 +1 气点（上限封顶），照旧叠悟道
+ *    · 神识冲击（大招，第 3 阶段解锁）：消耗全部气点
+ *        伤害 = 原神识冲击伤害 × 气点倍率（1 点 ×1.00，每多 1 点 +100% → N 点 ×N；2026-12-27 由 +55% 上调：32 天精英 3000+ 血，旧倍率 7 点仅 ×4.3 偏低）
+ *        消耗 > 3 点 → 眩晕 1 回合；> 5 点 → 眩晕 2 回合；≤ 3 点不眩晕
+ *    · 击杀返还灵力 / 每回合回灵 / 精神加气点上限与回复 全部停用
+ *
+ *  悟道（2026-12-27 二次改版，废除 v4.1「破势·归一」的消耗与清零）：
+ *    · 灵气弹命中：悟道 +1 层；神识冲击：悟道 +2 层
+ *    · 上限统一 8 层（与阶段无关）；每层使灵气技伤害 +stackPct[阶段]（曲线预设原值）
+ *    · 叠满 8 层后，本场战斗一直保持满层增伤，不再消耗、不再清零；
+ *      下一场战斗（routeCombatInit）仍从 0 层开始。
+ * ===================================================================== */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof CURVE === 'undefined') return;
+
+  var QI_MAX = [3, 4, 5, 7];      /* 阶段 1–4 的气点上限 */
+  var WUDAO_MAX = 8;               /* 悟道层数上限（四阶段统一） */
+  var WUDAO_GAIN = { qi: 1, mind: 2 };  /* 灵气弹 +1 层 / 神识冲击 +2 层 */
+  var PER_POINT = 1.0;             /* 大招：每多消耗 1 点气点，伤害 +100%（N 点 = ×N） */
+  var STUN1_OVER = 3, STUN2_OVER = 5;
+  var PER_POINT_PCT = Math.round(PER_POINT * 100);
+
+  function qiIdx() { return Math.max(1, Math.min(4, (st && st.routeStage) || 1)) - 1; }
+
+  window.v431QiMax = function () { return QI_MAX[qiIdx()]; };
+  window.v431QiPer = PER_POINT;
+  window.v431WudaoMax = WUDAO_MAX;
+  window.v431WudaoGain = function (id) { return WUDAO_GAIN[id] || 0; };
+  window.v431QiMult = function (n) {
+    n = Math.floor(Number(n) || 0);
+    return n <= 1 ? 1 : 1 + PER_POINT * (n - 1);
+  };
+  window.v431QiStun = function (n) {
+    n = Math.floor(Number(n) || 0);
+    return n > STUN2_OVER ? 2 : (n > STUN1_OVER ? 1 : 0);
+  };
+  /* 持久化的气点（开战时读这个） */
+  window.v431QiSaved = function () {
+    if (!st) return 0;
+    var v = Math.floor(Number(st.qiPoints) || 0);
+    if (v < 0) v = 0;
+    return Math.min(v, window.v431QiMax());
+  };
+
+  /* ---------- 改写三套预设的 xiuxian 数值（统一气点上限、停用回灵/返还/旧耗点） ---------- */
+  try {
+    ['A', 'B', 'C'].forEach(function (k) {
+      var p = (typeof EVO_PRESETS !== 'undefined') ? EVO_PRESETS[k] : null;
+      var x = p && p.xiuxian;
+      if (!x) return;
+      x.qiMax = QI_MAX.slice();
+      x.qiRegen = [0, 0, 0, 0];
+      x.boltCost = 0;
+      x.killRefund = [0, 0, 0, 0];
+      x.mindCost = 0;               /* 旧字段停用：大招改为消耗全部气点 */
+      x.stackMax = [WUDAO_MAX, WUDAO_MAX, WUDAO_MAX, WUDAO_MAX];  /* 悟道 8 层封顶 */
+    });
+    if (typeof V41_CFG !== 'undefined' && V41_CFG && V41_CFG.xiu) {
+      V41_CFG.xiu.qiMaxBonusCap = 0;   /* 精神不再加气点上限 */
+      V41_CFG.xiu.qiRegenBonusCap = 0; /* 精神不再加气点回复 */
+    }
+  } catch (e) { if (typeof console !== 'undefined') console.error('v431Qi patch', e); }
+
+  /* ---------- 开战：读持久化的气点，而不是回满 ---------- */
+  var _routeCombatInit431qi = routeCombatInit;
+  routeCombatInit = function () {
+    var r = _routeCombatInit431qi.apply(this, arguments);
+    if (CB && st && st.route === 'xiuxian') {
+      CB.qiMax = window.v431QiMax();
+      CB.qi = window.v431QiSaved();
+    }
+    return r;
+  };
+
+  /* ---------- 主动技列表（文案与可点状态跟新规则一致） ---------- */
+  var _routeAbilities431qi = routeAbilities;
+  routeAbilities = function () {
+    if (!CB || !st || st.route !== 'xiuxian') return _routeAbilities431qi.apply(this, arguments);
+    var q = Math.max(0, Math.floor(CB.qi || 0));
+    var qmax = window.v431QiMax();
+    var arr = [{
+      id: 'qi', name: '灵气弹',
+      desc: xiuBoltDmg('qi') + ' 伤害 · 无视护甲 · 必中 · 命中后 +1 气点 · 悟道 +1',
+      cost: '不耗气点', can: true
+    }];
+    if (xStage() >= 2) {
+      var base = xiuBoltDmg('mind');
+      var mul = q > 0 ? window.v431QiMult(q) : 1;
+      var dmg = Math.max(1, Math.round(base * mul));
+      var stun = window.v431QiStun(q);
+      var desc = q > 0
+        ? (dmg + ' 伤害（' + q + ' 点 ×' + mul.toFixed(2) + '）· 无视护甲 · 必中 · ' + (stun ? ('眩晕 ' + stun + ' 回合') : '不眩晕') + ' · 悟道 +2')
+        : ('消耗全部气点 · 无视护甲 · 必中 · 悟道 +2 · 先用灵气弹攒点');
+      arr.push({
+        id: 'mind', name: '神识冲击', desc: desc,
+        cost: q > 0 ? ('消耗全部 ' + q + ' 气点') : ('需 1 气点（上限 ' + qmax + '）'),
+        can: q >= 1
+      });
+    }
+    return arr;
+  };
+
+  /* ---------- 重写修仙主动技（在 v4.1 包装之后） ---------- */
+  var _cRoute431qi = cRoute;
+  cRoute = function (id) {
+    if (!CB || CB.over || st.dead || st.route !== 'xiuxian') return _cRoute431qi.apply(this, arguments);
+    if (id !== 'qi' && id !== 'mind') return _cRoute431qi.apply(this, arguments);
+
+    var xc = CURVE.xiuxian, xs = xStage();
+    var q = Math.max(0, Math.floor(CB.qi || 0));
+
+    if (id === 'mind') {
+      if (xStage() < 2) return toast('尚未领悟此能力');
+      if (q < 1) return toast('气点不足：先用「灵气弹」攒气点');
+    }
+
+    var cb = CB;
+    var consumed = id === 'mind' ? q : 0;
+    var mult = id === 'mind' ? window.v431QiMult(consumed) : 1;
+    var stunTurns = id === 'mind' ? window.v431QiStun(consumed) : 0;
+    var smax = xc.stackMax[xs] || WUDAO_MAX;
+    var before = Math.min(smax, CB.xiuStacks || 0);
+    var pct = Math.round((xc.stackPct[xs] || 0) * 100);
+
+    /* 悟道（新）：不再有「破势·归一」的 ×releaseMult 与清零；叠满后本场战斗一直保持满层增伤 */
+    var d;
+    if (id === 'mind') CB.qi = 0;               /* 先清空气点（消耗全部） */
+    d = xiuBoltDmg(id);
+    if (id === 'mind' && mult !== 1) d = Math.max(1, Math.round(d * mult));
+
+    try {
+      if (id === 'qi') CB.qi = Math.min(CB.qiMax || window.v431QiMax(), (CB.qi || 0) + 1);
+      if (st) st.qiPoints = Math.max(0, Math.min(window.v431QiMax(), Math.floor(CB.qi || 0)));
+      CB.xiuStacks = Math.min(smax, before + WUDAO_GAIN[id]);
+      CB.hp = dmgEnemy422(CB, d);
+      CB_FX = 'hit'; CB_FLOAT = { t: '−' + d, k: 'hit' };
+
+      if (id === 'mind') {
+        if (st.routeStats) st.routeStats.mind++;
+        if (stunTurns > 0) { CB.stun = stunTurns; CB.pendingHeavy = false; }
+        cLog('神识冲击！消耗全部 ' + consumed + ' 点气点：−' + d + ' 血（无视护甲 ×' + mult.toFixed(2)
+          + (stunTurns ? ' · 眩晕 ' + stunTurns + ' 回合' : ' · 未眩晕')
+          + ' · ' + CB.name + ' 剩 ' + CB.hp + ' · 悟道 ' + CB.xiuStacks + '/' + smax + '）');
+      } else {
+        if (st.routeStats) st.routeStats.bolt++;
+        cLog('灵气弹！命中：−' + d + ' 血（无视护甲 · ' + CB.name + ' 剩 ' + CB.hp
+          + ' · 气点 ' + CB.qi + '/' + CB.qiMax + ' · 悟道 ' + CB.xiuStacks + '/' + smax + '）');
+      }
+      var justFull = before < smax && CB.xiuStacks >= smax;
+      if (justFull) cLog('悟道圆满（' + smax + ' 层）：本场战斗灵气技伤害一直保持 +' + (pct * smax) + '%，不再消耗。');
+      curveGain(CURVE_GAIN.xiuCast);
+
+      var ret;
+      if (CB.hp <= 0) { cWin(); ret = undefined; }
+      else { ret = cAfter(); }
+      return ret;
+    } catch (e) {
+      if (typeof console !== 'undefined') console.error('v431Qi cRoute', e);
+      throw e;
+    }
+  };
+
+  /* ==================== 第 3 阶段「气点之道」二选一（2026-12-27） ====================
+   * 踏入第 3 阶段时弹窗二选一（选定后不可更改）：
+   *   kill —— 杀敌回气：每次击杀气点 +2（不超过上限）
+   *   turn —— 回合回气：每个回合开始时气点 +1
+   * 选择存在 st.qiPath；按钮走 dispatch 包装（data-act="qi-path"）。
+   * 弹窗分支由 build_v431.py 接在 renderOverlay 的 curveNews 之后；
+   * 进化面板「阶段与突破」页会显示已选之道（v431QiPathLine）。
+   * ==================================================================== */
+  var PATH_NAME = { kill: '杀敌回气', turn: '回合回气' };
+  window.v431QiPathName = function (k) { return PATH_NAME[k] || ''; };
+  window.v431QiPathReady = function () {
+    return !!(st && st.route === 'xiuxian' && (st.routeStage || 0) >= 3 && !st.qiPath);
+  };
+  window.v431QiPathBody = function () {
+    return '<p>踏入「完全进化」，气点有了新的来源 —— <b>二选一，选定后不可更改</b>。</p>'
+      + '<div class="v431-qp">'
+      + '<div class="v431-qpc"><b>杀敌回气</b><p>每击杀 1 个敌人，气点 <b>+2</b>（不超过上限）。<br><small>清群、连续作战更顺。</small></p></div>'
+      + '<div class="v431-qpc"><b>回合回气</b><p>每个回合开始时，气点 <b>+1</b>。<br><small>大招来得更快，长战斗更稳。</small></p></div>'
+      + '</div>'
+      + '<p><small>灵气弹命中 +1 气点、气点上限、神识冲击按点数倍增与眩晕的规则不变。</small></p>';
+  };
+  window.v431QiPathActions = function () {
+    return btn('选「杀敌回气」', 'qi-path', { arg: 'kill', cls: 'primary' })
+      + btn('选「回合回气」', 'qi-path', { arg: 'turn', cls: 'primary' });
+  };
+  window.v431QiPathLine = function () {
+    if (!st || st.route !== 'xiuxian' || !st.qiPath) return '';
+    return '<p>气点之道：<b>' + (PATH_NAME[st.qiPath] || st.qiPath) + '</b>（已选定，不可更改）</p>';
+  };
+  window.v431QiPick = function (which) {
+    if (!window.v431QiPathReady() || !PATH_NAME[which]) return false;
+    st.qiPath = which;
+    addLog('气点之道：选定了「' + PATH_NAME[which] + '」'
+      + (which === 'kill' ? '（此后每次击杀 +2 气点）' : '（此后每回合开始 +1 气点）'), 'log-hi');
+    toast('已选定：' + PATH_NAME[which] + '（不可更改）');
+    modal = null;
+    render();
+    return true;
+  };
+
+  (function () {
+    if (typeof document === 'undefined' || document.getElementById('v431-qi-style')) return;
+    var el = document.createElement('style'); el.id = 'v431-qi-style';
+    el.textContent = '.v431-qp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}'
+      + '.v431-qpc{border:1.5px solid #8a6a3c;border-radius:10px;padding:10px 12px;background:#0000000a}'
+      + '.v431-qpc>b{font-size:15px}.v431-qpc p{margin:4px 0 0}';
+    if (document.head) document.head.appendChild(el);
+  })();
+
+  /* 击杀回气（任意击杀，cWin 时结算；在 v431_pity 的 cWin 包装之外再包一层） */
+  var _cWin431qi = cWin;
+  cWin = function () {
+    if (CB && !CB.over && st && st.route === 'xiuxian' && st.qiPath === 'kill') {
+      var qm = CB.qiMax || window.v431QiMax();
+      CB.qi = Math.min(qm, (CB.qi || 0) + 2);
+      st.qiPoints = Math.max(0, Math.floor(CB.qi || 0));
+    }
+    return _cWin431qi.apply(this, arguments);
+  };
+
+  /* 回合回气（routeTurnStart 包在最外层；此时已有回灵为 0） */
+  var _routeTurnStart431qi = routeTurnStart;
+  routeTurnStart = function () {
+    var r = _routeTurnStart431qi.apply(this, arguments);
+    if (CB && !CB.over && st && st.route === 'xiuxian' && st.qiPath === 'turn') {
+      var qm = CB.qiMax || window.v431QiMax();
+      CB.qi = Math.min(qm, (CB.qi || 0) + 1);
+      st.qiPoints = Math.max(0, Math.floor(CB.qi || 0));
+    }
+    return r;
+  };
+
+  /* 战斗状态行加上已选之道 */
+  var _routeInfoText431qi = routeInfoText;
+  routeInfoText = function () {
+    var s = _routeInfoText431qi.apply(this, arguments);
+    if (s && CB && st && st.route === 'xiuxian') {
+      /* 旧「悟道 n」与 v4.1「破势·归一就绪」都换成新显示（悟道不再消耗） */
+      s = s.replace(/ · 悟道 \d+/, '').replace(' · 破势·归一就绪', '');
+      var xc = CURVE.xiuxian, xs = xStage();
+      var smax = xc.stackMax[xs] || WUDAO_MAX, cur = Math.min(smax, CB.xiuStacks || 0);
+      s += ' · 悟道 ' + cur + '/' + smax;
+      if (cur >= smax) s += '（圆满 +' + (Math.round((xc.stackPct[xs] || 0) * 100) * smax) + '%）';
+      if (st.qiPath && PATH_NAME[st.qiPath]) s += ' · ' + PATH_NAME[st.qiPath];
+    }
+    return s;
+  };
+
+  /* dispatch 拦截新按钮 */
+  var _dispatch431qi = dispatch;
+  dispatch = function (a, arg, el) {
+    if (a === 'qi-path') { window.v431QiPick(arg); return true; }
+    return _dispatch431qi.apply(this, arguments);
+  };
+})();
+
+
+/* ======================================================================
+ * v4.3.1-DeepSeek · 战斗界面改版（2026-12-27，按确认草图实装）
+ * ----------------------------------------------------------------------
+ *   上半 左右分：
+ *     我方 头像 / 生命 / 体力 / 气点·悟道·资源 pills / 状态行
+ *     敌方 头像 / 生命 / 威胁·护甲·攻击·敏捷 / 意图框（头像下方）
+ *   下半 2×2：普通攻击 / 技能 / 道具 / 防御
+ *     技能 → 子界面：上排已学技能 + 下排路线主动
+ *            修仙＝仙法（灵气弹 / 神识冲击）；机械＝机械装置；
+ *            异变没有下排，只显示上排「技能」。
+ *     道具 → 子界面：两页签 战斗道具（底牌） / 消耗品（原「瞬发道具」）
+ *     防御 → 子界面：防守 / 闪避 / 蓄力 / 撤离
+ *   子界面是叠在主面板上的浅色蒙层弹窗：主界面仍可见（不消失）。
+ *   所有按钮仍走原 data-act（c-atk / c-skill / c-route / c-zc / c-item /
+ *   c-def / c-dodge / c-wait / c-flee）；只新增 UI 开关 act：
+ *   c-ui-skill / c-ui-items / c-ui-def / c-ui-close / c-ui-ittab。
+ * ====================================================================== */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  var TAB = null;       /* 'skill' | 'items' | 'def' | null */
+  var ITEMTAB = null;   /* 'zc' | 'cons' | null（null = 按背包内容自动） */
+
+  window.v431FightUI = {
+    tab: function () { return TAB; },
+    itemTab: function () { return ITEMTAB; }
+  };
+
+  /* ---------------- 样式 ---------------- */
+  var CSS = [
+    /* 主面板加高（原 745px 宽） */
+    '.battle{width:min(920px,96vw);padding:22px 26px 16px}',
+    '.battle .fighttitle{margin-bottom:12px}',
+    '.vf-duel{display:grid;grid-template-columns:1fr 1fr;gap:14px}',
+    '.vf-card{position:relative;border:1px solid #c99d54;background:linear-gradient(180deg,#1e4a4b,#0d2528);padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px}',
+    '.vf-who{display:flex;gap:12px;align-items:flex-start}',
+    '.vf-face{width:96px;flex:none;border:2px solid #c99d54;overflow:hidden;box-shadow:0 0 0 1px #4c3418}',
+    '.vf-face .face{width:100%;height:auto}',
+    '.vf-id{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}',
+    '.vf-nm{display:flex;align-items:baseline;gap:6px}',
+    '.vf-nm b{font:800 20px var(--font);color:#f6e8c2}',
+    '.vf-nm .vf-lv{font-size:12px;color:#a9cfd0}',
+    '.vf-nm .vf-num{margin-left:auto;font:700 17px sans-serif;color:#ffd9a1}',
+    '.vf-id .bar{height:12px}',
+    '.vf-line{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#cfe9e5}',
+    '.vf-line .bar{flex:1;min-width:50px;height:9px}',
+    '.vf-line span{white-space:nowrap;color:#a9cfd0}',
+    '.vf-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}',
+    '.vf-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border:1px solid #3e7678;border-radius:14px;font-size:12.5px;color:#bfeeee;background:#0c2f33}',
+    '.vf-pill b{font-size:13px;color:#fff3c9}',
+    '.vf-pill em{font-style:normal;font-size:11.5px;color:#ffd27a}',
+    '.vf-pill.buff{border-color:#8a6a3a;color:#f0d9a2}',
+    '.vf-pip{display:inline-flex;gap:2px}',
+    '.vf-pip i{width:8px;height:8px;border-radius:50%;background:#1c3f45;box-shadow:0 0 0 1px #3c7b7e inset;display:inline-block}',
+    '.vf-pip i.on{background:#7fe3f0;box-shadow:0 0 4px #38c6da}',
+    '.vf-pip.wu i.on{background:#ffcf6e;box-shadow:0 0 4px #ffbb3d}',
+    '.vf-status{font-size:12px;color:#cbbf9c;border-top:1px dashed #3e6a66;padding-top:6px;line-height:1.55}',
+    '.vf-status b{color:#ffe3ad}',
+    '.vf-intent{margin-top:auto;background:#552a21;border:1px solid #be7742;border-left:4px solid #e09a4e;padding:8px 11px;display:flex;flex-direction:column;gap:2px;color:#ffda9f}',
+    '.vf-in-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}',
+    '.vf-intent .lab{font:800 13px var(--font);letter-spacing:1px;color:#f0b46d;border-right:1px solid #be7742;padding-right:7px}',
+    '.vf-intent b{font:800 17px var(--font)}',
+    '.vf-intent small{font-size:12px;color:#e9c695}',
+    '.vf-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}',
+    '.vf-tile{display:flex;align-items:center;gap:11px;text-align:left;border-radius:3px;padding:12px 14px;border:1px solid #c99d54;background:linear-gradient(160deg,#22504f,#122e31);color:#f6e8c2;font:inherit;cursor:pointer}',
+    '.vf-tile:disabled{opacity:.5;cursor:default}',
+    '.vf-tile .ic{flex:none;width:40px;height:40px;border:1px solid #a9854e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#ffdda0;background:#0b2a2d}',
+    '.vf-tile .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}',
+    '.vf-tile b{font:800 21px var(--font)}',
+    '.vf-tile small{font-size:12.5px;color:#e6d3a8}',
+    '.vf-tile em{margin-left:auto;flex:none;font-style:normal;font-size:12px;color:#a6e6ea;background:#12363a;border:1px solid #2f6265;padding:3px 8px;border-radius:3px;white-space:nowrap}',
+    '.vf-tile.atk{background:linear-gradient(160deg,#a5542c,#6b2a19);border-color:#e0aa5c}',
+    '.vf-tile.atk em{background:#4a1d12;border-color:#b46c3d;color:#ffd9a1}',
+    '.vf-tile.dfn{background:linear-gradient(160deg,#1f3f52,#122732)}',
+    '.vf-tile.itm{background:linear-gradient(160deg,#3e3c26,#1f2117);border-color:#b9985a}',
+    '.vf-tile.sk2{background:linear-gradient(160deg,#243e5a,#142536);border-color:#8aa9d8}',
+    '.vf-foot{display:flex;justify-content:flex-end;gap:10px;font-size:12px;color:#9ab7b4;margin-top:8px}',
+    '.battle .clog{margin-top:10px;font-size:13.5px;line-height:1.7;max-height:110px}',
+    /* 子界面：叠在主面板上的浅色蒙层（主界面不消失） */
+    '.vf-shade{position:absolute;inset:0;display:grid;place-items:center;background:#04101259;z-index:6;padding:14px}',
+    '.vf-dialog{width:min(880px,100%);max-height:92%;overflow:auto;padding:14px 20px 16px;border:2px solid #d4aa5d;background:linear-gradient(140deg,#173f40,#10262b 70%);box-shadow:0 10px 50px #000b;color:#f6e8c2}',
+    '.vf-dh{display:flex;align-items:center;gap:8px;margin-bottom:6px}',
+    '.vf-dh b{font:800 20px var(--font);color:var(--sand);flex:1}',
+    '.vf-x{width:26px;height:26px;border-radius:50%;border:2px solid #e5bd6d;background:#f4dc9f;color:#402913;font:700 14px sans-serif;line-height:1}',
+    '.vf-sub{font-size:12px;color:#d9c79a;margin-bottom:6px}',
+    '.vf-lab{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font:800 15px var(--font);color:#ffd995}',
+    '.vf-lab small{font:600 11px sans-serif;color:#9ab7b4}',
+    '.vf-lab:after{content:\'\';flex:1;height:1px;background:linear-gradient(90deg,#c99d54,transparent)}',
+    '.vf-row{display:flex;flex-wrap:wrap;gap:8px}',
+    '.vf-c{flex:1 1 190px;max-width:100%;text-align:left;display:flex;flex-direction:column;gap:3px;border:2px solid #7d6b45;border-radius:3px;padding:7px 10px;background:linear-gradient(160deg,#22484b,#122e31);color:#f6e8c2;font:inherit;cursor:pointer}',
+    '.vf-c b{font:800 16px var(--font);color:#fff3c9;display:flex;justify-content:space-between;align-items:baseline;gap:6px}',
+    '.vf-c b i{font:600 11px sans-serif;font-style:normal;color:#c9b487}',
+    '.vf-c span{font-size:12px;color:#e6d3a8;line-height:1.4}',
+    '.vf-c em{font-style:normal;font-size:11.5px;color:#a6e6ea;margin-top:2px}',
+    '.vf-c.skillskill{border-color:#8fb0de}',
+    '.vf-c.spell{border-color:#d2a24e;background:linear-gradient(160deg,#3f3a22,#241f12)}',
+    '.vf-c.spell em{color:#ffd9a1}',
+    '.vf-c[disabled]{opacity:.5;cursor:default}',
+    '.vf-tabs{display:flex;gap:6px;margin-bottom:8px}',
+    '.vf-tab{padding:5px 12px;border:1px solid #c99d54;background:#123033;color:#f0dca9;font:700 13px var(--font);border-radius:2px;cursor:pointer}',
+    '.vf-tab.on{background:linear-gradient(#f4dc9f,#d4ac65);color:#402913}',
+    '.vf-items{display:flex;flex-direction:column;gap:8px}',
+    '.vf-it{display:flex;align-items:center;gap:10px;border:1px solid #c99d54;background:linear-gradient(160deg,#1e4a4b,#0d2528);padding:7px 10px}',
+    '.vf-it-ic{width:34px;flex:none;border:1px solid #a9854e;background:#0b2a2d}',
+    '.vf-it-ic .icon{width:100%;height:auto}',
+    '.vf-it .tx{flex:1;min-width:0}',
+    '.vf-it .tx b{display:block;font:800 14px var(--font);color:#fff1c9}',
+    '.vf-it .tx small{font-size:11.5px;color:#e0cda0}',
+    '.vf-use{flex:none;font-size:12px;padding:3px 10px}',
+    '.vf-empty{font-size:12.5px;color:#a9c3c0;margin:4px 0}',
+    '@media(max-width:700px){.battle{width:96vw;padding:12px}.vf-duel{grid-template-columns:1fr;gap:9px}.vf-grid{grid-template-columns:1fr 1fr;gap:8px}.vf-face{width:64px}.vf-tile{padding:8px 9px;gap:7px}.vf-tile b{font-size:17px}.vf-tile .ic{width:30px;height:30px;font-size:16px}.vf-tile em{display:none}.vf-dialog{padding:10px 12px}.vf-c{flex-basis:100%}}'
+  ].join('\n');
+
+  if (!document.getElementById('v431-fightui-css')) {
+    var styleEl = document.createElement('style');
+    styleEl.id = 'v431-fightui-css';
+    styleEl.textContent = CSS;
+    document.head.appendChild(styleEl);
+  }
+
+  /* ---------------- 小部件 ---------------- */
+  function pips(n, max, cls) {
+    var h = '<span class="vf-pip' + (cls ? ' ' + cls : '') + '">';
+    for (var i = 0; i < max; i++) h += '<i' + (i < n ? ' class="on"' : '') + '></i>';
+    return h + '</span>';
+  }
+
+  function heroPills(c) {
+    var h = '';
+    if (st.route === 'xiuxian') {
+      var qmax = CB.qiMax || window.v431QiMax(), q = CB.qi || 0;
+      var xc = CURVE.xiuxian, xs = xStage();
+      var smax = xc.stackMax[xs] || 0, s = CB.xiuStacks || 0;
+      h += '<span class="vf-pill"><b>气点</b> ' + q + '/' + qmax + ' ' + pips(q, qmax) + '</span>';
+      h += '<span class="vf-pill wu"><b>悟道</b> ' + s + '/' + smax + ' ' + pips(s, smax, 'wu')
+        + (smax && s >= smax ? ' <em>圆满 +' + Math.round((xc.stackPct[xs] || 0) * smax * 100) + '%</em>' : '') + '</span>';
+      if (st.qiPath && typeof window.v431QiPathName === 'function') {
+        var pn = window.v431QiPathName(st.qiPath);
+        if (pn) h += '<span class="vf-pill">' + pn + '</span>';
+      }
+    } else if (st.route) {
+      var rt = routeInfoText();
+      if (rt) h += '<span class="vf-pill">' + rt + '</span>';
+    }
+    var bf = [];
+    if (c.buffs) for (var k in c.buffs) if (c.buffs[k] > 0) bf.push((BUFF_NAME[k] || k) + ' ' + c.buffs[k] + '回合');
+    if (bf.length) h += '<span class="vf-pill buff">' + bf.join(' · ') + '</span>';
+    return h ? '<div class="vf-pills">' + h + '</div>' : '';
+  }
+
+  /* ---------------- 上半：左右两栏 ---------------- */
+  function heroCard() {
+    var c = CB, w = weaponInfo(), ci = critInfo();
+    var wtxt = w.name + (w.cid
+      ? (w.gun ? '（' + LV_NAME[w.gunLvl] + '色枪 · 可用弹 ' + ammoUsable(w.gunLvl) + '）' : (CARDS[w.cid].inf ? ' ∞' : ' ' + st.loadout.equip.weapon.dur + '/10'))
+      : '');
+    var stat = '护甲 ' + armorVal() + ' · 敏捷 ' + st.attrs.agi + ' · 暴击 ' + ci.p + '% ×' + ci.m
+      + ' · 连击 ×' + c.combo + (c.counter ? ' · 反击 ×' + c.counter : '')
+      + ' · ' + wtxt + ' · 子弹 ' + ammoSummary();
+    return '<div class="vf-card" id="hero">'
+      + '<div class="vf-who"><div class="vf-face">' + face(0) + '</div>'
+      + '<div class="vf-id">'
+      + '<div class="vf-nm"><b>幸存者</b><span class="vf-lv">Lv.' + survivorLv() + '</span><span class="vf-num">' + st.hp + '/' + maxHp() + '</span></div>'
+      + bar(st.hp, maxHp())
+      + '<div class="vf-line">体力 ' + st.sta + '/' + staMax() + ' ' + bar(st.sta, staMax(), 'sta') + '<span>回合回体 +' + staRegenTotal() + '</span></div>'
+      + heroPills(c)
+      + '</div></div>'
+      + '<div class="vf-status">' + stat + '</div>'
+      + '</div>';
+  }
+
+  function foeCard(c, m, d, intent) {
+    return '<div class="vf-card" id="foe">'
+      + '<div class="vf-who"><div class="vf-face">' + face(MOB_FACE[c.key] || 1) + '</div>'
+      + '<div class="vf-id">'
+      + '<div class="vf-nm"><b>' + c.name + '</b><span class="vf-num">' + c.hp + '/' + c.max + '</span></div>'
+      + bar(c.hp, c.max)
+      + '<div class="vf-status" style="border-top:0;padding-top:0"><span title="威胁等级：每 2 天升 1 级（按当前天数算的怪物档位）">威胁 ' + (tier() + 1) + '</span> · 护甲 ' + mobArmor() + ' · 攻击 ' + Math.round(c.atk) + ' · 敏捷 ' + m.agi + '</div>'
+      + '</div></div>'
+      + '<div class="vf-intent"><div class="vf-in-line"><span class="lab">意图</span><b>' + intent + '</b></div>'
+      + (d ? '<small>命中预计 ' + d + ' 伤害 · 剩 ' + Math.max(0, st.hp - d) + ' 生命</small>' : '')
+      + '</div></div>';
+  }
+
+  /* ---------------- 下半：2×2 ---------------- */
+  function tiles(c, w, ci, p) {
+    var nZc = 0, nCons = 0;
+    st.loadout.bag.forEach(function (it) {
+      var cc = CARDS[it.cid]; if (!cc) return;
+      if (cc.form === 'zc') nZc++;
+      else if (usableNow(it.cid, true)) nCons++;
+    });
+    var ra = routeAbilities();
+    var raTag = st.route === 'jixie' ? '机械' : (st.route === 'xiuxian' ? '仙法' : '');
+    var skillInfo = '技能 ' + st.skills.length + ' 项' + (ra.length && raTag ? ' · ' + raTag + ' ' + ra.length + ' 项' : '');
+    var itemInfo = '战斗道具（底牌）' + nZc + ' · 消耗品 ' + nCons;
+    var defInfo = '防守 · 闪避（剩 ' + c.dodgeLeft + '）· 撤离 ' + (35 + st.mast.dodge * 2) + '%';
+    return '<button class="vf-tile atk" data-act="c-atk"' + (w.sc > st.sta ? ' disabled' : '') + '>'
+      + '<span class="ic">⚔</span>'
+      + '<span class="tt"><b>普通攻击</b><small>' + p.dmg + ' 伤害 · ' + p.hitP + '% 命中 · 暴击率 ' + ci.p + '%'
+      + (w.gun ? ' · 耗 1 发' + LV_NAME[w.gunLvl] + '弹' : '') + (p.dmg >= c.hp ? ' · 可击杀' : ' · 命中剩 ' + (c.hp - p.dmg)) + '</small></span>'
+      + '<em>耗 ' + w.sc + ' 体力</em></button>'
+      + '<button class="vf-tile sk2" data-act="c-ui-skill"><span class="ic">✦</span>'
+      + '<span class="tt"><b>技能</b><small>' + skillInfo + '</small></span><em>打开列表</em></button>'
+      + '<button class="vf-tile itm" data-act="c-ui-items"><span class="ic">▣</span>'
+      + '<span class="tt"><b>道具</b><small>' + itemInfo + '</small></span><em>打开道具页</em></button>'
+      + '<button class="vf-tile dfn" data-act="c-ui-def"><span class="ic">⛨</span>'
+      + '<span class="tt"><b>防御</b><small>' + defInfo + '</small></span><em>选择动作</em></button>';
+  }
+
+  /* ---------------- 子界面：技能 ---------------- */
+  function skillDialog() {
+    const c = CB, w = weaponInfo();
+    var row1 = '';
+    for (const id of st.skills) {
+      const s = CARDS[id], pay = skillPay(s);
+      let bad = false, txt = '';
+      if (pay === 'ammo' && (!w.gun || ammoUsable(w.gunLvl || 0) < s.ammo)) {
+        bad = true;
+        txt = w.gun ? ('需 ' + s.ammo + ' 发' + LV_NAME[w.gunLvl] + '色及以上子弹（现有 ' + ammoUsable(w.gunLvl || 0) + '）') : ('需枪械和 ' + s.ammo + ' 发对应子弹');
+      } else if (pay === 'dur' && !w.cid) { bad = true; txt = '没有可用的武器'; }
+      else if (['sidestep', 'smoke', 'roar', 'follow', 'guard'].includes(s.sk)) { txt = skillBrief(id); bad = (s.sk === 'sidestep' && c.intent === 'pounce' && !c.stun); }
+      else {
+        const plan = strikePlan((s.mult || 1) * skillDmgMult422(id), s.hitB || 0);
+        txt = plan.dmg + (s.hits ? '×' + s.hits : '') + ' 伤害 · ' + (s.guar ? '必中' : plan.hitP + '% 命中')
+          + (pay === 'dur' ? ' · 耐久 −1' : '') + (pay === 'ammo' ? ' · ' + s.ammo + ' 弹（' + LV_NAME[w.gunLvl || 0] + '起）' : '');
+      }
+      const dis = bad || s.cost > st.sta;
+      row1 += '<button class="vf-c skillskill" data-act="c-skill" data-arg="' + id + '"' + (dis ? ' disabled' : '') + ' style="--rar:' + colors[s.lvl || 0] + '">'
+        + '<b>' + s.name + '<i>' + (LV_NAME[s.lvl] || '') + '·技能</i></b>'
+        + '<span>' + txt + '</span><em>耗 ' + s.cost + ' 体力</em></button>';
+    }
+    var ra = routeAbilities();
+    var row2 = '';
+    if (ra.length) {
+      const tag = st.route === 'jixie' ? '机械装置' : '仙法';
+      const sub = st.route === 'xiuxian' ? ('修仙路线 · 气点 ' + (CB.qi || 0) + '/' + (CB.qiMax || window.v431QiMax()))
+        : (st.route === 'jixie' ? ('机械路线 · 能量 ' + (CB.energy || 0) + '/' + mechEnergyMax()) : '');
+      row2 = '<div class="vf-lab">◆ ' + tag + ' <small>' + sub + '</small></div><div class="vf-row">'
+        + ra.map(function (ab) {
+          return '<button class="vf-c spell" data-act="c-route" data-arg="' + ab.id + '"' + (ab.can ? '' : ' disabled') + '>'
+            + '<b>' + ab.name + '<i>' + tag + '</i></b><span>' + ab.desc + '</span><em>' + ab.cost + '</em></button>';
+        }).join('') + '</div>';
+    }
+    var sub = st.route === 'xiuxian' ? '选择要施放的技能。上排为已学会的技能，下排为路线仙法。'
+      : (st.route === 'jixie' ? '选择要施放的技能。上排为已学会的技能，下排为机械装置。' : '选择要施放的技能。');
+    return '<div class="vf-shade"><div class="vf-dialog" role="dialog" aria-label="技能">'
+      + '<div class="vf-dh"><b>技能</b><button class="vf-x" data-act="c-ui-close" aria-label="关闭">✕</button></div>'
+      + '<div class="vf-sub">' + sub + '</div>'
+      + '<div class="vf-lab">◆ 技能 <small>' + st.skills.length + ' 项</small></div><div class="vf-row">' + row1 + '</div>'
+      + row2
+      + '</div></div>';
+  }
+
+  /* ---------------- 子界面：道具（底牌 / 消耗品 两页签） ---------------- */
+  function itemsDialog() {
+    var zc = [], cons = [];
+    st.loadout.bag.forEach(function (it, i) {
+      var cc = CARDS[it.cid]; if (!cc) return;
+      if (cc.form === 'zc') zc.push({ i: i, it: it, c: cc });
+      else if (usableNow(it.cid, true)) cons.push({ i: i, it: it, c: cc });
+    });
+    var itab = ITEMTAB || (zc.length ? 'zc' : 'cons');
+    var list = itab === 'cons' ? cons : zc;
+    var rows = list.map(function (x) {
+      const cc = x.c;
+      const desc = label(x.it).split('｜').slice(1).join(' · ') || descOf(cc);
+      const act = itab === 'cons' ? 'c-item' : 'c-zc';
+      const arg = itab === 'cons' ? x.it.cid : x.i;
+      return '<div class="vf-it"><span class="vf-it-ic">' + art(icon(cc)) + '</span>'
+        + '<span class="tx"><b>' + cc.name + '</b><small>' + desc + '</small></span>'
+        + '<button class="btn vf-use" data-act="' + act + '" data-arg="' + arg + '">使用</button></div>';
+    }).join('');
+    if (!rows) rows = '<p class="vf-empty">' + (itab === 'cons' ? '没有可在战斗中使用的消耗品。' : '没有可用的战斗道具（底牌）。') + '</p>';
+    return '<div class="vf-shade"><div class="vf-dialog" role="dialog" aria-label="道具">'
+      + '<div class="vf-dh"><b>道具</b><button class="vf-x" data-act="c-ui-close" aria-label="关闭">✕</button></div>'
+      + '<div class="vf-sub">瞬发使用，不占出手。</div>'
+      + '<div class="vf-tabs">'
+      + '<button class="vf-tab' + (itab === 'zc' ? ' on' : '') + '" data-act="c-ui-ittab" data-arg="zc">战斗道具（底牌）' + zc.length + '</button>'
+      + '<button class="vf-tab' + (itab === 'cons' ? ' on' : '') + '" data-act="c-ui-ittab" data-arg="cons">消耗品 ' + cons.length + '</button>'
+      + '</div><div class="vf-items">' + rows + '</div></div></div>';
+  }
+
+  /* ---------------- 子界面：防御 ---------------- */
+  function defDialog() {
+    const c = CB;
+    const pounce = c.intent === 'pounce' && !c.stun;
+    const items = [
+      { n: '防守', d: '本回合减伤 50%', c: '耗 5 体力', act: 'c-def', cost: 5, dis: false },
+      { n: '闪避', d: pounce ? '无法躲避猛扑' : '本回合闪避 +45% · 闪开则反击', c: '耗 12 体力 · 剩 ' + c.dodgeLeft, act: 'c-dodge', cost: 12, dis: !c.dodgeLeft || pounce },
+      { n: '蓄力', d: '放弃本次出手，恢复体力', c: '恢复 22 体力', act: 'c-wait', cost: -22, dis: false },
+      { n: '撤离', d: (35 + st.mast.dodge * 2) + '% 成功脱战', c: '耗 15 体力', act: 'c-flee', cost: 15, dis: false }
+    ];
+    var rows = items.map(function (x) {
+      const dis = x.dis || (x.cost > 0 && x.cost > st.sta);
+      return '<button class="vf-c" data-act="' + x.act + '"' + (dis ? ' disabled' : '') + '>'
+        + '<b>' + x.n + '</b><span>' + x.d + '</span><em>' + x.c + '</em></button>';
+    }).join('');
+    return '<div class="vf-shade"><div class="vf-dialog" role="dialog" aria-label="防御">'
+      + '<div class="vf-dh"><b>防御</b><button class="vf-x" data-act="c-ui-close" aria-label="关闭">✕</button></div>'
+      + '<div class="vf-sub">防守 / 闪避 / 蓄力 / 撤离</div>'
+      + '<div class="vf-row">' + rows + '</div></div></div>';
+  }
+
+  /* ---------------- 新的 fight()（替换原渲染） ---------------- */
+  fight = function () {
+    const c = CB, m = MOBS[c.key], d = intentDmg();
+    const intent = c.stun ? '眩晕 · 无法行动' : ({ charge: '正在蓄力 · 下回合重击', combo: '连击 · 两次攻击，闪避只躲首击', heavy: '重击 · 建议闪避或防守', pounce: '猛扑 · 必中，建议防守', atk: m.normal })[c.intent];
+    const p = strikePlan(1, 0), ci = critInfo(), w = weaponInfo();
+    const title = '<div class="between fighttitle">遭遇战　·　第 ' + (c.turns + 1) + ' 回合 '
+      + (c.enemyFirst ? '· 敌方先手' : (c.gunFirst ? (c.gunPreempt ? '· 你先手（枪械强抢先 · 命中 −' + GUN_PREEMPT_HIT + '%）' : '· 你先手（枪械必定先手）') : '· 你先手'))
+      + (c.moon ? '　血月' : '') + (c.rage > 1 ? '　狂暴 ×' + c.rage.toFixed(2) : '')
+      + '<small>' + (c.mates.length ? '增援即将抵达' : ZNAME[curHex().zone]) + '　' + fmtTime(st.hour)
+      + (c.key === 'boss' ? '　☠ 血雾光环 · 回合回体 −20%' : '') + '　第 5 回合起狂暴</small></div>';
+    var h = title
+      + '<div class="vf-duel">' + heroCard() + foeCard(c, m, d, intent) + '</div>'
+      + '<div class="vf-grid">' + tiles(c, w, ci, p) + '</div>'
+      + '<div class="clog">' + c.log.slice(0, 6).join('<br>') + '</div>'
+      + '<div class="vf-foot"><span>预估伤害不含暴击、追加攻击及后续连击</span></div>';
+    if (TAB === 'skill') h += skillDialog();
+    else if (TAB === 'items') h += itemsDialog();
+    else if (TAB === 'def') h += defDialog();
+    return h;
+  };
+
+  /* ---------------- dispatch 包装：子界面开关 ---------------- */
+  var _dispatchFui = dispatch;
+  dispatch = function (a, arg, el) {
+    if (a === 'c-ui-skill') { TAB = 'skill'; renderOverlay(); return true; }
+    if (a === 'c-ui-items') { TAB = 'items'; renderOverlay(); return true; }
+    if (a === 'c-ui-def') { TAB = 'def'; renderOverlay(); return true; }
+    if (a === 'c-ui-close') { TAB = null; ITEMTAB = null; renderOverlay(); return true; }
+    if (a === 'c-ui-ittab') { ITEMTAB = (arg === 'cons') ? 'cons' : 'zc'; renderOverlay(); return true; }
+    if (TAB) { TAB = null; ITEMTAB = null; }   /* 其余动作（出手/关闭/离开战斗）都关掉子界面 */
+    return _dispatchFui.apply(this, arguments);
+  };
+
+  /* Esc 关闭子界面（原 Esc 只认 dismiss 等按钮） */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && TAB && CB) { TAB = null; ITEMTAB = null; renderOverlay(); }
+  });
+})();
+
+
+/* v4.3.1 QoL 批（2026-12-27）
+ *  · 第 1–3 天：精英池单次获取 ≤ 2 张（战斗掉落 / 搜索 / 暗房）
+ *  · 仓库物资页：新增「弹药箱」分类（物品按钮为「开启」，直接进弹药匣界面）
+ *  · 物资分类行居中
+ */
+(function () {
+  'use strict';
+
+  /* ---------- 第 1–3 天：精英池单次获取上限 2 ---------- */
+  window.v431EarlyEliteCap = function (pool, n) {
+    if (!st || (st.day || 1) > 3) return n;
+    if (pool !== 'elite') return n;
+    return Math.min(n, 2);
+  };
+
+  /* ---------- 物资页：新增「弹药箱」分类 ---------- */
+  var _consTabQol = window.v423ConsTab;
+  window.v423ConsTab = function () {
+    if (window.__v423ConsTab === 'ammo') return 'ammo';
+    return _consTabQol.apply(this, arguments);
+  };
+
+  var _consTabsQol = window.v423ConsTabs;
+  window.v423ConsTabs = function () {
+    var h = _consTabsQol.apply(this, arguments);
+    var w = (st && st.ware && st.ware.cons) || {}, kinds = 0;
+    for (var id in w) if (w[id] > 0 && AMMO_BOX_BY_LV.indexOf(id) >= 0) kinds++;
+    var on = (window.__v423ConsTab === 'ammo');
+    if (on) h = h.replace(/class="btn primary"/g, 'class="btn "');
+    return h.replace('</div>', btn('弹药箱 ' + kinds, 'cons-tab', { cls: on ? 'primary' : '', arg: 'ammo' }) + '</div>');
+  };
+
+  var _dispatchQol = dispatch;
+  dispatch = function (a, arg, el) {
+    if (a === 'cons-tab' && arg === 'ammo') { window.__v423ConsTab = 'ammo'; renderOverlay(); return true; }
+    if (a === 'ammo-box-open') { modal = { type: 'ammo-panel', gun: null }; renderOverlay(); return true; }
+    return _dispatchQol.apply(this, arguments);
+  };
+
+  /* ---------- 物资分类行居中 ---------- */
+  (function () {
+    if (typeof document === 'undefined' || document.getElementById('v431-qol-style')) return;
+    var stl = document.createElement('style');
+    stl.id = 'v431-qol-style';
+    stl.textContent = '.v423-cons-tabs{justify-content:center}';
+    (document.head || document.documentElement).appendChild(stl);
+  })();
+})();
+
+
+/* ============================================================================
+ * v431_death.js —— 死亡界面：失守 · 生存结束（精简版）
+ *   · 只显示：死亡于第几天 / 死因 / 共计抽卡 / 击败敌人 / 最高输出
+ *   · 不再露出 goalsPanel()/worldPanel()（含「二阶段怪物出现」等剧透文案）
+ *   · 死因：战斗内由 CB.name 得出；非战斗死亡在呼叫点写 st.__deathSrc
+ *   · 最高输出：所有对敌伤害都走 window.dmgEnemy422，这里统计单次实伤峰值
+ * ========================================================================== */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  var style = document.createElement('style');
+  style.id = 'v431-death-style';
+  style.textContent = '.v431-death{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-items:baseline;margin:6px 0 4px;font-size:15px}' +
+    '.v431-death span{color:#8a6a3f;white-space:nowrap}' +
+    '.v431-death b{color:#3f2f1c;font-weight:700}' +
+    '.v431-revive-warn{color:#9a2c1a;font-weight:700}';
+  document.head.appendChild(style);
+
+  /* 最高单次输出：所有对敌伤害都走 window.dmgEnemy422（含 v4.0 / v4.3 的包装） */
+  var _dmg431d = window.dmgEnemy422;
+  if (typeof _dmg431d === 'function') {
+    window.dmgEnemy422 = function (cb, d) {
+      var before = cb ? cb.hp : 0;
+      var nh = _dmg431d.apply(this, arguments);
+      try {
+        var ap = before - nh;
+        if (st && st.stats && ap > (st.stats.maxHit || 0)) st.stats.maxHit = ap;
+      } catch (e) {}
+      return nh;
+    };
+  }
+
+  /* 死因记录：只在真的失守（没有十字架）时落到 st，复活不计 */
+  var _die431 = die;
+  die = function () {
+    try {
+      var src = st.__deathSrc || (CB ? ('被「' + CB.name + '」击杀') : '未知原因');
+      if (st.cross <= 0) { st.deathDay = st.day; st.deathSrc = src; }
+    } catch (e) {}
+    var r = _die431.apply(this, arguments);
+    try { st.__deathSrc = null; } catch (e) {}
+    return r;
+  };
+
+  /* 复活弹窗的「复活虚弱」告知：伤害倍率取 PRESS40 当前配置（未进化 ×1.6 = +60%，进化 ×1.0 = 无惩罚） */
+  window.v431ReviveNote = function () {
+    try {
+      var P = (typeof window.PRESS40 === 'object' && window.PRESS40) ? window.PRESS40 : null;
+      if (!P || !P.enabled) return '';
+      var mult = st.route ? P.reviveHurtEvoMult : P.reviveHurtMult;
+      if (mult === undefined || mult === null) mult = 1;
+      if (mult === 1) return '';
+      var nd = Math.max(1, P.reviveHurtDays || 1);
+      var until = st._reviveHurtUntil || (st.day + nd - 1);
+      var pct = Math.round((mult - 1) * 100);
+      return '<p class="v431-revive-warn"><b>复活虚弱</b>：第 ' + st.day + ' 天至第 ' + until + ' 天，你受到的伤害 +' + pct + '%（×' + mult + '）。</p>';
+    } catch (e) { return ''; }
+  };
+
+  window.v431DeathBody = function () {
+    var s = st.stats || {};
+    var day = st.deathDay || st.day;
+    var src = st.deathSrc || '未知原因';
+    return '<div class="v431-death">' +
+      '<span>死亡</span><b>第 ' + day + ' 天</b>' +
+      '<span>死因</span><b>' + src + '</b>' +
+      '<span>共计抽卡</span><b>' + (s.opened || 0) + ' 张</b>' +
+      '<span>击败敌人</span><b>' + (s.kills || 0) + ' 名</b>' +
+      '<span>最高输出</span><b>' + (s.maxHit || 0) + ' 点</b>' +
+      '</div>';
   };
 })();
 
