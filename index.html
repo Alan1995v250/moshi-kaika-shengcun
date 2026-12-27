@@ -421,6 +421,9 @@ const CARDS = {
   'R-06':{lvl:5,name:'霸主之刃',form:'equip',sub:'weapon',wt:'melee',size:[5,2],dmg:28,sc:16,tr:{crit:{p:35,m:2.2},extra:{p:25,kind:'stun'}},trText:'彩：暴击 35% 概率 ×2.2；震晕 25% 使目标眩晕 1 回合'},
   'R-07':{lvl:5,name:'鸿运转盘',form:'relic',relic:'lucky',desc:'彩·奇物：幸运 +1（独立一层，不占绿/蓝额度）'},
   'R-08':{lvl:6,name:'所罗门之剑',form:'equip',sub:'weapon',wt:'melee',size:[5,2],dmg:36,sc:19,inf:true,trText:'红：耐久无限',desc:'伤害 36 · 耗体 19 · 占格 5×2 · 耐久无限（永不磨损）'},
+  'R-09':{lvl:6,name:'不动明王',form:'equip',sub:'armor',armor:14,size:[2,2],trText:'红：每场战斗第一次受到的伤害归零',desc:'护甲 14 · 占格 2×2 · 每场战斗第一次受到的伤害归零'},
+  'R-10':{lvl:6,name:'泣血',form:'skill',sk:'beng',cost:30,mult:6,guar:true,pay:'none',desc:'伤害 ×6 · 必中 · 自损当前生命的 20%（不致死）· 不耗武器耐久'},
+  'R-11':{lvl:6,name:'不朽之心',form:'relic',relic:'immortal',desc:'红·奇物：每场战斗一次 —— 致命伤害时不会倒下，以 50% 生命留下'},
   
   /* ---- v3.0 未知物品：异象卡包（特殊级别卡包）→ 未知物品 ---- */
   'SPACK':{lvl:4,name:'异象卡包',form:'pack',size:[1,1],noPocket:true,desc:'特殊级别卡包 · 1 张 · 回安全屋开卡'},
@@ -799,8 +802,8 @@ function maxHp(){ return 75 + st.attrs.con*5 + (hasRelic('core')?20:0) + (typeof
 function staMax(){ return 100 + (st.well?20:0) + (hasRelic('core')?20:0); }
 
 const PACK_MAX = 5;
-const PACK_NAME = {reg:'普通卡包', elite:'精英卡包', wild:'野外卡包', blood:'血月卡包', site:'异象卡包'};
-const PACK_LVL  = {reg:0, elite:1, wild:2, blood:3, site:4};
+const PACK_NAME = {reg:'普通卡包', elite:'精英卡包', wild:'野外卡包', blood:'血月卡包', site:'异象卡包', legend:'传奇卡包'};
+const PACK_LVL  = {reg:0, elite:1, wild:2, blood:3, site:4, legend:6};
 function packKind(p){
   if(!p) return 'reg';
   if(p.cid==='SPACK' || p.pool==='site') return 'site';
@@ -3582,7 +3585,7 @@ function btn(label, act, opts){
 function descOf(c){
   if(c.form==='carrier')return c.cols+'×'+c.rows+' · '+(c.cols*c.rows)+' 格 · '+(c.sub==='rig'?'容纳单列短物品及卡包':'可旋转存放长物品及卡包');
   if(c.form==='equip'){
-    if(c.sub==='armor') return `护甲 ${c.armor} · 占格 ${c.size[0]}×${c.size[1]}`;
+    if(c.sub==='armor') return `护甲 ${c.armor} · 占格 ${c.size[0]}×${c.size[1]}` + (c.trText?`<br>${c.trText}`:'');
     if(isGunCard(c)) return `伤害 ${c.dmg} · 耗体 ${c.sc||15} · 枪械（${LV_NAME[c.lvl]}）· 子弹 ${LV_NAME[c.lvl]}色及以上 · 先手 · 吃敏捷 · 不磨耐久 · 占格 ${c.size[0]}×${c.size[1]}` + (c.trText?`<br>${c.trText}`:'');
     return `伤害 ${c.dmg} · 耗体 ${c.sc||15} · 占格 ${c.size[0]}×${c.size[1]}` + (c.inf?' · 耐久 ∞':'') + (c.trText?`<br>${c.trText}`:'');
   }
@@ -3851,7 +3854,7 @@ function warehouse(){
  if(ct==='tactic') for(let [id,n] of Object.entries(w.zc)) h+=wcell({cid:id},btn('携带','w-zc',{arg:id}),n);
  if(ct==='cons') {   /* 卡包按级别堆叠：普通卡包 ×N / 精英卡包 ×N … */
    const pg={}; for(const p of w.packs){ const k=packKind(p); (pg[k]=pg[k]||[]).push(p); }
-   for(const k of ['reg','elite','wild','blood','site']){
+   for(const k of ['reg','elite','wild','blood','site','legend']){
      const arr=pg[k]; if(!arr||!arr.length) continue;
      const total=arr.reduce((s,p)=>s+p.cards.length,0);
      h+=wcell({cid:k==='site'?'SPACK':'PACK',kind:'pack',pool:k,cards:arr[0].cards}, btn('携带','w-pack',{arg:k}), arr.length,
@@ -3941,7 +3944,7 @@ const manual=`<h3>怎么玩</h3><p>白天出门搜集物资、开卡变强，天
 <h3>开卡与仓库</h3><p>每 5 张未开卡装成一包，占胸挂或背包 1 格。开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。</p>
 <h3>战斗</h3><p>体力每回合恢复 8；普攻、技能、防守、闪避、撤离都要消耗体力。近战武器会磨损耐久；枪械不磨耐久，但要消耗不低于枪械颜色的子弹（先耗最低级），且必定先手。弹药箱拿到后要先打开（使用）才会计入随身弹药；换枪时若没有可用子弹，会弹出缺弹提醒。敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。第 5 回合起敌人会越来越狂暴。</p>
 <h3>吃饭与睡觉</h3><p>08:00 和 18:00 自动吃口粮，没口粮会饿肚子、掉命中与伤害。22:00 前在安全屋睡下，次日头两场战斗「精神饱满」；24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。</p>
-<h3>变强</h3><p>开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。三处地标首次搜索有额外奖励，悬赏任务可接。第 9 天后夜里可能出现血月：怪物更强，掉落也更好。</p><h3>卡池与品质（v4.3.1）</h3><p>卡池分四档：常规 / 精英 / 血月 / 传奇 —— 品质越高越难出，每个池子内部的品质概率从低到高「单调不增」。普通怪掉常规池；精英怪与悬赏任务掉精英池（悬赏首张保底等级照旧）。血月夜：普通怪 → 精英池，精英怪 → 血月池。血雾变异体：平时掉血月池 ×3，血月夜掉传奇池 ×1。品质修饰只剩「幸运」（其它区域/幸存者等级/金武节奏等一律不再影响品质）。传奇池里有新品质「红」：所罗门之剑（红 · 近战 · 伤害 36 · 耗体 19 · 耐久无限）。</p><p>悬赏令：每天会在地图上用「悬」字标出今日悬赏格（每种悬赏各一处，离安全屋太近或地标/红雾格不会出）。走到那一格才会出现接取按钮。</p><h3>血雾变异体（第 12 天起）</h3><p>第 12 天起，每天清晨会在你已探索的地图上出现几处「红雾」（地图红圈「雾」）。走到那一格，可点击「挑战红雾」迎战一只血雾变异体：血量 / 攻击与同阶段的悬赏怪相当，但有 6 种特殊机制之一 —— 震荡（命中令你眩晕 1 回合）、剧毒（叠中毒层数、闪避极高：普攻/技能全部打不中，只有底牌道具必中并按品质造成伤害；固定 40 血）、再生（每 4 回合回满）、防弹（枪械伤害 −50%）、荆棘（近战反伤 30%，单次上限 12）、五重护体（前 5 回合免疫伤害）。战斗中会显示机制说明、剩余回合数与状态。击败后掉落血月池未开卡 ×3；血月夜击败则掉落传奇池 ×1。红雾全天可挑战。</p><h3>被困者（第 13–14 天）</h3><p>第 13 天清晨，河对岸（过桥后的那一边）会有一个被畸变体围困的幸存者（地图蓝标「困 · 幸存者」，位置随机）。第 13–14 天赶去营救，击退围猎畸变体即可救出，必得 15 格「远征背包」（未救出则第 15 天清晨消失）。</p>` + `<h3>第 15 天 · 世界大异变（第二阶段）</h3><p>第 15 天清晨世界会发生大异变：原有地图不变，但各区域进入不同异变生态，出现新怪物与资源倾向；地图上每日刷新 ✦ 异变富集点，可在原地「调查异变富集点」获取区域资源（也可能惊动怪物）。抽卡与开卡仍是核心，异变后开卡可能触发额外成长共鸣；前期的装备、补给、唱片等物品后期也有新的价值。</p><p>若在探索中触发了自身的超凡进化，打开顶部「进化」面板即可查看属于你的专属成长循环与阶段突破条件。</p>`;
+<h3>变强</h3><p>开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。三处地标首次搜索有额外奖励，悬赏任务可接。第 9 天后夜里可能出现血月：怪物更强，掉落也更好。</p><h3>卡池与品质（v4.3.1）</h3><p>卡池分四档：常规 / 精英 / 血月 / 传奇 —— 品质越高越难出，每个池子内部的品质概率从低到高「单调不增」。普通怪掉常规池；精英怪与悬赏任务掉精英池（悬赏首张保底等级照旧）。血月夜：普通怪 → 精英池，精英怪 → 血月池。血雾变异体：平时掉血月池 ×3，血月夜掉传奇池 ×1。品质修饰只剩「幸运」（其它区域/幸存者等级/金武节奏等一律不再影响品质）。开卡时可自选四色卡背（常规 / 精英 / 血月 / 传奇）。传奇池里有新品质「红」，共 4 张：R-08 所罗门之剑（红 · 近战武器 · 伤害 36 · 耗体 19 · 耐久无限）、R-09 不动明王（红 · 护甲 14 · 每场战斗第一次受到的伤害归零）、R-10 泣血（红 · 技能 · 耗 30 体力 · 伤害 ×6 必中 · 自损当前生命 20%，不致死，不耗武器耐久）、R-11 不朽之心（红 · 奇物 · 每场战斗一次，致命伤害时以 50% 生命留下）。</p><p>悬赏令：每天会在地图上用「悬」字标出今日悬赏格（每种悬赏各一处，离安全屋太近或地标/红雾格不会出）。走到那一格才会出现接取按钮。</p><h3>血雾变异体（第 12 天起）</h3><p>第 12 天起，每天清晨会在你已探索的地图上出现几处「红雾」（地图红圈「雾」）。走到那一格，可点击「挑战红雾」迎战一只血雾变异体：血量 / 攻击与同阶段的悬赏怪相当，但有 6 种特殊机制之一 —— 震荡（命中令你眩晕 1 回合）、剧毒（叠中毒层数、闪避极高：普攻/技能全部打不中，只有底牌道具必中并按品质造成伤害；固定 40 血）、再生（每 4 回合回满）、防弹（枪械伤害 −50%）、荆棘（近战反伤 30%，单次上限 12）、五重护体（前 5 回合免疫伤害）。战斗中会显示机制说明、剩余回合数与状态。击败后掉落血月池未开卡 ×3；血月夜击败则掉落传奇池 ×1。红雾全天可挑战。</p><h3>被困者（第 13–14 天）</h3><p>第 13 天清晨，河对岸（过桥后的那一边）会有一个被畸变体围困的幸存者（地图蓝标「困 · 幸存者」，位置随机）。第 13–14 天赶去营救，击退围猎畸变体即可救出，必得 15 格「远征背包」（未救出则第 15 天清晨消失）。</p>` + `<h3>第 15 天 · 世界大异变（第二阶段）</h3><p>第 15 天清晨世界会发生大异变：原有地图不变，但各区域进入不同异变生态，出现新怪物与资源倾向；地图上每日刷新 ✦ 异变富集点，可在原地「调查异变富集点」获取区域资源（也可能惊动怪物）。抽卡与开卡仍是核心，异变后开卡可能触发额外成长共鸣；前期的装备、补给、唱片等物品后期也有新的价值。</p><p>若在探索中触发了自身的超凡进化，打开顶部「进化」面板即可查看属于你的专属成长循环与阶段突破条件。</p>`;
 function renderOverlay(){
  const ov=$('overlay'),close=btn('返回','dismiss'),n=totalUnopened(),m=modal||{};
  const show=(title,body,actions='',cls='')=>{
@@ -3994,7 +3997,7 @@ function renderOverlay(){
  if(m.type==='ammo-panel')return show('弹药匣 · 先打开，再装填',ammoPanelBody(m.gun),btn('返回整备','dismiss'));
  if(LEAVE_CONFIRM)return show('随身没带晚餐','<p>18:00 在外需要一份口粮。提前回家也能从仓库用餐。</p>',btn('回去整备','leave-no')+(RATIONS.some(id=>st.ware.cons[id])?btn('带一份再走','take-meal',{cls:'primary'}):'')+btn('仍然出门','leave-yes'));
  if(SLEEP_CONFIRM)return show('在安全屋过夜？',`<p>现在 ${fmtTime(st.hour)}，睡到次日 08:00：恢复 40 生命、体力回满。${st.hour<=22?'（早睡可得两场精神饱满）':''}</p><p>现有口粮 ${RATIONS.reduce((n,id)=>n+(st.ware.cons[id]||0),rationCount().n)} 份。</p>`,btn('再等等','sleep-no')+btn('睡到明早','sleep-yes',{cls:'primary'}));
- if(OPEN_CHOICE){let u=unopenedStats();return show('安全屋 · 开卡',`<p>共 ${n} 张　常规 ${u.reg} · 精英 ${u.elite} · 野外 ${u.wild} · 血月 ${u.blood||0}</p><p>翻牌后收下，装备和物资入库，能力直接生效。</p>`,btn('稍后再开','choose-cancel')+btn('单抽','choose-1',{cls:'primary'})+(n>1?btn('批量翻 '+Math.min(n,10)+' 张','choose-10',{cls:'primary'}):''))}
+ if(OPEN_CHOICE){const __ui431=(typeof window.v431ChooseUI==='function')?window.v431ChooseUI():null;if(__ui431)return show(__ui431.title,__ui431.body,__ui431.actions);}
  if(OPEN10)return show('批量开卡 · '+OPEN10.cards.length+' 张','<div class="batch">'+OPEN10.cards.map(t=>cardView(t,true)).join('')+'</div>',OPEN10.phase==='back'?btn('翻开全部','g10-flip',{cls:'primary'}):btn('全部收下','g10-take',{cls:'primary',dis:OPEN10.phase!=='done'}),'wide');
  if(OPEN){
    const ot = OPEN.solo ? `${PACK_NAME[packKind(OPEN.pack)]||'卡包'} · 单开（第 ${(OPEN.soloTotal||1) - OPEN.pack.cards.length}/${OPEN.soloTotal||1} 张）` : POOL_NAME[OPEN.pool]+'池 · 单抽';
@@ -8281,12 +8284,132 @@ routeInfoText = function () {
     return r;
   };
 
+  /* ===================== F. 开卡：四色卡背自选卡池 ===================== */
+
+  var V431_POOL_BACKS = [
+    ['reg',    '常规', 'linear-gradient(135deg,#8f8f83,#3b3b35)', '#c7c0ac'],
+    ['elite',  '精英', 'linear-gradient(135deg,#2f7a45,#12321f)', '#76bf85'],
+    ['blood',  '血月', 'linear-gradient(135deg,#5a2b8a,#1d0f33)', '#d1a0ff'],
+    ['legend', '传奇', 'linear-gradient(135deg,#a8321e,#3d0f0a)', '#ffcb50']
+  ];
+
+  (function () {
+    if (typeof document === 'undefined' || document.getElementById('v431-style')) return;
+    var el = document.createElement('style');
+    el.id = 'v431-style';
+    el.textContent =
+      '.v431-pools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}' +
+      '.v431-back{height:132px;border-radius:12px;border:2px solid;color:#fff;cursor:pointer;font-size:16px;font-weight:700;' +
+      'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0;letter-spacing:2px;' +
+      'font-family:inherit;text-shadow:0 1px 3px rgba(0,0,0,.7);transition:transform .12s,box-shadow .12s}' +
+      '.v431-back small{font-weight:400;opacity:.85;font-size:12px;letter-spacing:0}' +
+      '.v431-back:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 0 14px rgba(255,203,80,.5)}' +
+      '.v431-back:disabled{filter:grayscale(1);opacity:.32;cursor:not-allowed}';
+    if (document.head) document.head.appendChild(el);
+  })();
+
+  window.v431ChooseUI = function () {
+    var u = unopenedStats();
+    var n = totalUnopened();
+    var h = '<p>未开卡共 ' + n + ' 张 —— 选一张卡背，翻出这个池子的下一张卡。</p><div class="v431-pools">';
+    for (var i = 0; i < V431_POOL_BACKS.length; i++) {
+      var k = V431_POOL_BACKS[i][0], nm = V431_POOL_BACKS[i][1], bg = V431_POOL_BACKS[i][2], bd = V431_POOL_BACKS[i][3];
+      var cnt = u[k] || 0;
+      h += '<button class="v431-back" data-act="choose-pool" data-arg="' + k + '"' + (cnt > 0 ? '' : ' disabled')
+        + ' style="background:' + bg + ';border-color:' + bd + '">' + nm
+        + '<small>' + (cnt > 0 ? '剩 ' + cnt + ' 张' : '已空') + '</small></button>';
+    }
+    h += '</div><p>翻牌后收下，装备和物资入库，能力直接生效。每抽 1 张，收下后可再选下一张卡背。</p>';
+    return { title: '安全屋 · 开卡', body: h, actions: btn('稍后再开', 'choose-cancel') };
+  };
+
+  function v431DrawPool(pool) {
+    if (OPEN || OPEN10) return;
+    var packs = packList();
+    for (var i = 0; i < packs.length; i++) {
+      var p = packs[i];
+      if (p.cards && p.cards.length && packKind(p) === pool) {
+        var it = p.cards.shift();
+        OPEN_CHOICE = false;
+        OPEN = { cid: it.cid, pool: it.pool, flipped: false, pack: p };
+        render();
+        return;
+      }
+    }
+    toast('这个池子今天没有未开卡了');
+  }
+  window.v431DrawPool = v431DrawPool;
+
+  var _dispatch431 = dispatch;
+  dispatch = function (a, arg) {
+    if (a === 'choose-pool') { if (OPEN_CHOICE) v431DrawPool(arg); return true; }
+    return _dispatch431.apply(this, arguments);
+  };
+
+  /* ===================== G. 其余三张红卡：R-09 / R-10 / R-11 ===================== */
+
+  /* R-09 不动明王：每场战斗第一次受到的伤害归零 */
+  var _hurtPlayer431 = hurtPlayer;
+  hurtPlayer = function (raw) {
+    var a = (st && st.loadout && st.loadout.equip) ? st.loadout.equip.armor : null;
+    if (CB && raw > 0 && a && a.cid === 'R-09' && a.dur > 0 && !CB.r09used) {
+      CB.r09used = true;
+      cLog('🛡 不动明王：本场第一次伤害被完全挡下');
+      return;
+    }
+    return _hurtPlayer431.apply(this, arguments);
+  };
+
+  /* R-10 泣血：施放后自损当前生命的 20%（不致死），不耗武器耐久 */
+  var _cUseSkill431 = cUseSkill;
+  cUseSkill = function (id) {
+    var sta0 = st.sta;
+    var r = _cUseSkill431.apply(this, arguments);
+    try {
+      if (id === 'R-10' && st.sta < sta0 && !st.dead) {
+        var loss = Math.round(st.hp * 0.2);
+        if (loss > 0 && st.hp - loss < 1) loss = st.hp - 1;
+        if (loss > 0) {
+          st.hp -= loss;
+          cLog('🩸 泣血：自损 ' + loss + ' 血（剩 ' + st.hp + '）');
+          if (CB) renderCombat(); else render();
+        }
+      }
+    } catch (e) { if (window.console) window.console.error(e); }
+    return r;
+  };
+  var _skillBrief431 = skillBrief;
+  skillBrief = function (id) {
+    if (id === 'R-10') {
+      var c = CARDS[id];
+      var k = (typeof skillDmgMult422 === 'function') ? skillDmgMult422(id) : skMult(id);
+      return '伤害 ×' + (c.mult * k).toFixed(2) + ' · 必中 · 自损当前生命的 20%（不致死）· 不耗武器耐久';
+    }
+    return _skillBrief431.apply(this, arguments);
+  };
+
+  /* R-11 不朽之心：每场战斗一次，致命伤害时以 50% 生命留下 */
+  var _die431 = die;
+  die = function () {
+    try {
+      if (CB && !CB.r11used && hasRelic('immortal') && st.hp <= 0) {
+        CB.r11used = true;
+        st.hp = Math.max(1, Math.round(maxHp() * 0.5));
+        cLog('❤ 不朽之心：致命一击被挡下，以 ' + st.hp + ' 血站住');
+        renderCombat();
+        return;
+      }
+    } catch (e) { if (window.console) window.console.error(e); }
+    return _die431.apply(this, arguments);
+  };
+
   /* 测试钩子 */
   window.__v431 = {
     QLW: V431_QLW, ZC_BASE: V431_ZC_BASE, ELITE_KEYS: V431_ELITE_KEYS,
     pickCard: window.v431PickCard, lootPool: window.v431LootPool, lootCount: window.v431LootCount,
     isElite: window.v431IsElite, isMutant: window.v431IsMutant, hpOverride: window.v431HpOverride, postInit: window.v431PostInit,
-    ensureJobs: v431EnsureJobs, jobHere: window.v431JobHere, pickJobCell: v431PickJobCell
+    ensureJobs: v431EnsureJobs, jobHere: window.v431JobHere, pickJobCell: v431PickJobCell,
+    chooseUI: window.v431ChooseUI, drawPool: v431DrawPool, poolBacks: V431_POOL_BACKS
   };
 })();
 
