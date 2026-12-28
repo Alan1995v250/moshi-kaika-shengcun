@@ -3849,9 +3849,10 @@ function warehouse(){
  const wcell=(it,buttons,n=1,disp)=>{
    const c=CARDS[it.cid], hint=(disp&&disp.tip)||label(it), lv=(disp&&disp.lvl!==undefined)?disp.lvl:c.lvl;
    const nm=(disp&&disp.name)||(c.name+(it.plus?' +'+it.plus:''));
-   const act=(disp&&disp.act) ? ` data-act="${disp.act}" data-arg="${disp.arg}"` : '';
-   const tg=(disp&&disp.act) ? 'button' : 'div';
-   const cls=(disp&&disp.act) ? 'item openable' : 'item';
+   const dd=disp||{act:'inspect',arg:'w|'+it.cid};
+   const act=` data-act="${dd.act}" data-arg="${dd.arg}"`;
+   const tg='button';
+   const cls='item openable';
    return `<div class="wcell"><${tg} class="${cls}"${act} style="--rar:${colors[lv]}" data-tip="${hint}">${art(icon(c))}${n>1?'<sup>'+n+'</sup>':''}</${tg}><b>${nm}</b><div class="wbtns">${buttons}</div></div>`;
  };
  let h='';
@@ -3860,8 +3861,8 @@ function warehouse(){
  w.equips.forEach((it,i)=>h+=wcell(it,btn('装备','w-equip',{arg:i})+btn('携带','w-tobag',{arg:i,dis:layoutItems([...st.loadout.bag,it]).overflow.length>0})));
  }else if(pageTab==='cons'){
  const ct = (typeof window.v423ConsTab === 'function') ? window.v423ConsTab() : 'cons';
- for(let [id,n] of Object.entries(w.cons)) if(((CARDS[id]||{}).cls||'cons')===ct) h+=wcell({cid:id,dur:st.tools[id]?.[0]},btn('携带','w-cons',{arg:id}),n);
- if(ct==='ammo') for(let [id,n] of Object.entries(w.cons)) if(AMMO_BOX_BY_LV.indexOf(id)>=0) h+=wcell({cid:id},btn('开启','ammo-box-open',{arg:id}),n);
+ for(let [id,n] of Object.entries(w.cons)) if(((CARDS[id]||{}).cls||'cons')===ct) h+=wcell({cid:id,dur:st.tools[id]?.[0]}, AMMO_BOX_BY_LV.indexOf(id)>=0 ? btn('开启','ammo-box-open',{arg:id})+(n>1?btn('全部开启','ammo-box-open-all',{arg:id}):'') : btn('携带','w-cons',{arg:id}), n);
+ if(ct==='ammo') for(let [id,n] of Object.entries(w.cons)) if(AMMO_BOX_BY_LV.indexOf(id)>=0) h+=wcell({cid:id},btn('开启','ammo-box-open',{arg:id})+(n>1?btn('全部开启','ammo-box-open-all',{arg:id}):''),n);
  if(ct==='tactic') for(let [id,n] of Object.entries(w.zc)) h+=wcell({cid:id},btn('携带','w-zc',{arg:id}),n);
  if(ct==='cons') {   /* 卡包按级别堆叠：普通卡包 ×N / 精英卡包 ×N … */
    const pg={}; for(const p of w.packs){ const k=packKind(p); (pg[k]=pg[k]||[]).push(p); }
@@ -9237,7 +9238,7 @@ routeInfoText = function () {
     const pounce = c.intent === 'pounce' && !c.stun;
     const items = [
       { n: '防守', d: '本回合减伤 50%', c: '耗 5 体力', act: 'c-def', cost: 5, dis: false },
-      { n: '闪避', d: pounce ? '无法躲避猛扑' : '本回合闪避 +45% · 闪开则反击', c: '耗 12 体力 · 剩 ' + c.dodgeLeft, act: 'c-dodge', cost: 12, dis: !c.dodgeLeft || pounce },
+      { n: '闪避', d: pounce ? '无法躲避猛扑' : '本回合闪避 +55% · 闪开则反击', c: '耗 6 体力 · 剩 ' + c.dodgeLeft, act: 'c-dodge', cost: 6, dis: !c.dodgeLeft || pounce },
       { n: '蓄力', d: '放弃本次出手，恢复体力', c: '恢复 22 体力', act: 'c-wait', cost: -22, dis: false },
       { n: '撤离', d: (35 + st.mast.dodge * 2) + '% 成功脱战', c: '耗 15 体力', act: 'c-flee', cost: 15, dis: false }
     ];
@@ -9255,13 +9256,15 @@ routeInfoText = function () {
   /* ---------------- 新的 fight()（替换原渲染） ---------------- */
   fight = function () {
     const c = CB, m = MOBS[c.key], d = intentDmg();
-    const intent = c.stun ? '眩晕 · 无法行动' : ({ charge: '正在蓄力 · 下回合重击', combo: '连击 · 两次攻击，闪避只躲首击', heavy: '重击 · 建议闪避或防守', pounce: '猛扑 · 必中，建议防守', atk: m.normal })[c.intent];
+    const burstNeed = Math.max(1, Math.ceil((c.max || 0) * 0.35));
+    const intent = c.stun ? '眩晕 · 无法行动' : ({ charge: '正在蓄力 · 下回合重击（单回合打掉 ≥' + burstNeed + ' 可打断并眩晕）', combo: '连击 · 两次攻击，闪避只躲首击', heavy: '重击 · 建议闪避或防守（单回合打掉 ≥' + burstNeed + ' 可打断并眩晕）', pounce: '猛扑 · 必中，建议防守', atk: m.normal })[c.intent];
     const p = strikePlan(1, 0), ci = critInfo(), w = weaponInfo();
     const title = '<div class="between fighttitle">遭遇战　·　第 ' + (c.turns + 1) + ' 回合 '
       + (c.enemyFirst ? '· 敌方先手' : (c.gunFirst ? (c.gunPreempt ? '· 你先手（枪械强抢先 · 命中 −' + GUN_PREEMPT_HIT + '%）' : '· 你先手（枪械必定先手）') : '· 你先手'))
       + (c.moon ? '　血月' : '') + (c.rage > 1 ? '　狂暴 ×' + c.rage.toFixed(2) : '')
       + '<small>' + (c.mates.length ? '增援即将抵达' : ZNAME[curHex().zone]) + '　' + fmtTime(st.hour)
-      + (c.key === 'boss' ? '　☠ 血雾光环 · 回合回体 −20%' : '') + '　第 5 回合起狂暴</small></div>';
+      + (c.key === 'boss' ? '　☠ 血雾光环 · 回合回体 −20%' : '') + '　第 5 回合起狂暴'
+      + '　｜　破势：单回合打掉 ≥' + burstNeed + '（35% 上限）→ 打断并眩晕</small></div>';
     var h = title
       + '<div class="vf-duel">' + heroCard() + foeCard(c, m, d, intent) + '</div>'
       + '<div class="vf-grid">' + tiles(c, w, ci, p) + '</div>'
@@ -9414,6 +9417,425 @@ routeInfoText = function () {
       '<span>最高输出</span><b>' + (s.maxHit || 0) + ' 点</b>' +
       '</div>';
   };
+})();
+
+
+/* v4.3.2 数值与体验修正（2026-12-28）
+ *  1) 前 1–8 天怪物 / 悬赏强度下调（按天系数，第 9 天起恢复原值）
+ *  2) 胖尸命中 65 → 50；前 2 天出场权重 ×0.45
+ *  3) 闪避耗体 12 → 6、闪避加成 45% → 55%；每回合基础回体 +2
+ *  4) 战斗中可随时切换 bag 内的武器（不耗体、不占回合）
+ *  5) 首领全天可讨伐，地图 / 顶栏 / 行动栏都有标记与寻路
+ *  6) 死亡虚弱 3 天 → 1 天，复活后生命与体力回满
+ *  7) 幸存者升级门槛放慢：0/10/24/44/70
+ *  8) 消耗品：回血数值上调、退役同定位重复牌、提高血包与弹药箱产出
+ *  9) 弹药箱：升级数量（白 8 / 绿 10 / 蓝 13 / 紫 18 / 金 24），高级箱出货权重上调
+ * 10) 仓库：点击物品图标 / 名称弹出效果说明；弹药箱在物资页也显示「开启」并直接开箱
+ */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined') return;
+
+  function tbl(arr, day) {
+    var d = Math.max(1, day || 1);
+    return d < arr.length ? arr[d] : 1;
+  }
+
+  /* ==================== 1. 早期怪物 / 悬赏强度 ==================== */
+  var N_HP  = [1, .52, .52, .42, .52, .66, .80, .90, .95];
+  var N_ATK = [1, .80, .80, .80, .84, .88, .93, .96, 1];
+  var P_HP  = [1, .55, .55, .55, .65, .78, .90, 1];
+  var P_ATK = [1, .68, .68, .72, .78, .86, .94, 1];
+  var E_HP  = [1, .66, .66, .66, .72, .82, .92, 1];
+  var E_ATK = [1, .75, .75, .75, .80, .87, .93, 1];
+  var J_HP  = [1, .65, .65, .60, .60, .72, .82, .90, 1];
+  var J_ATK = [1, .78, .78, .78, .78, .85, .90, .95, 1];
+
+  var _post432 = window.v431PostInit;
+  window.v431PostInit = function (cb) {
+    if (typeof _post432 === 'function') _post432.apply(this, arguments);
+    if (!cb || cb.over) return;
+    var d = Math.max(1, (typeof st !== 'undefined' && st && st.day) || 1);
+    if (d > 8) return;
+    var fh = 1, fa = 1;
+    if (cb.jobId !== undefined && cb.jobId >= 0) { fh = tbl(J_HP, d); fa = tbl(J_ATK, d); }
+    else if (cb.key === 'pangshi') { fh = tbl(P_HP, d); fa = tbl(P_ATK, d); }
+    else if (cb.key === 'patrol' || cb.key === 'brute') { fh = tbl(E_HP, d); fa = tbl(E_ATK, d); }
+    else { fh = tbl(N_HP, d); fa = tbl(N_ATK, d); }
+    if (fh !== 1 && cb.max > 0) {
+      cb.max = Math.max(1, Math.round(cb.max * fh));
+      cb.hp = Math.max(1, Math.round(cb.hp * fh));
+      if (cb.hp > cb.max) cb.hp = cb.max;
+    }
+    if (fa !== 1) cb.atk = Math.round(cb.atk * fa * 10) / 10;
+    /* 胖尸命中下限保护：任何层改过也保持 50 */
+    if (cb.key === 'pangshi') cb.hit = Math.min(cb.hit, 50);
+  };
+
+  /* ==================== 2. 胖尸命中 / 出场权重 ==================== */
+  if (typeof MOBS !== 'undefined' && MOBS.pangshi) MOBS.pangshi.hit = 50;
+  if (typeof pickMob === 'function') {
+    var _pickMob432 = pickMob;
+    pickMob = function (zone) {
+      if (st && (st.day || 1) <= 2 && typeof MOBW !== 'undefined' && MOBW[zone] && typeof wpick === 'function') {
+        var w = MOBW[zone].map(function (pair) {
+          return [pair[0], pair[0] === 'pangshi' ? pair[1] * 0.45 : pair[1]];
+        });
+        return wpick(w);
+      }
+      return _pickMob432.apply(this, arguments);
+    };
+  }
+
+  /* ==================== 2b. 破势：单回合打掉 ≥35% 最大生命 → 打断并眩晕 ==================== */
+  /* 统计一个完整回合内玩家对当前敌人的累计实际扣血（含普攻 / 多段 / 追击 / 技能 / 底牌道具 / 反击 / 炮台）；
+     新回合以 cStartTurn 为界清零。达到 ceil(最大生命×35%) 即打断蓄力并令敌人下一次行动眩晕。 */
+  var turnBurst432 = { dmg: 0, broken: false };
+  if (typeof cStartTurn === 'function') {
+    var _cStartTurn432 = cStartTurn;
+    cStartTurn = function () {
+      turnBurst432.dmg = 0;
+      turnBurst432.broken = false;
+      return _cStartTurn432.apply(this, arguments);
+    };
+  }
+  if (typeof dmgEnemy422 === 'function') {
+    var _dmgEnemy432 = dmgEnemy422;
+    window.dmgEnemy422 = function (cb, d) {
+      var before = cb ? cb.hp : 0;
+      var res = _dmgEnemy432.apply(this, arguments);
+      try {
+        /* 注意：dmgEnemy422 返回“扣血后的新生命值”，调用方再赋给 cb.hp；包装内 cb.hp 尚未变 */
+        if (cb && typeof CB !== 'undefined' && cb === CB && !cb.over && before > 0) {
+          var afterHp = (typeof res === 'number') ? res : cb.hp;
+          var dealt = before - afterHp;
+          if (dealt > 0 && afterHp > 0) {
+            turnBurst432.dmg += dealt;
+            var need = Math.max(1, Math.ceil((cb.max || 0) * 0.35));
+            if (!turnBurst432.broken && turnBurst432.dmg >= need) {
+              turnBurst432.broken = true;
+              /* 2 层：本回合敌方行动先消耗 1 层（打断蓄力/重击），留 1 层让它下一回合继续眩晕 */
+              cb.stun = Math.max(cb.stun || 0, 2);
+              cb.pendingHeavy = false;
+              cLog('💥 破势！本回合累计造成 ' + turnBurst432.dmg + ' 伤害（≥ 最大生命 35%）—— ' + cb.name + ' 的动作被打断，下一回合眩晕');
+            }
+          }
+        }
+      } catch (e) {}
+      return res;
+    };
+  }
+
+  /* ==================== 3. 闪避 / 体力 / 巡逻队 ==================== */
+  if (typeof cAct === 'function') {
+    var _cAct432 = cAct;
+    cAct = function (kind) {
+      if (kind === 'dodge' && typeof CB !== 'undefined' && CB && !CB.over) {
+        if (CB.dodgeLeft <= 0) return toast('这场的闪避用完了（每场 2 次）');
+        if (st.sta < 6) return toast('体力不够（闪避 −6）');
+        st.sta -= 6; CB.dodgeLeft--; CB.dod = true; CB.dodgeBonus = 55; CB.counterBonus = 1.3;
+        cLog('你压低身子闪避 —— 本回合闪避 +55%，闪开后有反击（本场还剩 ' + CB.dodgeLeft + ' 次）');
+        cAfter();
+        return;
+      }
+      return _cAct432.apply(this, arguments);
+    };
+  }
+  if (typeof staRegenTotal === 'function') {
+    var _staRegen432 = staRegenTotal;
+    staRegenTotal = function () { return _staRegen432.apply(this, arguments) + 2; };
+  }
+  patrolTick = function (dt) {
+    if (PATROL || CB || OPEN || OPEN_CHOICE || OPEN10 || LOADOUT_OPEN) return;
+    if (!inGovDanger()) return;
+    var seg = Math.max(1, Math.round(dt / 0.5));
+    var day = (st && st.day) || 1, early = 1;
+    if (day <= 2) early = 0.30; else if (day <= 4) early = 0.45; else if (day <= 6) early = 0.70;
+    var p1 = PATROL_P * (st.heat > 0 ? 2 : 1) * early;
+    var hit = 1 - Math.pow(1 - p1, seg);
+    if (Math.random() < hit) triggerPatrol();
+  };
+
+  /* ==================== 4. 战斗内切换武器 ==================== */
+  var swapOpen = false;
+  function swapDialog() {
+    var bag = (st && st.loadout && st.loadout.bag) || [], items = '';
+    for (var i = 0; i < bag.length; i++) {
+      var it = bag[i]; if (!it || it.kind === 'pack') continue;
+      var c = CARDS[it.cid]; if (!c || c.form !== 'equip' || c.sub !== 'weapon') continue;
+      var gun = isGunCard(c), lv = c.lvl || 0;
+      var note;
+      if (gun) {
+        var av = ammoUsable(lv);
+        note = '枪械 · 可用' + LV_NAME[lv] + '色及以上弹药 ' + av + ' 发' + (av > 0 ? '' : '（当前没有可用弹药）');
+      } else {
+        note = '近战 · 伤害 ' + Math.round((c.dmg || 0) * (1 + (it.plus || 0) * 0.1)) + ' · 耗体 ' + (c.sc || 15) +
+          (c.inf ? ' · 耐久 ∞' : (it.dur !== undefined ? ' · 耐久 ' + it.dur + '/' + (c.dur || 10) : ''));
+      }
+      items += '<button type="button" class="vf-tile itm v432-swap-item" data-act="c-swap" data-arg="' + i + '">' +
+        '<span class="v432-swap-ic">' + art(icon(c)) + '</span>' +
+        '<span class="v432-swap-tx"><b>' + c.name + (it.plus ? ' +' + it.plus : '') + '</b><small>' + note + '</small></span></button>';
+    }
+    if (!items) items = '<p class="vf-sub">背包里没有可切换的备用武器。先把备用武器放进胸挂或背包。</p>';
+    return '<div class="vf-shade"><div class="vf-dialog v432-swap" role="dialog" aria-label="切换武器">' +
+      '<div class="between vf-dh"><b>切换武器 · 当前 ' + weaponInfo().name + '</b><button type="button" class="vf-x" data-act="c-swap-close">✕</button></div>' +
+      '<div class="vf-sub">不消耗体力 · 不占出手 · 子弹打空也能立刻换刀 / 换枪</div>' +
+      '<div class="vf-items">' + items + '</div></div></div>';
+  }
+  if (typeof fight === 'function') {
+    var _fight432 = fight;
+    fight = function () {
+      var h = _fight432.apply(this, arguments);
+      if (CB && !CB.over) {
+        h += '<div class="v432-swapbar"><button type="button" class="btn v432-swap-btn" data-act="c-ui-swap">⇄ 换武器</button>' +
+          '<span>战斗中可随时切换随身背包里的武器（不耗体力、不占出手）</span></div>' +
+          (swapOpen ? swapDialog() : '');
+      } else swapOpen = false;
+      return h;
+    };
+  }
+  function doSwap(i) {
+    if (!CB || CB.over || !st || !st.loadout) { swapOpen = false; return; }
+    var bag = st.loadout.bag || [], it = bag[i];
+    var c = it && it.kind !== 'pack' ? CARDS[it.cid] : null;
+    if (!c || c.form !== 'equip' || c.sub !== 'weapon') { swapOpen = false; toast('背包里没有这件武器'); return; }
+    var old = st.loadout.equip.weapon;
+    if (old && old.cid === it.cid) { swapOpen = false; toast('已经装备着这把武器'); renderOverlay(); return; }
+    var oldName = old ? (CARDS[old.cid].name + (old.plus ? ' +' + old.plus : '')) : '';
+    if (old) bag[i] = old; else bag.splice(i, 1);
+    st.loadout.equip.weapon = it;
+    CB.reserved = 0; CB.weaponUsed = false; CB.weaponWearPaid = false;
+    cLog('战斗中换武器：' + (oldName ? oldName + ' → ' : '') + c.name + (it.plus ? ' +' + it.plus : ''));
+    swapOpen = false;
+    render();
+  }
+  if (typeof dispatch === 'function') {
+    var _dispatch432 = dispatch;
+    dispatch = function (a, arg) {
+      if (a === 'c-ui-swap') { swapOpen = true; renderOverlay(); return true; }
+      if (a === 'c-swap-close') { swapOpen = false; renderOverlay(); return true; }
+      if (a === 'c-swap') { doSwap(+arg); return true; }
+      if (a === 'boss-route') {
+        var bt = st && st.bossTask;
+        if (bt && !bt.done) { routeTarget = hexKey(bt.q, bt.r); modal = null; MAP_FULL = false; render(); }
+        return true;
+      }
+      if (a === 'inspect' && typeof arg === 'string' && arg.indexOf('w|') === 0) {
+        var cid = arg.slice(2);
+        if (!CARDS[cid]) return true;
+        modal = { type: 'item', it: { cid: cid }, index: null };
+        renderOverlay();
+        return true;
+      }
+      if (a === 'ammo-box-open') {
+        ammoUseBox(arg, false);
+        return true;
+      }
+      if (a === 'ammo-box-open-all') {
+        ammoUseBox(arg, true);
+        return true;
+      }
+      if (a !== 'c-ui-swap') swapOpen = false;
+      return _dispatch432.apply(this, arguments);
+    };
+  }
+
+  /* ==================== 5. 首领全天可讨伐 + 地图标记 ==================== */
+  startBossFight = function () {
+    var bt = st.bossTask;
+    if (!bt || bt.done || CB || st.dead) return;
+    if (hexKey.apply(null, st.pos) !== hexKey(bt.q, bt.r)) return toast('首领不在这里');
+    addLog('讨伐首领 —— 赤面屠夫现身！', 'log-hi');
+    startCombat('boss', []);
+    render();
+  };
+  if (typeof ensureBossTask === 'function') {
+    var _ensureBoss432 = ensureBossTask;
+    ensureBossTask = function () {
+      _ensureBoss432.apply(this, arguments);
+      try {
+        if (st && st.bossTask && Array.isArray(st.log)) st.log.forEach(function (e) {
+          if (e && typeof e.msg === 'string' && e.msg.indexOf('入夜 20:00 后现身') >= 0) {
+            e.msg = e.msg.replace('入夜 20:00 后现身', '全天可讨伐（白天也能打，不再空等到晚上）')
+              .replace('地图已标「首领」', '地图已标出「首领」');
+          }
+        });
+      } catch (e) {}
+    };
+  }
+  var _renderActs432 = renderActs;
+  renderActs = function () {
+    _renderActs432.apply(this, arguments);
+    try {
+      var a = document.getElementById('acts');
+      if (a && st && st.bossTask && !st.bossTask.done) {
+        Array.prototype.forEach.call(a.querySelectorAll('[data-act="boss-fight"]'), function (b) {
+          b.innerHTML = b.innerHTML.replace(/等到入夜 20:00/g, '赤面屠夫');
+        });
+      }
+    } catch (e) {}
+  };
+  var _renderMap432 = renderMap;
+  renderMap = function () {
+    _renderMap432.apply(this, arguments);
+    try {
+      if (!st || !st.bossTask || st.bossTask.done) return;
+      var bt = st.bossTask, land = document.getElementById('land'), svg = document.getElementById('hexmap');
+      if (!land || !svg) return;
+      var p = hexXY(bt.q, bt.r), px = MAP_FULL ? { x: 0, y: 0 } : hexXY.apply(null, st.pos);
+      var x = p.x - px.x, y = p.y - px.y;
+      var vb = (svg.getAttribute('viewBox') || '').split(/[ ]+/).map(Number);
+      if (vb.length !== 4 || Math.abs(x) > vb[2] / 2 + 8 || Math.abs(y) > vb[3] / 2 + 8) return;
+      var steps = shortest(hexKey(bt.q, bt.r)).length;
+      var txt = '☠ 首领 · ' + (steps ? steps + ' 步' : '就在此格');
+      land.insertAdjacentHTML('beforeend',
+        '<g class="v432-boss-pin" pointer-events="none" transform="translate(' + x + ' ' + y + ')">' +
+        '<circle r="29" fill="none" stroke="#ff5b2e" stroke-width="2.8" stroke-dasharray="8 5" class="v432-boss-ring"/>' +
+        '<circle r="33" fill="none" stroke="#ffd36b" stroke-width="1.1" stroke-dasharray="2 8" stroke-linecap="round"/>' +
+        '<g transform="translate(0 -45)"><rect x="-54" y="-13" width="108" height="24" rx="12" fill="#7c1a0b" stroke="#ffd36b" stroke-width="1.6"/>' +
+        '<text y="4" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff1c9">' + txt + '</text></g></g>');
+    } catch (e) {}
+  };
+  var _renderTop432 = renderTop;
+  renderTop = function () {
+    _renderTop432.apply(this, arguments);
+    try {
+      var top = document.getElementById('top');
+      if (!top || !st || !st.bossTask || st.bossTask.done) return;
+      var steps = shortest(hexKey(st.bossTask.q, st.bossTask.r)).length;
+      top.insertAdjacentHTML('beforeend',
+        '<button type="button" class="btn v432-boss-chip" data-act="boss-route" data-tip="点击在地图上标出首领位置并显示路线">☠ 首领 · ' + (steps ? steps + ' 步' : '在此') + '</button>');
+    } catch (e) {}
+  };
+  var _renderOverlay432 = renderOverlay;
+  renderOverlay = function () {
+    var r = _renderOverlay432.apply(this, arguments);
+    try {
+      var ov = document.getElementById('overlay');
+      if (ov && ov.innerHTML && ov.innerHTML.indexOf('入夜 20:00') >= 0) {
+        ov.innerHTML = ov.innerHTML.replace(/首领入夜 20:00 后现身/g, '首领全天可讨伐')
+          .replace(/入夜 20:00 后现身/g, '全天可讨伐');
+      }
+    } catch (e) {}
+    return r;
+  };
+
+  /* ==================== 6. 死亡虚弱 / 复活状态 ==================== */
+  if (typeof PRESS40 !== 'undefined' && PRESS40) PRESS40.reviveHurtDays = 1;
+  if (typeof die === 'function') {
+    var _die432 = die;
+    die = function () {
+      var crossBefore = (st && st.cross) || 0;
+      var r = _die432.apply(this, arguments);
+      try {
+        /* 只有十字架真正被消耗（死亡后回到安全屋复活）才回满；不朽之心等“保命但不死”的效果保持原数值 */
+        if (st && !st.dead && st.cross < crossBefore) { st.hp = maxHp(); st.sta = staMax(); }
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  /* ==================== 7. 幸存者升级门槛 ==================== */
+  if (typeof SLV_XP !== 'undefined') [0, 10, 24, 44, 70].forEach(function (v, i) { SLV_XP[i] = v; });
+
+  /* ==================== 8. 消耗品：回血 / 退役重复牌 / 权重重排 ==================== */
+  function setUse(id, use, desc, extra) {
+    var c = CARDS[id]; if (!c) return;
+    c.use = use; c.desc = desc;
+    if (extra) for (var k in extra) c[k] = extra[k];
+  }
+  setUse('S-W3', { hp: 28 }, '回血 +28（瞬发）');
+  setUse('S-G1', { hp: 60 }, '回血 +60（瞬发）');
+  setUse('S-G7', { hp: 22, sta: 22 }, '回血 +22（瞬发）· 战斗中另 +22 体力（不占回合）');
+  setUse('S-G6', { buff: { heal: 6, label: '下一战：每回合回血 +6' } }, '战斗外使用 · 下一场战斗 每回合回血 +6');
+  setUse('S-B2', { hp: 120 }, '回血 +120（瞬发）');
+  setUse('P-11', { hp: 140 }, '回血 +140（瞬发）');
+  setUse('Y-11', { hp: 180 }, '回血 +180（瞬发）');
+  setUse('L-W6', { hp: 18 }, '回血 +18（瞬发）');
+
+  /* 退役同定位重复牌：旧档持有仍可使用，只是不再掉落 / 不再出现在卡池 */
+  var RETIRE = ['S-G2', 'S-G3', 'L-W1', 'L-W3', 'L-W4', 'L-W5'];
+  RETIRE.forEach(function (id) {
+    if (CARDS[id]) { CARDS[id].noDrop = true; CARDS[id].retired = true; }
+  });
+  if (typeof CAT_BY !== 'undefined' && CAT_BY && typeof CARDS !== 'undefined') {
+    Object.keys(CAT_BY).forEach(function (cat) {
+      Object.keys(CAT_BY[cat]).forEach(function (lv) {
+        CAT_BY[cat][lv] = CAT_BY[cat][lv].filter(function (id) { return CARDS[id] && !CARDS[id].retired; });
+      });
+    });
+  }
+
+  if (typeof SUPPLY_W !== 'undefined' && SUPPLY_W) {
+    var W = {
+      'S-W1': 64, 'S-W3': 28, 'S-W4': 14,
+      'S-G9': 22, 'S-G1': 24, 'S-G4': 16, 'S-G5': 10, 'S-G6': 8, 'S-G7': 8, 'S-G8': 8,
+      'S-B6': 18, 'S-B2': 26, 'S-B3': 20, 'S-B4': 10, 'S-B5': 8,
+      'P-11': 30, 'P-12': 24, 'P-13': 8, 'M-01': 10,
+      'Y-10': 16, 'Y-11': 34, 'Y-15': 28
+    };
+    for (var id in W) SUPPLY_W[id] = W[id];
+  }
+
+  /* ==================== 9. 弹药箱：数量 / 高级箱权重 ==================== */
+  var AMMO_N = { 'S-W4': 8, 'S-G4': 10, 'S-B3': 13, 'P-12': 18, 'Y-15': 24 };
+  if (typeof AMMO_BOX_BY_LV !== 'undefined') {
+    AMMO_BOX_BY_LV.forEach(function (cid, lv) {
+      var c = CARDS[cid], n = AMMO_N[cid]; if (!c || !n) return;
+      c.use = c.use || {}; c.use.ammo = n;
+      c.desc = '打开后' + LV_NAME[lv] + '色子弹 +' + n + '（需使用才计入弹药）';
+    });
+  }
+  if (typeof AMMO_BOX_LVW !== 'undefined') [26, 30, 22, 15, 7].forEach(function (v, i) { AMMO_BOX_LVW[i] = v; });
+  if (typeof ammoPanelBody === 'function') {
+    var _ammoPanel432 = ammoPanelBody;
+    ammoPanelBody = function () {
+      var h = _ammoPanel432.apply(this, arguments);
+      try {
+        h = h.replace(/每箱打开后 ([白绿蓝紫金彩红])色子弹 \+6/g, function (m, col) {
+          for (var lv in LV_NAME) if (LV_NAME[lv] === col) {
+            var cid = AMMO_BOX_BY_LV[lv];
+            var n = cid && CARDS[cid] && CARDS[cid].use && CARDS[cid].use.ammo;
+            if (n) return '每箱打开后 ' + col + '色子弹 +' + n;
+          }
+          return m;
+        });
+        h = h.replace(/打开后 \+6 发/g, '打开后按箱内数量装填');
+      } catch (e) {}
+      return h;
+    };
+  }
+
+  /* ==================== 10. 仓库：点击查看效果 / 弹药箱开启 ==================== */
+  /* 仓库格子按钮由 build（wcell 模板）直接生成：未指定 disp.act 的格子默认是
+     <button class="item openable" data-act="inspect" data-arg="w|CID">，点图标 / 名称弹出效果说明；
+     物资页弹药箱（AMMO_BOX_BY_LV）按钮改为「开启 / 全部开启」，不走「携带」。 */
+
+  /* ==================== 样式 ==================== */
+  (function () {
+    if (typeof document === 'undefined') return;
+    if (document.getElementById('v432-fix-style')) return;
+    var stl = document.createElement('style');
+    stl.id = 'v432-fix-style';
+    stl.textContent = [
+      '.wcell button.item.item-click{appearance:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;transition:transform .12s ease,filter .12s ease}',
+      '.wcell button.item.item-click:hover{filter:brightness(1.2)}',
+      '.wcell button.item.item-click:active{transform:scale(.95)}',
+      '.v432-swapbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}',
+      '.v432-swapbar>span{font-size:12px;color:#c9b98c}',
+      '.v432-swap-btn{padding:6px 12px}',
+      '.v432-swap-item{width:100%;display:flex;gap:10px;align-items:center;text-align:left;cursor:pointer}',
+      '.v432-swap-ic{display:grid;place-items:center;width:34px;height:34px;flex:none}',
+      '.v432-swap-ic svg,.v432-swap-ic img{width:30px;height:30px}',
+      '.v432-swap-tx{display:flex;flex-direction:column;gap:2px;min-width:0}',
+      '.v432-swap-tx small{color:#d8c99b;font-size:12px}',
+      '.v432-boss-pin .v432-boss-ring{animation:v432boss 1.6s ease-in-out infinite}',
+      '@keyframes v432boss{0%,100%{opacity:1}50%{opacity:.35}}',
+      '.v432-boss-chip{margin-left:8px;border-color:#ffb347;color:#fff1c9;background:linear-gradient(160deg,#7c1a0b,#3a1010);white-space:nowrap}',
+      '.v432-boss-chip:hover{filter:brightness(1.2)}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(stl);
+  })();
 })();
 
 
