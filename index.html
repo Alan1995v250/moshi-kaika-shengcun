@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>明日将至 | v5.1</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><title>明日将至 | v5.1</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -4116,7 +4116,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.1','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.1','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -15426,4 +15426,102 @@ if(typeof document!=='undefined')boot();
   window.v51Eco = ecoApi;
   window.v4311Eco = ecoApi;
 })();
-</script></body></html>
+</script>
+<style id="v53-touch">
+/* v5.3 · 手机体验：双击缩放 / 长按选中 / 触摸目标 / 底部行动条 / 安全区 */
+html{touch-action:manipulation}
+*{-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{user-select:text;-webkit-user-select:text}
+.v5-paper,.v5-paper *,.v52-flow,.v52-flow *,.receipt,.journal,.clog,.stock,.ov p,.ov small,#tip{user-select:text;-webkit-user-select:text}
+@media(hover:none){
+ .btn{min-height:36px}
+ .tools .btn,#mapbar .btn,#legend .btn,#side .btn{min-height:34px;padding-block:6px}
+ .wcell .wbtns .btn{min-height:30px;padding-block:4px}
+ #acts .btn{min-height:42px;padding-block:9px}
+}
+@media(max-width:900px){
+ #deck{display:flex;flex-direction:column;gap:9px}
+ #acts{position:sticky;bottom:10px;z-index:8;justify-content:center;flex-wrap:wrap}
+ #acts .btn{box-shadow:0 5px 16px #000c,inset 0 0 0 1px #f9df9d}
+ main{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+</style>
+<script>
+(function v53SaveIO(){
+ 'use strict';
+ const OV='v53-io';
+ const TA_STYLE='width:100%;height:170px;font:12px/1.4 monospace;color:#f3e4c4;background:#0b2226;border:1px solid #997349;border-radius:4px;padding:8px;user-select:text;-webkit-user-select:text';
+ function overlay(title,body,footHtml){
+  let ov=document.getElementById(OV);if(ov)ov.remove();
+  ov=document.createElement('div');ov.className='ov';ov.id=OV;ov.style.zIndex='50';
+  ov.innerHTML='<div class="panel" style="width:min(535px,95vw)"><h2 class="title">'+title+'</h2>'+body+
+   '<footer style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">'+footHtml+'<button class="btn primary" data-io="close">返回</button></footer></div>';
+  document.body.appendChild(ov);return ov;
+ }
+ function ta(){return document.getElementById('v53-io-text')}
+ function openIO(){
+  const raw=localStorage.getItem(saveKey);
+  let hint='<p><small>当前进度已填入文本框：复制到备忘录 / 发给自己即可备份（也可下载成文件）。恢复时清空文本框、粘贴备份或选择文件，点「导入」——会<b class="danger">覆盖当前进度</b>并刷新。</small></p>';
+  if(!raw)hint='<p><small>还没有可备份的存档。可以从下方恢复：粘贴备份或选择存档文件后点「导入」。</small></p>';
+  const ov=overlay('存档备份 · 导出 / 导入',hint+
+   '<textarea id="v53-io-text" style="'+TA_STYLE+'" spellcheck="false" placeholder="粘贴备份内容…"></textarea>'+
+   '<input type="file" id="v53-io-file" accept=".json,application/json,text/plain" style="display:none">',
+   '<button class="btn" data-io="copy">全选复制</button><button class="btn" data-io="download">下载文件</button>'+
+   '<button class="btn" data-io="pickfile">选择文件</button><button class="btn" data-io="apply">导入</button>');
+  ta().value=raw||'';
+ }
+ function doCopy(btn){
+  const t=ta();if(!t||!t.value){toast('文本框是空的');return}
+  const ok=()=>toast('已复制到剪贴板');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(t.value).then(ok).catch(()=>{t.select();document.execCommand('copy')?ok():toast('请长按文本框手动复制')});
+  }else{t.select();document.execCommand('copy')?ok():toast('请长按文本框手动复制')}
+ }
+ function doDownload(){
+  const t=ta();if(!t||!t.value){toast('文本框是空的');return}
+  const blob=new Blob([t.value],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='明日将至-存档'+(t.value.match(/"day":(\d+)/)?'-第'+RegExp.$1+'天':'')+'.json';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);
+ }
+ function extract(txt){
+  let obj=null;try{obj=JSON.parse(txt)}catch{}
+  if(!obj)return null;
+  let data=(typeof obj.data==='string')?obj.data:(obj.st&&obj.st.stats?JSON.stringify(obj):null);
+  if(!data)return null;
+  try{const v=JSON.parse(data);return(v.st&&v.st.stats&&v.WORLD)?data:null}catch{}
+  return null;
+ }
+ let armed=false,armTimer=null;
+ function doApply(btn){
+  const t=ta(),txt=t&&t.value.trim();
+  if(!txt){toast('先粘贴备份内容');return}
+  if(!extract(txt)){toast('内容不是有效的明日将至存档');return}
+  if(!armed){armed=true;btn.textContent='再点一次确认覆盖';btn.classList.add('warn');
+   clearTimeout(armTimer);armTimer=setTimeout(()=>{armed=false;btn.textContent='导入';btn.classList.remove('warn')},2450);return}
+  clearTimeout(armTimer);
+  localStorage.setItem(saveKey,extract(txt));
+  toast('导入成功，正在刷新');setTimeout(()=>location.reload(),700);
+ }
+ document.addEventListener('click',e=>{
+  if(e.target.closest('[data-act="save-io"]')){e.preventDefault();e.stopPropagation();openIO();return}
+  const b=e.target.closest('#v53-io [data-io]');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  const k=b.dataset.io;
+  if(k==='close')document.getElementById(OV).remove();
+  else if(k==='copy')doCopy(b);
+  else if(k==='download')doDownload();
+  else if(k==='pickfile')document.getElementById('v53-io-file').click();
+  else if(k==='apply')doApply(b);
+ },true);
+ document.addEventListener('change',e=>{
+  if(e.target&&e.target.id==='v53-io-file'){
+   const f=e.target.files[0];if(!f)return;
+   const r=new FileReader();r.onload=()=>{const t=ta();if(t)t.value=r.result};r.readAsText(f);
+  }
+ });
+})();
+</script>
+</body></html>
