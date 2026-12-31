@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><title>明日将至 | v5.1</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><title>明日将至 | v5.2</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -2278,7 +2278,7 @@ const CYCLE_THEMES = [
 ];
 const ROUTES = {
   xiuxian:{name:'修仙', theme:'掌握世界法则', from:'山脚 / 旧书店、学校、文化建筑',
-    skill:{name:'灵气弹', desc:'被动：命中 +4%、回合回体 +2；精神 +2。主动「灵气弹」：不耗气点，造成 (8+精神×3) 点无视护甲、必中的伤害，命中后 +1 气点；气点上限于四个阶段依次为 3/4/5/7 并跨战斗保留。第 3 阶段解锁大招「神识冲击」：消耗全部气点，每多 1 点伤害 +100%；消耗超过 3 点眩晕 1 回合、超过 5 点眩晕 2 回合。悟道：灵气弹 +1 层、神识冲击 +2 层（上限 8 层），每层使灵气技伤害提高；叠满 8 层后本场战斗一直保持，不再消耗。'}},
+    skill:{name:'灵气弹', desc:'被动：命中 +4%、回合回体 +2；精神 +2。主动「灵气弹」：不耗气点，造成 (8+精神×3) 点无视护甲、必中的伤害，命中后 +1 气点；气点上限于四个阶段依次为 3/5/7/9 并跨战斗保留。第 3 阶段解锁大招「神识冲击」：消耗全部气点，每多 1 点伤害 +70%；消耗超过 5 点眩晕 1 回合、超过 7 点眩晕 2 回合。悟道：灵气弹 +1 层、神识冲击 +2 层（上限 8 层），每层使灵气技伤害提高；叠满 8 层后本场战斗一直保持，不再消耗。'}},
   yibian:{name:'血肉异变', theme:'成为更高阶的捕食者', from:'郊野、林地 / 怪物巢穴、尸群聚集区',
     skill:{name:'血肉捕食', desc:'近战伤害 +15%；每次命中获得 1 血脉（上限 10）；吸取造成伤害的 4% 回复生命；力量 +1。'}},
   jixie:{name:'机械飞升', theme:'以技术重构生命', from:'工业区、维修厂 / 车库、仓储、电力设施',
@@ -2304,7 +2304,7 @@ function cycleDay(){ const d=(st&&st.day)||1; return ((d-1)%15)+1; }
 function cycleTheme(){ return CYCLE_THEMES[(cycle()-1)%CYCLE_THEMES.length]; }
 /* 威胁档位：每 2 天升一档（连续天数，跨轮不回落） */
 function tier(){ return Math.floor((((st&&st.day)||1)-1)/2); }
-function routeShort(){ return st.route ? ROUTES[st.route].name+'·'+ROUTE_STAGE_NAMES[st.routeStage||1] : ''; }
+function routeShort(){ const s=st.routeStage||1; return st.route ? (s===4 ? routeStageName(st.route,4) : ROUTES[st.route].name+'·'+ROUTE_STAGE_NAMES[s]) : ''; }
 /* 异常记录规则：未获得未知物品前只弹窗告知、不记录；获得之后才写入异常记录（在「未知物品」/「进化」页面可查） */
 function noteAnomaly(text){
   if(!st.unknown) return false;
@@ -2557,12 +2557,31 @@ function evolveWakeText(){
     : rid==='yibian'
       ? '骨头在皮肤下轻轻错位，又自己归位。伤口愈合得比昨天快，饥饿感变成一种更原始的捕食冲动。'
       : '皮肤下有极细的金属纹路蔓延到指节，耳边响起一声轻微的校准音。你抬手挡住窗外的光，指节传来冰冷的阻力。';
-  return `<p>你在床上坐起来，觉得有什么不对。昨夜，那些线索在你身上同时有了回应。</p><p>${flavor}</p><p>—— 初次进化完成 · <b>${r.name}</b> ——</p><p>获得强力能力：<b>${r.skill.name}</b><br><small>${r.skill.desc}</small></p><p>顶部「未知物品」已经变成「进化」，里面只显示属于你的这一条路线。</p><p>你的身体并未停止变化 —— 从今日起，你的成长由这条路线独有的方式驱动（见顶部「进化」面板中的专属成长循环与阶段突破条件），依次经历 <b>初步成长 → 完全进化 → 高阶进化</b>。</p>`;
+  return `<p>你在床上坐起来，觉得有什么不对。昨夜，那些线索在你身上同时有了回应。</p><p>${flavor}</p><p>—— 初次进化完成 · <b>${r.name}</b> ——</p><p>获得强力能力：<b>${r.skill.name}</b><br><small>${r.skill.desc}</small></p><p>顶部「未知物品」已经变成「进化」，里面只显示属于你的这一条路线。</p><p>你的身体并未停止变化 —— 从今日起，你的成长由这条路线独有的方式驱动（见顶部「进化」面板中的专属成长循环与阶段突破条件），依次经历 <b>${routeStageLabel(st.route,2)} → ${routeStageLabel(st.route,3)} → ${routeStageLabel(st.route,4)}</b>。</p>`;
 }
 /* ==================== v3.4-kimi 进化后基础强度成长曲线（四阶段 · 三预设） ====================
    原则：不动进化门槛 / 成功率 / 特物触发；不做专属装备与联动；无装备也有完整战斗能力；
    每阶段能力、属性、触发条件、成长上限全部显式列出，数值全部由 CURVE 参数表驱动。 */
 const ROUTE_STAGE_NAMES = {1:'初始觉醒', 2:'初步成长', 3:'完全进化', 4:'高阶进化'};
+function routeStageSys(route){ return route==='xiuxian' ? XIU_SYS : route==='jixie' ? MECH_SYS : YI_SYS; }
+function routeStageName(route, stage){
+  const nm = ROUTE_STAGE_NAMES[stage] || ('第' + stage + '阶段');
+  if (stage !== 4) return nm;
+  const sys = routeStageSys(route), r = ROUTES[route];
+  return (r && sys && sys.stageTitles && sys.stageTitles[4]) ? (r.name + '·' + sys.stageTitles[4]) : nm;
+}
+function routeStageSub(route, stage){
+  if (stage === 4) return '';
+  const sys = routeStageSys(route); return (sys && sys.stageTitles && sys.stageTitles[stage]) || '';
+}
+function routeStageLabel(route, stage){
+  const nm = routeStageName(route, stage), sub = routeStageSub(route, stage);
+  return sub ? (nm + ' · ' + sub) : nm;
+}
+function routeStageHeader(route, stage){
+  if (stage === 4) return routeStageName(route, 4);
+  return ROUTES[route].name + ' · ' + ROUTE_STAGE_NAMES[stage] + '（' + routeStageSub(route, stage) + '）';
+}
 const EVO_PRESETS = {
   A: { label:'方案 A · 稳健成长（低强度）', desc:'升阶较慢、加成克制，进化只是获得立身之本，仍需普通装备与操作补充。',
     stageNeed:{ xiuxian:[210,540,1040], yibian:[140,340,660], jixie:[250,620,1180] },
@@ -2687,11 +2706,11 @@ function evoCurveCheck(){
     if(curveCurrency() < CURVE.stageNeed[st.route][next-2]) break;
     st.routeStage = next;
     applyCurveStageAttrs(next);
-    const sn = ROUTE_STAGE_NAMES[next];
+    const sn = routeStageLabel(st.route, next);
     if(st.routeStats){ st.routeStats.stageUps = st.routeStats.stageUps || []; st.routeStats.stageUps.push({stage:next, day:st.day, hour:st.hour}); }
     const detail = curveStageLines(st.route, next);
     addLog(`—— 进化持续成长：进入「${sn}」！${detail.join('；')}`, 'log-hi');
-    st.curveNews = {stage:next, title:`${ROUTES[st.route].name} · ${sn}`, lines:detail};
+    st.curveNews = {stage:next, title: next===4 ? routeStageName(st.route,next) : `${ROUTES[st.route].name} · ${sn}`, lines:detail};
   }
 }
 function evoCurveMorning(){
@@ -2867,7 +2886,7 @@ function curveStageLines(rt, s){
       `灵气护体：气点大于 0 时受伤 −${Math.round(x.guard[i]*100)}%`,
       `技能成长（悟性）：每次释放技能卡额外熟练 +${x.skillProf[i]}、技能卡伤害 +${Math.round(x.skillDmg[i]*100)}%`
     ];
-    if(s>=3) L.push(`新主动「神识冲击」（大招）：消耗全部气点，${x.mindBase[i]}+精神×${x.mindMult[i]} 伤害 ×气点倍率（1 点 ×1.00，每多 1 点 +100%）；必中无视护甲；消耗超过 3 点眩晕 1 回合、超过 5 点眩晕 2 回合`);
+    if(s>=3) L.push(`新主动「神识冲击」（大招）：消耗全部气点，${x.mindBase[i]}+精神×${x.mindMult[i]} 伤害 ×气点倍率（1 点 ×1.00，每多 1 点 +70%）；必中无视护甲；消耗超过 5 点眩晕 1 回合、超过 7 点眩晕 2 回合`);
     L.push(`属性变化：${curveAttrText(rt, s)}`);
     return L;
   }
@@ -2999,7 +3018,7 @@ function evolvePanel(){
   if(!r) return '<p>？？？</p>';
   const cs = st.routeStage || 1;
   let h = `<h3>${r.name} · ${r.theme}</h3>`;
-  h += `<p>当前阶段：<b>${ROUTE_STAGE_NAMES[cs]}</b>（第 ${cs}/4 阶段）</p>`;
+  h += `<p>当前阶段：<b>${routeStageLabel(st.route,cs)}</b>（第 ${cs}/4 阶段）</p>`;
   const need = curveNextNeed(), cur = curveCurrency();
   if(need !== null){
     const condDesc = st.route==='xiuxian'
@@ -3007,14 +3026,14 @@ function evolvePanel(){
       : st.route==='yibian'
         ? '基因值通过击杀敌人吸收基因（普通怪、精英怪差异）与每日代谢累积'
         : '校准值通过战斗回合交火、承受攻击、赢得战斗与每日装甲自检累积';
-    h += `<h3>下一阶段：${ROUTE_STAGE_NAMES[cs+1]} <small>${curveCurrencyName()} ${cur} / ${need}</small></h3>`;
+    h += `<h3>下一阶段：${routeStageLabel(st.route,cs+1)} <small>${curveCurrencyName()} ${cur} / ${need}</small></h3>`;
     h += `<p>${bar(Math.min(need,cur), need, 'hp')}</p><p><small>${condDesc}。</small></p>`;
   } else {
-    h += `<h3>已达当前基础成长上限 · 高阶进化</h3><p><small>后续专属装备与流派联动将在下一阶段开放。</small></p>`;
+    h += `<h3>已达当前基础成长上限 · ${routeStageName(st.route,4)}</h3><p><small>后续专属装备与流派联动将在下一阶段开放。</small></p>`;
   }
   for(let s=1; s<=4; s++){
     const on = s <= cs;
-    h += `<h3>${on?'◆':'◇'} ${ROUTE_STAGE_NAMES[s]}${s===cs?'（当前）':on?'（已获得）':''}</h3>`;
+    h += `<h3>${on?'◆':'◇'} ${routeStageLabel(st.route,s)}${s===cs?'（当前）':on?'（已获得）':''}</h3>`;
     h += curveStageLines(st.route, s).map(x=>`<p class="${on?'clue-on':'clue-off'}">${x}</p>`).join('');
   }
   h += abnormalSection();
@@ -3179,6 +3198,9 @@ function cMobAct(isFirst){
   if(CB.stun > 0){
     CB.stun--;
     CB.pendingHeavy = false;
+    /* v5.3 修复：眩晕打断 = 蓄力/已蓄好的重击一并作废。原 bug：intent 停留在 'charge'，
+       醒来后重新蓄力照样接重击，导致破势/眩晕道具看起来「没打断」 */
+    if(CB.intent === 'charge' || CB.intent === 'heavy') CB.intent = 'atk';
     cLog(`${CB.name} 晕着，这回合动不了`);
     return;
   }
@@ -4054,16 +4076,16 @@ const MANUAL_CHAPTERS=[
  ['移动与搜索','点亮边的相邻格子移动，一步 30 分钟；点远处会自动规划路线。','河只能走桥，山不能通过。搜索房屋、开郊野箱或击败怪物都会得到<b>未开卡</b>，带回家在「开卡」里翻开。'],
  ['开卡与仓库','每 5 张未开卡装成一包，回家在「开卡」里翻开。','开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。开卡可选常规 / 精英 / 血月 / 传奇四色卡背，单抽或十连；卡背与池子详情显示的是<b>即时出卡率</b>（按当前幸运、已拥有携行具、当日物资权重实时计算，含携行具直出与类别回退）。'],
  ['属性与判定','属性与各系精通在「整备 → 技能」顶部查看。',['敏捷影响先手、闪避、暴击与命中。枪械必定先手（敌方抢先时仍先手，但命中 −20%），命中和伤害吃敏捷，不磨耐久，只吃不低于自身颜色的子弹。','开锁靠成功撬锁提升熟练；技能「遗忘」退回技能书（再学回来不亏），重复技能书「研习」提升熟练。']],
- ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。',['每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。','近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。枪械施放刀系技能（劈 / 斩 / 突刺，如「湮灭」）按 50% 基础攻击结算。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。','敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。蓄力回合被单次打掉 ≥35% 生命上限会「破势」，眩晕 2 回合。第 5 回合起敌人会越来越狂暴。','每场战斗结束后会检查主武器：损坏或没有可用子弹会弹窗提醒。']],
+ ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。',['每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。','近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。枪械施放刀系技能（劈 / 斩 / 突刺，如「湮灭」）按 50% 基础攻击结算。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。','敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。蓄力或重击回合被单次打掉 ≥35% 生命上限会「破势」：打断并眩晕 2 回合（按削血上限生效前的原始伤害判定；被眩晕或霸体挣脱都不会恢复被打断的蓄力）。第 5 回合起敌人会越来越狂暴。','每场战斗结束后会检查主武器：损坏或没有可用子弹会弹窗提醒。']],
  ['吃饭与睡觉','08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。','没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。'],
  ['门、锁与卡池','撬锁、钥匙卡或砸门进屋，开门方式会改变屋里的卡池。','打开后该屋卡池升半级，搜出的卡约一半来自精英池、一半来自常规池；撬锁失败会损坏锁芯，只能改砸门或离开。'],
  ['悬赏、地标与变强','开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。',['三处地标首次搜索有额外奖励：医院治疗 25、农贸两份口粮、学校开锁熟练 +5。','悬赏每天刷新在离安全屋 3～10 格，避开地标、红雾、首领与当前所在格；地图「赏」字标出目标，可用「地标寻路」规划路线。','第 9 天后夜里可能出现血月：怪物更强，掉落也更好。触发超凡进化后，打开顶部「进化」面板查看本路线的成长与突破条件。']],
  ['卡池与品质','卡池分常规、精英、血月、传奇四档，掉落由怪物与场景决定；品质只看「幸运」。','普通怪掉常规，精英与悬赏掉精英，血月夜各升一档；血雾变异体平时掉血月 ×3、血月夜掉传奇 ×2。各池有起步档：常规出白，精英不出白，血月不出白/绿，传奇只出紫及以上（弹药箱按起步档，幸运只调档内比例、不会把低档拉回来）。携行具（胸挂 / 背包）只在常规与精英池直出，血月与传奇池不出；已拥有的携行具会从池中移走；最低级帆布胸挂开局配发，不进卡池。开卡选包界面标出各池即时出卡率，点开池子看完整概率表。传奇池含红品质 4 件，详情见图鉴。'],
  ['血雾变异体（第 12 天起）','第 12 天起，已探索地图每天清晨出现红雾，全天可挑战；同一天机制相同。',['走到红雾格点「挑战红雾」迎战，血量与攻击与同阶段悬赏怪相当；战斗中会显示机制说明与状态。','· 震荡：命中后眩晕你 1 回合。','· 剧毒：闪避极高，普攻与技能打不中，只有底牌道具必中；固定 40 血。','· 再生：每 4 回合回满。','· 防弹：枪械伤害 −50%。','· 荆棘：近战反伤 30%，单次上限 12。','· 五重护体：前 5 回合免疫伤害。','击败掉落血月池未开卡 ×3；血月夜击败掉传奇池 ×2。']],
- ['进化与修仙','收集线索触发超凡进化后，三条路线各自成长，且不再需要吃饭。','修仙靠灵气弹命中积气点（上限 3/4/5/7，每点灵气弹伤害 +5%），第 3 阶段解锁神识冲击；机械与血肉路线的突破条件和日常循环都在顶部「进化」面板。'],
+ ['进化与修仙','收集线索触发超凡进化后，三条路线各自成长，且不再需要吃饭。','修仙靠灵气弹命中积气点（四个阶段上限依次为 3/5/7/9，跨战斗保留；每点气点使灵气弹伤害 +5%）。第 3 阶段解锁「神识冲击」：消耗全部气点，每多 1 点伤害 +70%；超过 5 点眩晕 1 回合、超过 7 点眩晕 2 回合。机械与血肉路线的突破条件和日常循环都在顶部「进化」面板。'],
  ['被困者（第 13–14 天）','第 13 天清晨，河对岸出现一名被畸变体围困的幸存者（地图蓝标「困 · 幸存者」）。','第 13–14 天赶去击退围猎畸变体即可救出，必得 15 格「远征背包」；未救出会在第 15 天清晨消失。'],
  ['第 15 天 · 世界大异变（第二阶段）','第 15 天清晨世界大异变：地图不变，四类异变生态每 2 天在工业区、行政区、郊野和城区之间轮换一次位置，出现新怪物与资源倾向。','地图每日刷新 ✦ 异变富集点，可在原地「调查异变富集点」获取区域资源。开卡仍是核心，异变后开卡可能触发额外成长共鸣；前期的装备、补给、唱片等后期也有新价值。'],
- ['存档与版本更新','进度自动保存在本机浏览器；v5.0 重做美术与界面，v5.1 统一手册、弹窗、战斗与平衡。','v5.0：177 个独立图标、分章手册与可搜索图鉴、仓库整备台、Canvas 战斗分镜、三路线进化演出。v5.1：手册合并为一份并按两段式重写；内置弹窗统一深青金框；战斗改桌面常驻舞台 + 画面内悬浮信息、手机纯文字结算；手机端点击看详情、状态前置；数值 +/− 飘字；彩卡改为炫彩；枪械施放刀系技能按 50% 基础攻击结算；血月传奇包 ×2，首次开传奇包未出彩/红补一把体验红刀；选包界面显示即时出卡率；悬赏前期血量下调；场景图空闲加载。换浏览器、换路径或清理站点数据会丢档。']
+ ['存档与版本更新','进度自动保存在本机浏览器；v5.0 重做美术与界面，v5.1 统一手册、弹窗、战斗与平衡，v5.2 重新实装气点节奏并同步终阶命名。','v5.0：177 个独立图标、分章手册与可搜索图鉴、仓库整备台、Canvas 战斗分镜、三路线进化演出。v5.1：手册合并为一份并按两段式重写；内置弹窗统一深青金框；战斗改桌面常驻舞台 + 画面内悬浮信息、手机纯文字结算；手机端点击看详情、状态前置；数值 +/− 飘字；彩卡改为炫彩；枪械施放刀系技能按 50% 基础攻击结算；血月传奇包 ×2，首次开传奇包未出彩/红补一把体验红刀；选包界面显示即时出卡率；悬赏前期血量下调；场景图空闲加载。v5.2：重新实装修仙 3/5/7/9 气点节奏（每多点 +70%，>5/>7 点眩晕 1/2 回合），三路线终阶主标签改为「修仙·化神 / 机械飞升·完美机械体 / 血肉异变·顶级掠食者」，并保留破势窗口与异变生态特效修正。换浏览器、换路径或清理站点数据会丢档。']
 ];
 const manual=MANUAL_CHAPTERS.map(function(ch){
  const t=ch[0], lead=ch[1], detail=ch[2];
@@ -4116,7 +4138,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.1','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.2','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -4983,11 +5005,11 @@ function evoBreakthrough40() {
   st.routeStats = st.routeStats || {};
   st.routeStats.stageUps = st.routeStats.stageUps || [];
   st.routeStats.stageUps.push({ stage: next, day: st.day, hour: st.hour });
-  const sn = ROUTE_STAGE_NAMES[next];
-  const subTitle = st.route === 'xiuxian' ? XIU_SYS.stageTitles[next] : (st.route === 'jixie' ? MECH_SYS.stageTitles[next] : YI_SYS.stageTitles[next]);
+  const sn = routeStageLabel(st.route, next);
+  const subTitle = routeStageSub(st.route, next);
   const lines = curveStageLines(st.route, next).concat(route40StageExtraLines(st.route, next));
-  addLog(`—— 超凡突破：进入「${sn} · ${subTitle}」！${lines.slice(0, 2).join('；')}`, 'log-hi');
-  st.curveNews = { stage: next, title: `${ROUTES[st.route].name} · ${sn}（${subTitle}）`, lines };
+  addLog(`—— 超凡突破：进入「${sn}」！${lines.slice(0, 2).join('；')}`, 'log-hi');
+  st.curveNews = { stage: next, title: next === 4 ? sn : `${ROUTES[st.route].name} · ${sn}（${subTitle}）`, lines };
   render();
   return true;
 }
@@ -5424,7 +5446,7 @@ function evolvePanel() {
   if (!r) return '<p>？？？</p>';
   const tab = evo40Tab();
   const tabs = [['grow', '阶段与突破'], ['loop', st.route === 'xiuxian' ? '炼化修炼' : st.route === 'jixie' ? '拆解与模块' : '吞噬与狩猎'], ['ability', '四阶段能力'], ['world', '异变生态']];
-  let h = `<div class="between" style="flex-wrap:wrap;gap:6px;margin-bottom:6px"><h2 style="margin:0">${r.name} · ${ROUTE_STAGE_NAMES[st.routeStage || 1]}（${ROUTE_40_STAGE_SUB[st.route][st.routeStage || 1]}）</h2></div>`;
+  let h = `<div class="between" style="flex-wrap:wrap;gap:6px;margin-bottom:6px"><h2 style="margin:0">${routeStageHeader(st.route, st.routeStage || 1)}</h2></div>`;
   h += `<nav style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px">${tabs.map(([k, t]) => btn(t, 'evo40-tab', { arg: k, cls: tab === k ? 'primary' : '' })).join('')}</nav>`;
   if (tab === 'loop') return h + (st.route === 'xiuxian' ? xiuLoopPanelHtml() : st.route === 'jixie' ? mechLoopPanelHtml() : yibianLoopPanelHtml()) + abnormalSection();
   if (tab === 'ability') {
@@ -5432,7 +5454,7 @@ function evolvePanel() {
     h += '<p><small>基础战斗框架沿用现有系统，以下为本路线各阶段解锁的本体战斗能力（无需专属装备即可生效）。</small></p>';
     for (let s = 1; s <= 4; s++) {
       const on = s <= cs;
-      h += `<h3>${on ? '◆' : '◇'} ${ROUTE_STAGE_NAMES[s]} · ${ROUTE_40_STAGE_SUB[st.route][s]}${s === cs ? '（当前）' : ''}</h3>`;
+      h += `<h3>${on ? '◆' : '◇'} ${routeStageLabel(st.route,s)}${s === cs ? '（当前）' : ''}</h3>`;
       h += curveStageLines(st.route, s).concat(route40StageExtraLines(st.route, s)).map(x => `<p class="${on ? 'clue-on' : 'clue-off'}">${x}</p>`).join('');
     }
     return h + abnormalSection();
@@ -5442,13 +5464,13 @@ function evolvePanel() {
   /* 默认 grow：突破条件与当前属性摘要 */
   const cs = st.routeStage || 1;
   const sub = ROUTE_40_STAGE_SUB[st.route][cs];
-  h += `<p>当前阶段：<b>${ROUTE_STAGE_NAMES[cs]} · ${sub}</b>（第 ${cs}/4 阶段）　生命 ${st.hp}/${maxHp()}　力/敏/体/精 ${st.attrs.str}/${st.attrs.agi}/${st.attrs.con}/${st.attrs.spi}</p>`;
+  h += `<p>当前阶段：<b>${routeStageLabel(st.route,cs)}</b>（第 ${cs}/4 阶段）　生命 ${st.hp}/${maxHp()}　力/敏/体/精 ${st.attrs.str}/${st.attrs.agi}/${st.attrs.con}/${st.attrs.spi}</p>`;
   const ck = routeCanBreakthrough();
   if (typeof window.v431QiPathLine === 'function') h += window.v431QiPathLine();
   if (ck.maxed) {
     h += '<h3>已达当前版本最高进化阶段</h3><p>你的境界已至顶端，但仍可在「成长循环」页继续炼化/改造/吞噬提升基础属性，或挑战更深层的无尽周期。</p>';
   } else {
-    h += `<h3>下一阶段突破：${ROUTE_STAGE_NAMES[ck.next]} · ${ROUTE_40_STAGE_SUB[st.route][ck.next]}</h3>`;
+    h += `<h3>下一阶段突破：${routeStageLabel(st.route,ck.next)}</h3>`;
     for (const it of ck.items) h += `<p class="${it.ok ? 'clue-on' : 'clue-off'}">${it.ok ? '◆ 已达成：' : '◇ 未达成：'}${it.text}</p>`;
     h += `<p>${btn(ck.ok ? '立即进行境界/阶段突破' : '满足以上全部条件后可突破', 'evo40-break', { dis: !ck.ok, cls: ck.ok ? 'primary' : '' })}</p>`;
   }
@@ -5590,8 +5612,14 @@ renderMap = function () {
       const x = hp.x - px.x, y = hp.y - px.y;
       const used = !!st.mutNodeUsed[k];
       const col = MUT_NODE_TYPES[t].color;
-      out += `<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="${col}" stroke-width="2" opacity="${used ? 0.2 : 0.85}"/>`;
-      if (!used) out += `<text x="${x}" y="${y - 11}" font-size="15" font-weight="bold" fill="${col}" stroke="#20122b" stroke-width="0.6">✦</text>`;
+      /* v5.3：富集点升级 —— 光晕底 + 慢转虚线环 + 脉冲环 + 菱形晶核（复用既有 .pulse 动画） */
+      out += `<g class="eco-node${used ? ' used' : ''}" transform="translate(${x} ${y})" opacity="${used ? .5 : 1}">`
+        + `<circle r="30" fill="${col}" opacity="${used ? .05 : .14}"/>`
+        + `<circle r="26" fill="none" stroke="${col}" stroke-width="1.3" stroke-dasharray="5 6" opacity=".85" class="eco-spin"/>`
+        + (used ? '' : `<circle r="19" fill="none" stroke="${col}" stroke-width="1.8" class="pulse"/>`)
+        + `<rect x="-10" y="-10" width="20" height="20" transform="rotate(45)" fill="${used ? '#42344d' : col}" stroke="#140b1e" stroke-width="1.4"/>`
+        + `<text y="5.5" font-size="13" font-weight="bold" fill="${used ? '#9b8ea8' : '#fff8dc'}">${used ? '✓' : '✦'}</text>`
+        + `</g>`;
     }
     out += '</g>';
     const land = $('land');
@@ -6181,6 +6209,8 @@ cAfter = function () {
   if (CB && CB._apexMech40 && PRESS40.enabled && PRESS40.apexTenacity > 0 && CB.stun > 0) {
     if (Math.random() < PRESS40.apexTenacity) {
       CB.stun = 0;
+      /* v5.3 修复：霸体挣脱眩晕 ≠ 恢复蓄力。打断时已作废的蓄力/重击不再回炉 */
+      if (CB.intent === 'charge' || CB.intent === 'heavy') CB.intent = 'atk';
       cLog(`${CB.name} 高阶霸体发作 —— 强行挣脱了眩晕！`);
     }
   }
@@ -9054,12 +9084,12 @@ routeInfoText = function () {
  *  旧：灵力每回合自动回满、灵气弹耗 3、神识冲击耗 5 且必眩晕 1 回合
  *      → 技能循环没有约束（灵气弹 / 眩晕冲击可无限连放）。
  *  新：灵力改名「气点」，不再自动回复，改由「灵气弹」攒点：
- *    · 四阶段气点上限：3 / 4 / 5 / 7（三套曲线预设统一，精神不再加气点上限/回复）
+ *    · 四阶段气点上限：3 / 5 / 7 / 9（三套曲线预设统一，精神不再加气点上限/回复）
  *    · 气点跨战斗保留（存在 st.qiPoints，开战读取，不因开战/胜利清零）
  *    · 灵气弹：不耗气点，命中后 +1 气点（上限封顶），照旧叠悟道
  *    · 神识冲击（大招，第 3 阶段解锁）：消耗全部气点
- *        伤害 = 原神识冲击伤害 × 气点倍率（1 点 ×1.00，每多 1 点 +100% → N 点 ×N；2026-12-27 由 +55% 上调：32 天精英 3000+ 血，旧倍率 7 点仅 ×4.3 偏低）
- *        消耗 > 3 点 → 眩晕 1 回合；> 5 点 → 眩晕 2 回合；≤ 3 点不眩晕
+ *        伤害 = 原神识冲击伤害 × 气点倍率（1 点 ×1.00，每多 1 点 +70% → N 点 1 + 0.7×(N-1)；v5.2 重新实装）
+ *        消耗 > 5 点 → 眩晕 1 回合；> 7 点 → 眩晕 2 回合；≤ 5 点不眩晕
  *    · 击杀返还灵力 / 每回合回灵 / 精神加气点上限与回复 全部停用
  *
  *  悟道（2026-12-27 二次改版，废除 v4.1「破势·归一」的消耗与清零）：
@@ -9905,8 +9935,10 @@ routeInfoText = function () {
           var afterHp = (typeof res === 'number') ? res : cb.hp;
           var dealt = before - afterHp;
           /* v4.3.3：破势只在敌方蓄力/重击窗口计数与触发；普通攻击回合不显示、不累积 */
-          /* v4.3.3：破势（蓄力打断）只在敌人本回合处于「蓄力」状态时生效，重击/重击待发回合不再触发 */
-          var charging = (cb.intent === 'charge');
+          /* v5.3：重击回合（intent='heavy'）也纳入破势窗口 —— 单次伤害超阈值即可打断已蓄好的重击；
+             锁血（apex 削血上限）发生在 cb.hp 赋值阶段，此处 res 是赋值前的原始扣血结果，
+             因此打断判定天然先于锁血、按原始伤害计算 */
+          var charging = (cb.intent === 'charge' || cb.intent === 'heavy');
           if (dealt > 0 && afterHp > 0 && charging) {
             turnBurst432.dmg += dealt;
             var BURST = CBAL.burst || {};
@@ -11845,7 +11877,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<span class="brand-mark" aria-hidden="true">✥</span>' +
-        '<span class="brand-copy"><b>明日将至</b><small>废土生存 · v5.1</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b><small>废土生存 · v5.2</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12595,7 +12627,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.1"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.2"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
@@ -12681,7 +12713,7 @@ aside .rod{display:none}
   const head=p.querySelector('.title'),foot=p.querySelector('footer');
   if(!head||!foot)return;
   const banner=make('div','v5-cover');
-  banner.innerHTML='<span class="v5-guide-label">生存手册</span><div class="v5-wordmark">明日将至</div><div class="v5-coordinates">'+north+'废土生存 <span>v5.1</span></div>';
+  banner.innerHTML='<span class="v5-guide-label">生存手册</span><div class="v5-wordmark">明日将至</div><div class="v5-coordinates">'+north+'废土生存 <span>v5.2</span></div>';
   const pages=make('div','v5-pages'),nav=make('div','v5-chapters'),doc=make('div','v5-paper'),jump=make('select','v5-jump');
   doc.tabIndex=0;doc.setAttribute('role','region');doc.setAttribute('aria-label','手册正文');
   jump.setAttribute('aria-label','跳转至章节');
@@ -13717,9 +13749,9 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
   }
   function identity(rt,s,mode){
     const route=ROUTES[rt],ritual=!!mode,init=mode==='wake';
-    const over=init?'初次进化':ritual?ROUTE_STAGE_NAMES[s-1]+'　→　'+ROUTE_STAGE_NAMES[s]:'进化　·　第 '+s+' / 4 阶段';
-    const title=mode==='break'?ROUTE_STAGE_NAMES[s]:route.name;
-    const caption=(mode==='break'?route.name:ROUTE_STAGE_NAMES[s])+' · '+ROUTE_40_STAGE_SUB[rt][s];
+    const over=init?'初次进化':ritual?routeStageLabel(rt,s-1)+'　→　'+routeStageLabel(rt,s):'进化　·　第 '+s+' / 4 阶段';
+    const title=mode==='break'?routeStageName(rt,s):route.name;
+    const caption=(mode==='break'?(routeStageSub(rt,s)?routeStageName(rt,s)+' · '+routeStageSub(rt,s):''):routeStageName(rt,s)+' · '+ROUTE_40_STAGE_SUB[rt][s]);
     const gain=init?'获得强力能力　'+route.skill.name:ritual?curveAttrText(rt,s):curveStageLines(rt,s)[0];
     return box('ev5-head','<div class="ev5-vista"></div><div class="ev5-veil"></div>'+motes()+emblem(rt)+
       '<div class="ev5-sign"><div class="ev5-over">'+over+'</div><h2 class="ev5-name">'+title+'</h2><div class="ev5-stage">'+caption+'</div><p class="ev5-gain">'+gain+'</p></div>');
@@ -13727,7 +13759,7 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
   function stages(rt,s){
     return node('ol','ev5-stages',repeat(4,i=>{
       const idx=i+1;
-      return '<li class="'+(idx===s?'now':idx<s?'past':'later')+'" '+(idx===s?'aria-current="step"':'')+'><span class="ev5-stepnum">'+roman[idx]+'</span><span class="ev5-stepname">'+ROUTE_STAGE_NAMES[idx]+'<small>'+ROUTE_40_STAGE_SUB[rt][idx]+'</small></span></li>';
+      return '<li class="'+(idx===s?'now':idx<s?'past':'later')+'" '+(idx===s?'aria-current="step"':'')+'><span class="ev5-stepnum">'+roman[idx]+'</span><span class="ev5-stepname">'+routeStageName(rt,idx)+(routeStageSub(rt,idx)?'<small>'+routeStageSub(rt,idx)+'</small>':'')+'</span></li>';
     }));
   }
   function sections(list){
@@ -13778,7 +13810,7 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
     stages.forEach((li,i)=>{
       const card=tree.children[i];
       const jump=node('button','ev5-jump');
-      jump.type='button';jump.title='查看'+ROUTE_STAGE_NAMES[i+1]+'能力';
+      jump.type='button';jump.title='查看'+routeStageName(rt,i+1)+'能力';
       jump.append(...li.childNodes);li.append(jump);
       card.tabIndex=-1;
       jump.addEventListener('click',()=>{
@@ -13902,7 +13934,7 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
     panel.dataset.route=rt;panel.dataset.rite=mode;panel.classList.add('ev5-rite');
     const hero=identity(rt,s,mode);
     flow.before(hero);
-    const seed=init?relic(3):'<div class="ev5-before">'+emblem(rt)+'<div>'+ROUTE_STAGE_NAMES[s-1]+' · '+ROUTE_40_STAGE_SUB[rt][s-1]+'</div></div>';
+    const seed=init?relic(3):'<div class="ev5-before">'+emblem(rt)+'<div>'+routeStageLabel(rt,s-1)+'</div></div>';
     const intro=box('ev5-intro',seed);
     intro.setAttribute('aria-hidden','true');
     if(init){
@@ -15411,7 +15443,7 @@ if(typeof document!=='undefined')boot();
   };
 
   const ecoApi = {
-    version: 'v5.1-eco-cycle',
+    version: 'v5.2-eco-cycle',
     cycleDays: cycleDays,
     cycleForDay: cycleForDay,
     nextCycleDay: nextCycleDay,
@@ -15522,6 +15554,83 @@ input,textarea,select{user-select:text;-webkit-user-select:text}
    const r=new FileReader();r.onload=()=>{const t=ta();if(t)t.value=r.result};r.readAsText(f);
   }
  });
+})();
+</script>
+<style id="v53-eco">
+/* v5.3 · 异变生态地图样式：富集点动效 + 区域着色 + 生态分布条 */
+.eco-spin{animation:ecoSpin 10s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes ecoSpin{to{transform:rotate(360deg)}}
+#eco-strip{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;width:max-content;max-width:calc(100% - 18px);display:flex;flex-wrap:wrap;justify-content:center;gap:3px 11px;
+ max-width:calc(100% - 18px);padding:5px 13px;background:#142e2ee6;border:1px solid #ccaa6988;border-radius:3px;
+ box-shadow:0 2px 6px #30180980;color:#e8d7ab;font-size:12px;line-height:1.5;pointer-events:none;z-index:2;white-space:nowrap}
+#eco-strip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:currentColor;box-shadow:0 0 5px currentColor}
+#eco-strip b{color:#f6e7bb;font-weight:700}
+#eco-strip .short-name{display:none}
+@media(max-width:900px){#eco-strip{bottom:50px;font-size:11px;padding:4px 9px;gap:2px 8px}#eco-strip .full-name{display:none}#eco-strip .short-name{display:inline}}
+/* v5.3 · 彩/红卡特效手机减负：去掉 conic+mask+drop-shadow 光线层与逐卡火花，保留出场字与一次性闪光 */
+@media(max-width:900px){
+ .gcard .myth-fx .myth-rays,.gcard .myth-fx .myth-ring,.gcard .myth-fx i{display:none}
+ .gcard.myth .front{animation:none}
+}
+@media(prefers-reduced-motion:reduce){.eco-spin{animation:none}}
+</style>
+<script>
+(function v53EcoSkin(){
+ 'use strict';
+ /* 异变生态可视化：给当前轮换的四类生态区域上色（已探索格），地图底部加生态分布条。
+    只做渲染包装，不动任何游戏逻辑；生态归属复用 v5.1 轮换模块（window.v51Eco）。 */
+ const BIOME_ORDER=['ind','gov','wild','city'];
+ const _rmSkin=renderMap;
+ renderMap=function(){
+  const r=_rmSkin.apply(this,arguments);
+  try{
+   const strip=document.getElementById('eco-strip');
+   if(!st||!st.worldMutated||st.dead){if(strip)strip.remove();return r}
+   const eco=window.v51Eco||window.v4311Eco;if(!eco)return r;
+   const cycle=eco.cycleForDay(st.day);
+   const svg=$('hexmap');
+   const ratio=svg.clientWidth/Math.max(1,svg.clientHeight)||1;
+   const height=MAP_FULL?Math.max(905,1000/ratio):Math.max(282,395/ratio),width=height*ratio;
+   const px=MAP_FULL?{x:0,y:0}:hexXY(...st.pos);
+   /* 1. 斜纹 pattern 只注入一次 */
+   const defs=$('defs');
+   if(defs&&!defs.querySelector('#ecoHatch')){
+    defs.insertAdjacentHTML('beforeend',
+     '<pattern id="ecoHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'+
+     '<rect width="3" height="9" fill="#ffffff"/></pattern>');
+   }
+   /* 2. 区域着色层：已见（seen / 安全屋 / 地标）的格子按生态上色，插在地形之上、标签之下 */
+   let tints='';
+   for(const k in WORLD){
+    const h=WORLD[k],biome=eco.biomeKeyForZone(h.zone);
+    if(!biome)continue;
+    if(!(st.seen.has(k)||k===homeKey()||h.lm))continue;
+    const p=hexXY(h.q,h.r),x=p.x-px.x,y=p.y-px.y;
+    if(Math.abs(x)>=width/2+27||Math.abs(y)>=height/2+28)continue;
+    const zi=MUT_ZONES[biome];
+    tints+=`<polygon points="${hexPoints(x,y)}" fill="${zi.color}" fill-opacity=".13" stroke="${zi.color}" stroke-opacity=".5" stroke-width="1.5"/>`
+          +`<polygon points="${hexPoints(x,y)}" fill="url(#ecoHatch)" fill-opacity=".09" stroke="none"/>`;
+   }
+   const land=$('land');
+   if(land&&tints){
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('pointer-events','none');g.id='eco-tints';
+    g.innerHTML=tints;
+    const labelsG=land.querySelector('g[font-weight="bold"]');
+    if(labelsG)land.insertBefore(g,labelsG);else land.insertBefore(g,land.firstChild);
+   }
+   /* 3. 生态分布条：四类生态当前落在哪个区，一眼可读，随轮换自动更新 */
+   let bar=strip;
+   if(!bar){bar=document.createElement('div');bar.id='eco-strip';
+    const chart=document.querySelector('.chart');if(chart)chart.appendChild(bar)}
+   bar.innerHTML=BIOME_ORDER.map(b=>{
+    const z=MUT_ZONES[b];
+    const names=eco.groupsForBiome(b,cycle).map(g=>g==='city'?'城区':(ZNAME[g]||g)).join('/')||'—';
+    return `<span style="color:${z.color}"><i class="dot"></i><span class="full-name">${z.name.replace(/生态$/,'')}</span><span class="short-name">${z.short}</span><b> ${names}</b></span>`;
+   }).join('');
+  }catch(e){if(window.console)console.error(e)}
+  return r;
+ };
 })();
 </script>
 </body></html>
