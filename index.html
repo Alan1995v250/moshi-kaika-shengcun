@@ -4058,7 +4058,7 @@ const MANUAL_CHAPTERS=[
  ['吃饭与睡觉','08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。','没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。'],
  ['门、锁与卡池','撬锁、钥匙卡或砸门进屋，开门方式会改变屋里的卡池。','打开后该屋卡池升半级，搜出的卡约一半来自精英池、一半来自常规池；撬锁失败会损坏锁芯，只能改砸门或离开。'],
  ['悬赏、地标与变强','开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。',['三处地标首次搜索有额外奖励：医院治疗 25、农贸两份口粮、学校开锁熟练 +5。','悬赏每天刷新在离安全屋 3～10 格，避开地标、红雾、首领与当前所在格；地图「赏」字标出目标，可用「地标寻路」规划路线。','第 9 天后夜里可能出现血月：怪物更强，掉落也更好。触发超凡进化后，打开顶部「进化」面板查看本路线的成长与突破条件。']],
- ['卡池与品质','卡池分常规、精英、血月、传奇四档，掉落由怪物与场景决定；品质只看「幸运」。','普通怪掉常规，精英与悬赏掉精英，血月夜各升一档；血雾变异体平时掉血月 ×3、血月夜掉传奇 ×2。各池有起步档：常规出白，精英不出白，血月不出白/绿，传奇只出紫及以上（弹药箱与携行具同样按起步档，幸运只调档内比例、不会把低档拉回来）。开卡选包界面标出各池即时出卡率，点开池子看完整概率表。传奇池含红品质 4 件，详情见图鉴。'],
+ ['卡池与品质','卡池分常规、精英、血月、传奇四档，掉落由怪物与场景决定；品质只看「幸运」。','普通怪掉常规，精英与悬赏掉精英，血月夜各升一档；血雾变异体平时掉血月 ×3、血月夜掉传奇 ×2。各池有起步档：常规出白，精英不出白，血月不出白/绿，传奇只出紫及以上（弹药箱按起步档，幸运只调档内比例、不会把低档拉回来）。携行具（胸挂 / 背包）只在常规与精英池直出，血月与传奇池不出；已拥有的携行具会从池中移走；最低级帆布胸挂开局配发，不进卡池。开卡选包界面标出各池即时出卡率，点开池子看完整概率表。传奇池含红品质 4 件，详情见图鉴。'],
  ['血雾变异体（第 12 天起）','第 12 天起，已探索地图每天清晨出现红雾，全天可挑战；同一天机制相同。',['走到红雾格点「挑战红雾」迎战，血量与攻击与同阶段悬赏怪相当；战斗中会显示机制说明与状态。','· 震荡：命中后眩晕你 1 回合。','· 剧毒：闪避极高，普攻与技能打不中，只有底牌道具必中；固定 40 血。','· 再生：每 4 回合回满。','· 防弹：枪械伤害 −50%。','· 荆棘：近战反伤 30%，单次上限 12。','· 五重护体：前 5 回合免疫伤害。','击败掉落血月池未开卡 ×3；血月夜击败掉传奇池 ×2。']],
  ['进化与修仙','收集线索触发超凡进化后，三条路线各自成长，且不再需要吃饭。','修仙靠灵气弹命中积气点（上限 3/4/5/7，每点灵气弹伤害 +5%），第 3 阶段解锁神识冲击；机械与血肉路线的突破条件和日常循环都在顶部「进化」面板。'],
  ['被困者（第 13–14 天）','第 13 天清晨，河对岸出现一名被畸变体围困的幸存者（地图蓝标「困 · 幸存者」）。','第 13–14 天赶去击退围猎畸变体即可救出，必得 15 格「远征背包」；未救出会在第 15 天清晨消失。'],
@@ -4136,8 +4136,8 @@ function renderOverlay(){
  document.querySelector('main').inert=false;ov.className='ov hidden';ov.innerHTML='';
 }
 function starter(){
- if(st.started)return;st.rig=wpick([['T1',75],['T2',22],['T3',3]]);st.started=true;
- modal={type:'starter'};addLog('首日抽取 '+CARDS[st.rig].name+'，已穿戴。');render()
+ if(st.started)return;st.rig='T1';st.started=true;   /* v5.1：开局固定配发帆布胸挂（T1 已移出卡池） */
+ modal={type:'starter'};addLog('开局配发 '+CARDS[st.rig].name+'，已穿戴。');render()
 }
 function dispatch(a,arg,el){
  if(a==='job'){modal={type:'job',id:+arg};renderOverlay();return true}
@@ -7043,7 +7043,7 @@ routeInfoText = function () {
       return '未开卡卡池 · ' + CAT_NAME[cat] + '类（常规 / 精英 / 野外 / 血月）';
     }
     if (c.mutItem) return '第 15 天异变生态专属（不进普通卡池）';
-    if (c.form === 'carrier') return '携行具位：抽卡时按固定权重直出（常规 5.5% / 精英·野外·血月 8%）；已拥有（身上 / 仓库任一处）后移出卡池';
+    if (c.form === 'carrier') return id === 'T1' ? '开局配发（不进卡池）' : '携行具位：抽卡时直出（常规 5.5% / 精英 8%；血月与传奇池不出）；已拥有（身上 / 仓库任一处）后移出卡池';
     if (c.form === 'pack') return '未开卡满 5 张自动装包（不是单独掉落）';
     if (c.form === 'unknown') return '未知物品：特殊事件获得，不进普通卡池';
     if (c.noDrop) {
@@ -7128,7 +7128,7 @@ routeInfoText = function () {
   if (typeof window === 'undefined') return;
 
   /* 原始携行具池权重（与 v4.2.2 pickCard 里那张写死的表一致） */
-  var CARRIER_W = [['D1', 34], ['D2', 20], ['D3', 6], ['T1', 16], ['T2', 18], ['T3', 6]];
+  var CARRIER_W = [['D1', 34], ['D2', 20], ['D3', 6], ['T2', 18], ['T3', 6]];   /* v5.1：T1 帆布胸挂改为开局配发，不再进卡池 */
 
   window.V424_CARRIER_W = CARRIER_W;
 
@@ -7144,6 +7144,15 @@ routeInfoText = function () {
     if (eq) { for (var k in eq) { it = eq[k]; if (it && it.cid === id) return true; } }
     var we = st.ware && st.ware.equips;
     if (Array.isArray(we)) for (i = 0; i < we.length; i++) { it = we[i]; if (it && it.cid === id) return true; }
+    /* v5.1：还在未开卡卡包里的同款也算「出过」——翻开前不再重复掉落 */
+    var packs = [];
+    if (Array.isArray(bag)) for (i = 0; i < bag.length; i++) if (bag[i] && bag[i].kind === 'pack') packs.push(bag[i]);
+    if (st.ware && Array.isArray(st.ware.packs)) packs = packs.concat(st.ware.packs);
+    for (i = 0; i < packs.length; i++) {
+      var cs = packs[i] && packs[i].cards;
+      if (!Array.isArray(cs)) continue;
+      for (var j = 0; j < cs.length; j++) if (cs[j] && cs[j].cid === id) return true;
+    }
     return false;
   };
 
@@ -8287,10 +8296,12 @@ routeInfoText = function () {
   }
 
   window.v431PickCard = function (pool, lm, zone, minLvl) {
-    /* 携行具直出（概率与后备权重来自资源） */
+    /* 携行具直出（概率与后备权重来自资源）：v5.1 只在常规 / 精英池出，血月与传奇池不出携行具 */
     var CC = POOLS.carrierChance || {};
     var floorLv = v431PoolFloor(pool);
-    if (Math.random() < (pool === 'reg' ? CC.reg : CC.other)) {
+    var pNorm = v431NormPool(pool);
+    var carrierOn = (pNorm === 'reg' || pNorm === 'elite');
+    if (carrierOn && Math.random() < (pNorm === 'reg' ? CC.reg : CC.other)) {
       var cvp = (typeof window.v424CarrierPool === 'function')
         ? window.v424CarrierPool()
         : cfgClone(POOLS.carrierFallback || []);
@@ -8630,7 +8641,8 @@ routeInfoText = function () {
     var out = {}, i, j;
     function add(lvl, pr){ if(pr>0) out[lvl]=(out[lvl]||0)+pr; }
     var CC = POOLS.carrierChance || { reg:0.055, other:0.08 };
-    var cc = (p === 'reg' ? CC.reg : CC.other) || 0;
+    var allowCarrier = (p === 'reg' || p === 'elite');   /* 血月 / 传奇池不出携行具 */
+    var cc = allowCarrier ? ((p === 'reg' ? CC.reg : CC.other) || 0) : 0;
     var cp = (typeof window.v424CarrierPool === 'function') ? window.v424CarrierPool() : cfgClone(POOLS.carrierFallback || []);
     cp = cp.filter(function(pair){
       var id = pair[0];
