@@ -13404,7 +13404,7 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
 @keyframes ev5-heart{20%,38%{transform:scale(1.075)}30%,50%{transform:scale(1)}}
 .ev5 .ev5-sign{max-width:435px;position:relative;text-shadow:0 2px 4px #000,0 0 8px #051218}
 .ev5 .ev5-over{color:var(--ev-gold);font:600 13px/1.4 var(--ui-sans,sans-serif);letter-spacing:.16em}
-.ev5 .ev5-name{color:var(--ev-ivory);font:700 39px/1.22 var(--ui-serif,serif);margin:5px 0 4px;letter-spacing:.13em}
+.ev5 .ev5-name{color:var(--ev-ivory);font:700 36px/1.22 var(--ui-serif,serif);margin:5px 0 4px;letter-spacing:.1em;white-space:nowrap}
 .ev5 .ev5-stage{color:var(--ev-accent);font:700 20px/1.36 var(--ui-serif,serif);letter-spacing:.08em}
 .ev5 .ev5-gain{font-size:13px;line-height:1.58;margin:6px 0 0;color:#ffefda;text-wrap:balance}
 #overlay:has(>.ev5)~#toast{top:4px;font-size:13px;padding:6px 12px}
@@ -13674,6 +13674,9 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
  .ev5 .ev5-stages .ev5-stepnum{width:21px;height:21px;font-size:12px}
  .ev5 .ev5-stages li:not(:last-child):after,.ev5 .ev5-stages small{display:none}
  .ev5 footer{padding:5px}
+}
+@media(max-width:400px){
+ .ev5 .ev5-sign .ev5-name,.ev5.ev5-rite .ev5-sign .ev5-name{font-size:20px;letter-spacing:.04em}
 }
 @media(prefers-reduced-motion:reduce){
  #overlay .ev5 *,#overlay .ev5 :before,#overlay .ev5 :after{animation:none!important;transition:none!important;translate:none!important}
