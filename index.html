@@ -185,7 +185,7 @@ article i{width:49px!important;border:2px solid #956c33}article div:has(b){flex:
 .omen-grow b{color:#8b3a1d}
 
 /* ===== v3.0 技能级别配色（白绿蓝紫金彩） ===== */
-.sk0{--rar:#c7c0ac}.sk1{--rar:#76bf85}.sk2{--rar:#75bbf4}.sk3{--rar:#d1a0ff}.sk4{--rar:#ffcb50}.sk5{--rar:#f0959f}
+.sk0{--rar:#c7c0ac}.sk1{--rar:#76bf85}.sk2{--rar:#75bbf4}.sk3{--rar:#d1a0ff}.sk4{--rar:#ffcb50}.sk5{--rar:#ff9dd8}
 .moves .btn.sk{background:linear-gradient(#22484b,#122e31);color:#f3ead0;border:2px solid var(--rar);box-shadow:inset 0 0 0 1px #00000066,0 0 10px -2px var(--rar)}
 .moves .btn.sk b{color:var(--rar)}
 .moves .btn.sk:hover:enabled{filter:brightness(1.18)}
@@ -3353,6 +3353,21 @@ function cStrike(mult, hitBonus, guaranteed, label){
   }
 }
 
+/* v5.1：每场战斗结束（胜利 / 撤离 / 脱战）检查主武器：近战损坏或枪械无可用子弹 → 下一次渲染弹窗提示 */
+function checkWeaponAfterCombat(){
+  if(!st || st.dead) return;
+  const w=st.loadout && st.loadout.equip && st.loadout.equip.weapon;
+  if(!w) return;
+  const c=CARDS[w.cid]; if(!c) return;
+  if(isGunCard(c)){
+    const need=c.lvl||0;
+    if(ammoUsable(need)<=0){
+      st.weaponWarn={title:'弹药耗尽',body:'<p><b>'+c.name+'</b> 需要'+LV_NAME[need]+'色及以上子弹，随身已经没有可用的了。</p><p>下一场战斗用不了这把枪。请到「整备」换武器，或先打开弹药箱补弹。</p>'};
+    }
+  } else if(!c.inf && w.dur<=0){
+    st.weaponWarn={title:'武器损坏',body:'<p><b>'+c.name+'</b> 耐久归零，已经不能再用。</p><p>下一场战斗只会空手。请到「整备」换一把武器。</p>'};
+  }
+}
 function cWin(){
   if(!CB) return;
   CB.over = true;
@@ -3428,6 +3443,7 @@ function cWin(){
   }
   CB = null;
   checkWin();
+  checkWeaponAfterCombat();
   if(tick(hrs + (st.pendingHours||0))) return render();
   render();
 }
@@ -3447,6 +3463,7 @@ function cFlee(){
     CB.over = true; CB = null;
     combatEndWell();
     addLog(`你甩掉了它（0.5h）${wear?' · 武器耐久 −1':''}`);
+    checkWeaponAfterCombat();
     tick(0.5+(st.pendingHours||0));
     render();
   } else {
@@ -3571,6 +3588,7 @@ function cUseZc(idx){   /* v2.31：底牌在随身格子里 → 按 bag 下标�
     CB.over = true; CB = null;
     combatEndWell();
     addLog('烟雾弹脱战成功（0.5h）。');
+    checkWeaponAfterCombat();
     tick(0.5+(st.pendingHours||0));
     return render();
   }
@@ -3737,7 +3755,7 @@ function label(it){
 function tile(it,a,arg,extra=''){
  let c=CARDS[it.cid],hint=label(it);
  const lv = it.kind==='pack' ? (PACK_LVL[packKind(it)]||0) : c.lvl;
- return `<button class="item" style="--rar:${colors[lv]};${extra}" data-act="${a}" data-arg="${arg}" aria-label="${hint}" data-tip="${hint}">${art(icon(c))}${it.kind==='pack'?'<sup>'+it.cards.length+'</sup>':''}</button>`
+ return `<button class="item${lv===5?' rar-5':''}" style="--rar:${colors[lv]};${extra}" data-act="${a}" data-arg="${arg}" aria-label="${hint}" data-tip="${hint}">${art(icon(c))}${it.kind==='pack'?'<sup>'+it.cards.length+'</sup>':''}</button>`
 }
 function grids(use='use-bag'){
  const list=st.loadout.bag,L=layoutBag();
@@ -3918,7 +3936,7 @@ function warehouse(){
    const act=` data-act="${dd.act}" data-arg="${dd.arg}"`;
    const tg='button';
    const cls='item openable';
-   return `<div class="wcell"><${tg} class="${cls}"${act} style="--rar:${colors[lv]}" data-tip="${hint}">${art(icon(c))}${n>1?'<sup>'+n+'</sup>':''}</${tg}><b>${nm}</b><div class="wbtns">${buttons}</div></div>`;
+   return `<div class="wcell"><${tg} class="${cls}${lv===5?' rar-5':''}"${act} style="--rar:${colors[lv]}" data-tip="${hint}">${art(icon(c))}${n>1?'<sup>'+n+'</sup>':''}</${tg}><b>${nm}</b><div class="wbtns">${buttons}</div></div>`;
  };
  let h='';
  if(pageTab==='gear'){
@@ -4005,7 +4023,7 @@ function cardView(it,multi){
    let sparks=''; for(let i=0;i<12;i++) sparks+=`<i style="--a:${i*30}deg;--d:${(i*97)%900}ms"></i>`;
    fx=`<div class="myth-fx" aria-hidden="true"><span class="myth-rays"></span><span class="myth-ring"></span>${sparks}<b class="myth-word">${c.lvl>=6?'红':'彩'}</b></div>`;
  }
- return `<div class="gcard ${multi?'g10card':''} ${myth?'myth':''} ${flipped?'flipped':''}" ${multi?'':'data-act="g-flip"'} style="--rar:${colors[c.lvl]}">${fx}<div class="gcard-inner"><div class="back">✥</div><div class="front"><small>${LV_NAME[c.lvl]} · ${FORM_NAME[c.form]}</small>${art(icon(c))}<b>${c.name}</b><small>${descOf(c)}</small></div></div></div>`
+ return `<div class="gcard ${multi?'g10card':''} ${myth?'myth':''} ${flipped?'flipped':''}${c.lvl===5?' rar-5':''}" ${multi?'':'data-act="g-flip"'} style="--rar:${colors[c.lvl]}">${fx}<div class="gcard-inner"><div class="back">✥</div><div class="front"><small>${LV_NAME[c.lvl]} · ${FORM_NAME[c.form]}</small>${art(icon(c))}<b>${c.name}</b><small>${descOf(c)}</small></div></div></div>`
 }
 function mythFlash(delay=0){
   const ov=$('overlay'); if(!ov) return;
@@ -4016,17 +4034,28 @@ function mythFlash(delay=0){
 function statsLine(){let s=st.stats;return `第 ${st.day} 天 · 开卡 ${s.opened} 张 · 击败 ${s.kills} 名敌人 · 复活 ${Math.min(s.deaths,1+(['学校','农贸','医院'].filter(x=>st.landmarks[x]).length===3?1:0))} 次 · 缺餐 ${s.hungry} 天`}
 function goalsPanel(){return `<p>${statsLine()}</p><h3>生存目标 · 完成四个目标</h3>${Object.entries({trip:'外出后返回安全屋',open:'翻开并收下一张探索卡',lm:'抵达任一地标',kill:'赢得一场战斗'}).map(([k,t])=>'<p>'+(st.goals[k]?'◆　':'◇　')+t+'</p>').join('')}
  <p>额外奖励 · 三处地标各搜一次，获得复活十字架。已搜 ${['学校','农贸','医院'].filter(x=>st.landmarks[x]).length}/3。</p><h3>可选悬赏</h3>${contracts.map((j,i)=>'<p>'+(st.jobs[i]?'◆ 已清剿':'◇ 第 '+(1+i*2)+' 天起')+' · '+j.name+' · 离家至少 '+(i?2:1)+' 步</p>').join('')}${worldPanel()}`}
-const manual=`<h3>怎么玩</h3><p class="v5-lead">白天出门搜寻未开卡，天黑前回安全屋过夜，靠开卡与升级一天天活下去。</p><p class="v5-detail">移动、搜索、开锁、战斗都会推进时间；08:00 和 18:00 自动用餐，22:00 前入睡可得「精神饱满」。</p>
-<h3>移动与搜索</h3><p class="v5-lead">点亮边的相邻格子移动，一步 30 分钟；点远处会自动规划路线。</p><p class="v5-detail">河只能走桥，山不能通过。搜索房屋、开郊野箱或击败怪物都会得到<b>未开卡</b>，带回家在「开卡」里翻开。</p>
-<h3>开卡与仓库</h3><p class="v5-lead">每 5 张未开卡装成一包，回家在「开卡」里翻开。</p><p class="v5-detail">开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。</p>
-<h3>属性与判定</h3><p class="v5-lead">属性与各系精通在「整备 → 技能」顶部查看。</p><p class="v5-detail">敏捷影响先手、闪避、暴击与命中。枪械必定先手（敌方抢先时仍先手，但命中 −20%），命中和伤害吃敏捷，不磨耐久，只吃不低于自身颜色的子弹。</p><p class="v5-detail">开锁靠成功撬锁提升熟练；技能「遗忘」退回技能书（再学回来不亏），重复技能书「研习」提升熟练。</p>
-<h3>战斗</h3><p class="v5-lead">回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。</p><p class="v5-detail">每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。</p><p class="v5-detail">近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。</p><p class="v5-detail">敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。第 5 回合起敌人会越来越狂暴。</p>
-<h3>吃饭与睡觉</h3><p class="v5-lead">08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。</p><p class="v5-detail">没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。</p>
-<h3>变强</h3><p class="v5-lead">开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。</p><p class="v5-detail">三处地标首次搜索有额外奖励，悬赏任务可接。第 9 天后夜里可能出现血月：怪物更强，掉落也更好。触发超凡进化后，打开顶部「进化」面板查看本路线的成长与突破条件。</p>
-<h3>卡池与品质</h3><p class="v5-lead">卡池分常规、精英、血月、传奇四档，掉落由怪物与场景决定；品质只看「幸运」。</p><p class="v5-detail">普通怪掉常规，精英与悬赏掉精英，血月夜各升一档；血雾变异体平时掉血月 ×3、血月夜掉传奇 ×2。开卡可选四色卡背，单抽或十连；开卡选包界面会标出各池品质概率（传奇池：紫 34% · 金 28% · 彩 22% · 红 16%），选池后可见完整概率表。传奇池含红品质 4 件，详情见图鉴。</p>
-<h3>血雾变异体（第 12 天起）</h3><p class="v5-lead">第 12 天起，已探索地图每天清晨出现红雾，全天可挑战；同一天机制相同。</p><p class="v5-detail">走到红雾格点「挑战红雾」迎战，血量与攻击与同阶段悬赏怪相当；战斗中会显示机制说明与状态。</p><p class="v5-detail">· 震荡：命中后眩晕你 1 回合。</p><p class="v5-detail">· 剧毒：闪避极高，普攻与技能打不中，只有底牌道具必中；固定 40 血。</p><p class="v5-detail">· 再生：每 4 回合回满。</p><p class="v5-detail">· 防弹：枪械伤害 −50%。</p><p class="v5-detail">· 荆棘：近战反伤 30%，单次上限 12。</p><p class="v5-detail">· 五重护体：前 5 回合免疫伤害。</p><p class="v5-detail">击败掉落血月池未开卡 ×3；血月夜击败掉传奇池 ×2。</p>
-<h3>被困者（第 13–14 天）</h3><p class="v5-lead">第 13 天清晨，河对岸出现一名被畸变体围困的幸存者（地图蓝标「困 · 幸存者」）。</p><p class="v5-detail">第 13–14 天赶去击退围猎畸变体即可救出，必得 15 格「远征背包」；未救出会在第 15 天清晨消失。</p>
-<h3>第 15 天 · 世界大异变（第二阶段）</h3><p class="v5-lead">第 15 天清晨世界大异变：地图不变，四类异变生态每 2 天在工业区、行政区、郊野和城区之间轮换一次位置，出现新怪物与资源倾向。</p><p class="v5-detail">地图每日刷新 ✦ 异变富集点，可在原地「调查异变富集点」获取区域资源。开卡仍是核心，异变后开卡可能触发额外成长共鸣；前期的装备、补给、唱片等后期也有新价值。</p>`;
+/* 生存手册 · 唯一真源：首日引导与右上角「手册」共用这一份（改手册只改这里） */
+const MANUAL_CHAPTERS=[
+ ['怎么玩','白天出门搜寻未开卡，天黑前回安全屋过夜，靠开卡与升级一天天活下去。','移动、搜索、开锁、战斗都会推进时间；08:00 和 18:00 自动用餐，22:00 前入睡可得「精神饱满」，24:00 没回家只能露宿。'],
+ ['移动与搜索','点亮边的相邻格子移动，一步 30 分钟；点远处会自动规划路线。','河只能走桥，山不能通过。搜索房屋、开郊野箱或击败怪物都会得到<b>未开卡</b>，带回家在「开卡」里翻开。'],
+ ['开卡与仓库','每 5 张未开卡装成一包，回家在「开卡」里翻开。','开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。开卡可选常规 / 精英 / 血月 / 传奇四色卡背，单抽或十连；卡背与池子详情显示的是<b>即时出卡率</b>（按当前幸运、已拥有携行具、当日物资权重实时计算，含携行具直出与类别回退）。'],
+ ['属性与判定','属性与各系精通在「整备 → 技能」顶部查看。',['敏捷影响先手、闪避、暴击与命中。枪械必定先手（敌方抢先时仍先手，但命中 −20%），命中和伤害吃敏捷，不磨耐久，只吃不低于自身颜色的子弹。','开锁靠成功撬锁提升熟练；技能「遗忘」退回技能书（再学回来不亏），重复技能书「研习」提升熟练。']],
+ ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。',['每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。','近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。枪械施放刀系技能（劈 / 斩 / 突刺，如「湮灭」）按 50% 基础攻击结算。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。','敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。蓄力回合被单次打掉 ≥35% 生命上限会「破势」，眩晕 2 回合。第 5 回合起敌人会越来越狂暴。','每场战斗结束后会检查主武器：损坏或没有可用子弹会弹窗提醒。']],
+ ['吃饭与睡觉','08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。','没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。'],
+ ['门、锁与卡池','撬锁、钥匙卡或砸门进屋，开门方式会改变屋里的卡池。','打开后该屋卡池升半级，搜出的卡约一半来自精英池、一半来自常规池；撬锁失败会损坏锁芯，只能改砸门或离开。'],
+ ['悬赏、地标与变强','开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。',['三处地标首次搜索有额外奖励：医院治疗 25、农贸两份口粮、学校开锁熟练 +5。','悬赏每天刷新在离安全屋 3～10 格，避开地标、红雾、首领与当前所在格；地图「赏」字标出目标，可用「地标寻路」规划路线。','第 9 天后夜里可能出现血月：怪物更强，掉落也更好。触发超凡进化后，打开顶部「进化」面板查看本路线的成长与突破条件。']],
+ ['卡池与品质','卡池分常规、精英、血月、传奇四档，掉落由怪物与场景决定；品质只看「幸运」。','普通怪掉常规，精英与悬赏掉精英，血月夜各升一档；血雾变异体平时掉血月 ×3、血月夜掉传奇 ×2。开卡选包界面标出各池即时出卡率，点开池子看完整概率表。传奇池含红品质 4 件，详情见图鉴。'],
+ ['血雾变异体（第 12 天起）','第 12 天起，已探索地图每天清晨出现红雾，全天可挑战；同一天机制相同。',['走到红雾格点「挑战红雾」迎战，血量与攻击与同阶段悬赏怪相当；战斗中会显示机制说明与状态。','· 震荡：命中后眩晕你 1 回合。','· 剧毒：闪避极高，普攻与技能打不中，只有底牌道具必中；固定 40 血。','· 再生：每 4 回合回满。','· 防弹：枪械伤害 −50%。','· 荆棘：近战反伤 30%，单次上限 12。','· 五重护体：前 5 回合免疫伤害。','击败掉落血月池未开卡 ×3；血月夜击败掉传奇池 ×2。']],
+ ['进化与修仙','收集线索触发超凡进化后，三条路线各自成长，且不再需要吃饭。','修仙靠灵气弹命中积气点（上限 3/4/5/7，每点灵气弹伤害 +5%），第 3 阶段解锁神识冲击；机械与血肉路线的突破条件和日常循环都在顶部「进化」面板。'],
+ ['被困者（第 13–14 天）','第 13 天清晨，河对岸出现一名被畸变体围困的幸存者（地图蓝标「困 · 幸存者」）。','第 13–14 天赶去击退围猎畸变体即可救出，必得 15 格「远征背包」；未救出会在第 15 天清晨消失。'],
+ ['第 15 天 · 世界大异变（第二阶段）','第 15 天清晨世界大异变：地图不变，四类异变生态每 2 天在工业区、行政区、郊野和城区之间轮换一次位置，出现新怪物与资源倾向。','地图每日刷新 ✦ 异变富集点，可在原地「调查异变富集点」获取区域资源。开卡仍是核心，异变后开卡可能触发额外成长共鸣；前期的装备、补给、唱片等后期也有新价值。'],
+ ['存档与版本更新','进度自动保存在本机浏览器；v5.0 重做美术与界面，v5.1 统一手册、弹窗、战斗与平衡。','v5.0：177 个独立图标、分章手册与可搜索图鉴、仓库整备台、Canvas 战斗分镜、三路线进化演出。v5.1：手册合并为一份并按两段式重写；内置弹窗统一深青金框；战斗改桌面常驻舞台 + 画面内悬浮信息、手机纯文字结算；手机端点击看详情、状态前置；数值 +/− 飘字；彩卡改为炫彩；枪械施放刀系技能按 50% 基础攻击结算；血月传奇包 ×2，首次开传奇包未出彩/红补一把体验红刀；选包界面显示即时出卡率；悬赏前期血量下调；场景图空闲加载。换浏览器、换路径或清理站点数据会丢档。']
+];
+const manual=MANUAL_CHAPTERS.map(function(ch){
+ const t=ch[0], lead=ch[1], detail=ch[2];
+ return '<h3>'+t+'</h3><p class="v5-lead">'+lead+'</p>'+(Array.isArray(detail)?detail.map(function(d){return '<p class="v5-detail">'+d+'</p>'}).join(''):'<p class="v5-detail">'+detail+'</p>');
+}).join('');
+window.v433Manual=function(){return manual};
 function renderOverlay(){
  const ov=$('overlay'),close=btn('返回','dismiss'),n=totalUnopened(),m=modal||{};
  const show=(title,body,actions='',cls='')=>{
@@ -4042,6 +4071,7 @@ function renderOverlay(){
  if(st.won&&!receipts.length)return show('黎明到来 · 成功生还','<p>'+statsLine()+'</p>'+goalsPanel().split('</p>').slice(1).join('</p>'),btn('再来一局','restart',{cls:'primary'}));
  if(CB)return show('',fight(),'','battle');
  if(receipts.length)return show('战斗胜利 · 战利品',receipts.map(t=>`<article>${art(t.pool==='site'?icon(CARDS.SPACK):6)}<div><b>${t.name} · 获得 ${POOL_NAME[t.pool]}未开卡 ×${t.got}</b><small>${t.turns} 回合 · ${t.hrs} 小时 · 本场生命${!t.delta?'无变化':(t.delta>0?' +':' ')+t.delta}${t.back?' · 追回 '+t.back+' 张入库':''}</small><small>${[t.wear?'武器耐久 −'+t.wear:'',t.awear?'护甲耐久 −'+t.awear:'',t.ammo?'弹药变化 '+(t.ammo>0?'+':'')+t.ammo:''].filter(Boolean).join(' · ')}</small></div></article>${t.lost?'<p class="danger">空间不足，未带走 '+t.lost+' 张。</p>':''}${t.broken.length?'<p class="danger">装备损坏 · '+t.broken.join('、')+'</p>':''}`).join('')+'<p>已自动装包，返回安全屋后翻开。随身共 '+fieldCards()+' 张。</p>',btn('继续探索','loot-ok',{cls:'primary'}),'receipt');
+ if(st.weaponWarn&&!CB&&!st.dead){const ww=st.weaponWarn;return show(ww.title,ww.body,btn('知道了','weaponwarn-ok',{cls:'primary'}));}
  if(PATROL)return show('行政区 · 巡逻队拦路','<p>两名巡逻兵索要 '+PATROL.fee+' 张未开卡。你随身有 '+fieldCards()+' 张，优先交出低品质卡。仓库物品安全。</p><p>打赢可获得 3 张卡并追回之前被收走的卡，随后一小时巡逻加强。</p>',btn('交卡放行','patrol-pay',{dis:fieldCards()<PATROL.fee})+btn('迎战巡逻队','patrol-fight',{cls:'warn'}));
  if(st.pendingEvent==='rift')return show(`第 ${st.day} 天 · 天幕裂隙`, riftText(), btn('撑住 —— 明天潮汐抵达','event-ok',{cls:'primary'}));
  if(st.pendingEvent==='evolve')return show('你的身体发生了奇异的变化', evolveWakeText(), btn('……','event-ok',{cls:'primary'}));
@@ -4067,7 +4097,7 @@ function renderOverlay(){
  if(m.type==='routes')return show('地标寻路','<p>选择目的地，地图将显示最短可通行路线。地标首搜有额外奖励。</p>'+Object.entries(LM).map(([k,lm])=>`<article><div><b>${lm}　${shortest(k).length} 步</b><small>${st.landmarks[lm]?'首搜奖励已领取':{医院:'治疗 25 · 绷带入库',农贸:'两份口粮入库',学校:'开锁熟练 +5 · 简易撬锁器入库'}[lm]}</small></div>${btn('标记','dest',{arg:k})}</article>`).join('')+((st.bossTask&&!st.bossTask.done)?`<article><div><b>首领 · ${ZNAME[WORLD[hexKey(st.bossTask.q,st.bossTask.r)].zone]||''}　${shortest(hexKey(st.bossTask.q,st.bossTask.r)).length} 步</b><small>讨伐目标 · 入夜 20:00 后现身</small></div>${btn('标记','dest',{arg:hexKey(st.bossTask.q,st.bossTask.r)})}</article>`:'')+st.corpses.map(c=>btn('找回遗物','dest',{arg:hexKey(...c.pos)})).join(''),close+(!atHome()?btn('安全屋','homepath'):''));
  if(m.type==='journal')return show('行动记录',st.log.map(l=>'<p><time>'+l.t+'</time>'+l.msg+'</p>').join(''),close);
  if(m.type==='codex')return show('物品图鉴',codexV423(),close,'wide');
- if(m.type==='help')return show('生存手册',(typeof window.v433Manual==='function'?window.v433Manual():manual),close);
+ if(m.type==='help')return show('生存手册',manual,close);
  if(m.type==='goals')return show('生存目标',goalsPanel(),close+btn('查看地标','routes'));
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
@@ -4102,6 +4132,7 @@ function dispatch(a,arg,el){
  if(a==='ammo-open'){modal={type:'ammo-panel',gun:modal&&modal.gun};renderOverlay();return true}
  if(a==='ammo-use'||a==='ammo-use-all'){ammoUseBox(arg,a==='ammo-use-all');return true}
  if(a==='dismiss'||a==='loot-ok'){modal=null;if(a==='loot-ok')receipts=[];render();return true}
+ if(a==='weaponwarn-ok'){st.weaponWarn=null;render();return true}
  if(a==='help'){ if(st.guideManual===1) st.guideManual=2; modal={type:'help'}; render(); return true }   /* 主动点开手册 → 取消按钮高亮提示 */
  if(a==='help-ok'){ st.guideManual=1; modal=null; render(); toast('生存手册随时可在右上角「手册」按钮打开'); return true }   /* 看完首次手册 → 提示手册入口位置 */
  if(['goals','skills','journal','routes','menu','reset-check','evolve','codex'].includes(a)){modal={type:a};renderOverlay();return true}
@@ -7034,7 +7065,7 @@ routeInfoText = function () {
       const c = CARDS[id];
       const cn = c.cls ? CLS_NAME[c.cls] : '';
       const lvlColor = (c.lvl === undefined || c.lvl === 0) ? '#7a6a48' : (colors[c.lvl] || '#333');
-      return '<details class="v423-codex-row" style="--rar:' + colors[c.lvl||0] + '"><summary>'+art(icon(c))+'<b>'
+      return '<details class="v423-codex-row' + ((c.lvl||0) === 5 ? ' rar-5' : '') + '" style="--rar:' + colors[c.lvl||0] + '"><summary>'+art(icon(c))+'<b>'
         + (LV_NAME[c.lvl] !== undefined ? LV_NAME[c.lvl] + '·' : '') + c.name + '</b>'
         + ' <small>' + (FORM_NAME[c.form] || c.form || '') + (cn && cn !== (FORM_NAME[c.form] || '') ? ' · ' + cn : '')
         + (got[id] > 0 ? ' · 已获得 ×' + got[id] : ' · 未获得') + '</small></summary>'
@@ -8553,7 +8584,8 @@ routeInfoText = function () {
       '.v431-back em{font-style:normal;font-weight:400;font-size:11px;opacity:.92;letter-spacing:0;line-height:1.15}' +
       '.v431-odds-full{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:12px 0 4px;font-size:12px}' +
       '.v431-odds-full b{font-size:12px;opacity:.72;font-weight:400}' +
-      '.v431-odds-full span{padding:2px 8px;border-radius:4px;font-weight:700}';
+      '.v431-odds-full span{padding:2px 8px;border-radius:4px;font-weight:700}' +
+      '.v431-odds-full .v431-odds-note{flex-basis:100%;text-align:center;font-size:11px;font-weight:400;opacity:.58}';
     if (document.head) document.head.appendChild(el);
   })();
 
@@ -8561,13 +8593,71 @@ routeInfoText = function () {
   var V431_POOL_SEL = null;
   window.v431PoolSel = function () { return V431_POOL_SEL; };
 
-  function v431FmtPct(v){ return String(Math.round(v*100)/100); }
+  function v431FmtPct(v){ var r=Math.round(v*10)/10; return (Math.abs(r-Math.round(r))<1e-9) ? String(Math.round(r)) : r.toFixed(1); }
+  /* v5.1 即时出卡率：按当前存档状态（幸运、已拥有携行具、当日物资权重）精确复算 v431PickCard 的真实产出，
+     含携行具直出、类别权重与「该品质无卡时降档」回退；不再显示静态品质权重表。 */
+  function v431RealOdds(pool){
+    var p = v431NormPool(pool);
+    var w = V431_QLW[p]; if(!w) return null;
+    var out = {}, i, j;
+    function add(lvl, pr){ if(pr>0) out[lvl]=(out[lvl]||0)+pr; }
+    var CC = POOLS.carrierChance || { reg:0.055, other:0.08 };
+    var cc = (p === 'reg' ? CC.reg : CC.other) || 0;
+    var cp = (typeof window.v424CarrierPool === 'function') ? window.v424CarrierPool() : cfgClone(POOLS.carrierFallback || []);
+    cp = cp.filter(function(pair){
+      var id = pair[0];
+      return !(st && (st.rig === id || st.pack === id || (Array.isArray(st.closet) && st.closet.indexOf(id) >= 0)));
+    });
+    var carrierShare = cp.length ? cc : 0;
+    if (carrierShare > 0) {
+      var csum = 0; for (i=0;i<cp.length;i++) csum += cp[i][1]||0;
+      if (csum > 0) for (i=0;i<cp.length;i++) {
+        var lvlC = (CARDS[cp[i][0]] && CARDS[cp[i][0]].lvl) || 0;
+        add(lvlC, carrierShare * (cp[i][1]||0) / csum);
+      } else carrierShare = 0;
+    }
+    var lw = applyLuckLw(w.slice());
+    var lsum = 0; for (i=0;i<lw.length;i++) lsum += (lw[i]||0);
+    if (!(lsum > 0)) return { lv: out, carrier: carrierShare };
+    var cw = (CATW[p] || CATW.reg).slice();
+    cw[0] = cw[0] * supplyDayMul();
+    if (typeof window.v437SupplyCatMul === 'function') cw[0] = cw[0] * window.v437SupplyCatMul();
+    var abp = ammoBoxProb(lw), abW = 0, guardN = POOLS.guardRetries || 8;
+    for (i=0;i<AMMO_BOX_LVW.length;i++) abW += AMMO_BOX_LVW[i];
+    for (var lv0 = 0; lv0 < lw.length; lv0++) {
+      var pLv = (lw[lv0]||0) / lsum; if (!(pLv > 0)) continue;
+      var tryLv = lv0, cats = [], guard;
+      for (guard = 0; guard < guardN && !cats.length; guard++) {
+        for (i = 0; i < CATS.length; i++) {
+          var cat0 = CATS[i];
+          if (!(cw[i] > 0)) continue;
+          if (CAT_BY[cat0][tryLv] && CAT_BY[cat0][tryLv].length) cats.push([cat0, cw[i]]);
+        }
+        if (!cats.length) { tryLv--; if (tryLv < 0) break; }
+      }
+      var fin = tryLv < 0 ? 0 : tryLv;
+      if (!cats.length) cats = [[CATS[0], 1]];
+      var csum2 = 0; for (i=0;i<cats.length;i++) csum2 += cats[i][1];
+      for (i=0;i<cats.length;i++) {
+        var cat = cats[i][0], pc = cats[i][1]/csum2, base = pLv * (1 - carrierShare) * pc;
+        if (cat === 'supply' && abp > 0 && abW > 0) {
+          for (j=0;j<AMMO_BOX_LVW.length;j++) {
+            var abLvl = CARDS[AMMO_BOX_BY_LV[j]] ? (CARDS[AMMO_BOX_BY_LV[j]].lvl||0) : 0;
+            add(abLvl, base * abp * AMMO_BOX_LVW[j] / abW);
+          }
+          add(fin, base * (1 - abp));
+        } else add(fin, base);
+      }
+    }
+    return { lv: out, carrier: carrierShare };
+  }
   function v431OddsParts(pool){
-    var w = (V431_QLW && V431_QLW[pool]) ? V431_QLW[pool] : null; if(!w) return [];
-    var sum = 0, i; for(i=0;i<w.length;i++) sum += (w[i]||0);
-    if(!(sum>0)) return [];
-    var out = []; for(i=0;i<w.length;i++) if((w[i]||0)>0) out.push([i, w[i]/sum*100]);
+    var r = v431RealOdds(pool); if(!r) return [];
+    var out = []; for (var i=0;i<=6;i++) if ((r.lv[i]||0) > 0.001) out.push([i, r.lv[i]*100]);
     return out;
+  }
+  function v431CarrierPct(pool){
+    var r = v431RealOdds(pool); return r ? r.carrier*100 : 0;
   }
   function v431OddsText(pool){
     var p = v431OddsParts(pool); if(!p.length) return '';
@@ -8575,10 +8665,19 @@ routeInfoText = function () {
   }
   function v431OddsFullHtml(pool){
     var p = v431OddsParts(pool); if(!p.length) return '';
-    return '<div class="v431-odds-full"><b>品质概率</b>' + p.map(function(x){
-      var bg = (typeof colors !== 'undefined' && colors[x[0]]) ? colors[x[0]] : '#d9d4c4';
-      return '<span style="background:' + bg + ';color:' + (x[0] >= 6 ? '#fff' : '#231f17') + '">' + LV_NAME[x[0]] + ' ' + v431FmtPct(x[1]) + '%</span>';
-    }).join('') + '</div>';
+    var car = v431CarrierPct(pool);
+    var h = '<div class="v431-odds-full"><b>即时出卡率</b>';
+    p.forEach(function(x){
+      var lv = x[0], txt = LV_NAME[lv] + ' ' + v431FmtPct(x[1]) + '%';
+      if (lv === 5) h += '<span class="rar-5" style="background:var(--rar);color:#231f17">' + txt + '</span>';
+      else {
+        var bg = (typeof colors !== 'undefined' && colors[lv]) ? colors[lv] : '#d9d4c4';
+        h += '<span style="background:' + bg + ';color:' + (lv >= 6 ? '#fff' : '#231f17') + '">' + txt + '</span>';
+      }
+    });
+    if (car > 0.05) h += '<span style="background:#6f8f8b;color:#0e1e1d">携行具 ' + v431FmtPct(car) + '%</span>';
+    h += '<b class="v431-odds-note">按当前幸运 / 已拥有携行具实时计算</b></div>';
+    return h;
   }
   window.v431ChooseUI = function () {
     var u = unopenedStats();
@@ -9421,7 +9520,7 @@ routeInfoText = function () {
           + (pay === 'dur' ? (w.gun ? ' · 枪械施展 ×50%（不磨耐久）' : ' · 耐久 −1') : '') + (pay === 'ammo' ? ' · ' + s.ammo + ' 弹（' + LV_NAME[w.gunLvl || 0] + '起）' : '');
       }
       const dis = bad || s.cost > st.sta;
-      row1 += '<button class="vf-c skillskill" data-act="c-skill" data-arg="' + id + '"' + (dis ? ' disabled' : '') + ' style="--rar:' + colors[s.lvl || 0] + '">'
+      row1 += '<button class="vf-c skillskill' + ((s.lvl||0) === 5 ? ' rar-5' : '') + '" data-act="c-skill" data-arg="' + id + '"' + (dis ? ' disabled' : '') + ' style="--rar:' + colors[s.lvl || 0] + '">'
         + '<b>' + s.name + '<i>' + (LV_NAME[s.lvl] || '') + '·技能</i></b>'
         + '<span>' + txt + '</span><em>耗 ' + s.cost + ' 体力</em></button>';
     }
@@ -10379,21 +10478,6 @@ routeInfoText = function () {
     };
   }
 
-  /* ==================== 6. 精简重写的手册（只讲规则，不放入更新记录） ==================== */
-  window.v433Manual = function () {
-    return [
-      '<h3>怎么活下来</h3><p>白天出门搜集物资、开卡变强，天黑前回安全屋过夜。移动、搜索、开锁、战斗都会推进时间；饥饿、感染和体力都会影响战斗力。死亡后进入虚弱，第二天清晨恢复。</p>',
-      '<h3>探索与卡包</h3><p>搜到的卡先装进卡包，回安全屋「开卡」才会生效。开卡界面只显示你当前真正拥有的卡包：<b>常规 / 精英 / 血月 / 传奇</b>四色卡背，选池后可单抽或十连；十连会直接摊开当前池最多 10 张；卡背上标出该池最高的两档品质概率，点开池子可看完整概率表。</p><p>普通怪掉常规卡包；精英怪与悬赏掉精英卡包；血月夜普通怪升为精英、精英升为血月；血雾变异体平时掉血月×3，血月夜掉传奇×2。胸挂和背包只会在尚未拥有时从卡池出现，获得后即移出卡池。</p>',
-      '<h3>物品与仓库</h3><p>仓库物品点一下即可看效果。弹药箱只在「弹药箱」页签与使用界面出现，不再混进消耗品；白色子弹盒 +6、绿色 +8、蓝色 +8、紫色 +10、金色 +12。血包和体力药剂随时可用（战斗外也能用）。技能书学习后若遗忘，书不会退回。</p>',
-      '<h3>战斗</h3><p>战斗按回合进行：普攻耗体力，防守减伤，闪避每场 2 次、耗体力 6（闪开后可反击）。待机可回复体力。敌人头顶只显示意图和风险，不再给「建议防守/闪避」。</p><p><b>破势</b>：敌人处于「蓄力」的当回合，单次出手打掉其生命上限 ≥35% 即可打断，使其眩晕 2 回合；<b>仅在蓄力回合生效</b>，普通重击回合不会触发。胖僵尸类敌人的蓄力重击与猛扑可被闪避或防守应对。</p>',
-      '<h3>悬赏令</h3><p>每天刷新悬赏怪，位置离安全屋 <b>3～10 格</b>，不会刷在地标、红雾、首领或当前所在格。有悬赏的日子，地图栏「地标寻路」旁会出现「🎯 悬赏 N 步」按钮，点一下即可在小地图规划路线；地图上的「赏」字也会标出目标格。</p>',
-      '<h3>门、锁与卡池</h3><p>锁着的门可以撬锁、用钥匙卡或砸门。砸门、撬锁或用钥匙卡打开后，该屋的卡池升半级：搜出来的卡约一半来自精英池、一半来自常规池。撬锁失败会损坏锁芯，只能改砸门或离开。</p>',
-      '<h3>血雾变异体（第 12 天起）</h3><p>每天清晨在已探索区域出现红雾，全天可挑战。同一天所有红雾的变异机制相同：震荡（命中后眩晕你 1 回合）、剧毒（只有底牌道具必中，固定 40 血）、再生（每 4 回合回满，血量已下调）、防弹（枪械伤害 −50%）、荆棘（近战反伤 30%，单次上限 12）、五重护体（前 5 回合免疫）。击败后掉落血月池×3，血月夜掉传奇池×2。</p>',
-      '<h3>修仙 · 气点与灵气弹</h3><p>灵气弹不耗气点、命中后 +1，气点上限 3/4/5/7 且跨战斗保留；<b>每 1 点气点使灵气弹伤害 +5%</b>，受「怒吼」等增伤正常放大。第 3 阶段解锁「神识冲击」：消耗全部气点，每 1 点伤害 ×1，超过 3 / 5 点附带眩晕 1 / 2 回合。悟道叠满 8 层后本场战斗保持满层。</p>',
-      '<h3>进化与幸存者</h3><p>触发超凡进化后不再需要吃饭，也不会因饥饿掉血；初次进化与路线突破都会把体力回满。幸存者每次升级可选择加成，等级过高时升级速度会放缓。</p>',
-      '<h3>存档与提示</h3><p>游戏会自动存档；菜单里可查看当前状态与重新开始。把鼠标移到物品或资源上可查看详细说明。</p>'
-    ].join('');
-  };
 })();
 
 
@@ -10651,19 +10735,6 @@ routeInfoText = function () {
     };
   }
 
-  /* ==================== 6. 手册补充 ==================== */
-  if (typeof window.v433Manual === 'function') {
-    var _manual434 = window.v433Manual;
-    window.v433Manual = function () {
-      var h = _manual434.apply(this, arguments);
-      try {
-        h = h.replace('血包和体力药剂随时可用（战斗外也能用）', '回血类：绷带、急救包、营养液仅战斗外使用；止血带仅战斗中瞬发使用。体力药剂仅战斗中瞬发使用');
-        h = h.replace('闪避每场 2 次、耗体力 6（闪开后可反击）', '闪避每场 2 次、耗体力 6（闪开后可反击；部分技能可先手或让闪避不占回合）');
-        h += '<h3>v4.3.4 新增特性</h3><p>武器：<b>追击</b>每次命中追加伤害；<b>连射</b>普攻命中叠层增伤；<b>反击</b>受击时概率还击；<b>破甲</b>无视护甲。技能：<b>先手</b>本场战斗先发制人；<b>免费</b>先手闪避不占回合；<b>自损</b>换取高倍率；<b>群伤</b>按敌人数增伤。同一效果不再跨类别重复投放，删去一批重复武器与治疗底牌。</p>';
-      } catch (e) {}
-      return h;
-    };
-  }
 })();
 
 
@@ -11908,17 +11979,21 @@ aside .rod{display:none}
 /* 彩（lvl5）炫彩：--foil/--peak 在色谱上流转（边框/文字/光晕/射线/计数一起变色），卡面叠一层流动虹彩 */
 @property --foil{syntax:'<color>';inherits:true;initial-value:#ffacde}
 @property --peak{syntax:'<color>';inherits:true;initial-value:#ffacde}
+@property --rar{syntax:'<color>';inherits:true;initial-value:#c7c0ac}
+@property --r{syntax:'<color>';inherits:true;initial-value:#c7c0ac}
 @keyframes foilShift{
- 0%{--foil:#ff9dd8;--peak:#ff9dd8}
- 13%{--foil:#ffa48f;--peak:#ffa48f}
- 26%{--foil:#ffd76e;--peak:#ffd76e}
- 40%{--foil:#8ef0b0;--peak:#8ef0b0}
- 54%{--foil:#74dcff;--peak:#74dcff}
- 68%{--foil:#96b1ff;--peak:#96b1ff}
- 82%{--foil:#d39cff;--peak:#d39cff}
- 100%{--foil:#ff9dd8;--peak:#ff9dd8}
+ 0%{--foil:#ff9dd8;--peak:#ff9dd8;--rar:#ff9dd8;--r:#ff9dd8}
+ 13%{--foil:#ffa48f;--peak:#ffa48f;--rar:#ffa48f;--r:#ffa48f}
+ 26%{--foil:#ffd76e;--peak:#ffd76e;--rar:#ffd76e;--r:#ffd76e}
+ 40%{--foil:#8ef0b0;--peak:#8ef0b0;--rar:#8ef0b0;--r:#8ef0b0}
+ 54%{--foil:#74dcff;--peak:#74dcff;--rar:#74dcff;--r:#74dcff}
+ 68%{--foil:#96b1ff;--peak:#96b1ff;--rar:#96b1ff;--r:#96b1ff}
+ 82%{--foil:#d39cff;--peak:#d39cff;--rar:#d39cff;--r:#d39cff}
+ 100%{--foil:#ff9dd8;--peak:#ff9dd8;--rar:#ff9dd8;--r:#ff9dd8}
 }
 .foil-5{animation:foilShift 3.6s linear infinite}
+.rar-5,.sk5{animation:foilShift 3.6s linear infinite}
+@media(prefers-reduced-motion:reduce){.rar-5,.sk5{animation:none!important}}
 .ex-pack [data-grade="5"] .front{isolation:isolate}
 .ex-pack [data-grade="5"] .front:before{
  content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
@@ -12919,7 +12994,7 @@ function record(key,it,source,ops,extra={}){
 }
 function card(d,inside,cls,css=''){
  const hint=[d.name,LV_NAME[d.lv]+'色 · '+d.source,d.desc,d.reason,d.ops.replace(/<\/button>/g,'  ').replace(/<[^>]*>/g,'').trim()].filter(Boolean).join('｜');
- return '<button type="button" class="ar-cell '+cls+'" aria-pressed="false" data-rack="'+esc(d.key)+'" data-tip="'+esc(hint)+'" aria-label="'+esc(hint)+'" style="--r:'+rank(d.lv)+';'+css+'">'+picture(d.c)+inside+'</button>';
+ return '<button type="button" class="ar-cell '+cls+(d.lv===5?' rar-5':'')+'" aria-pressed="false" data-rack="'+esc(d.key)+'" data-tip="'+esc(hint)+'" aria-label="'+esc(hint)+'" style="--r:'+rank(d.lv)+';'+css+'">'+picture(d.c)+inside+'</button>';
 }
 const count=n=>'<span class="ar-count">'+esc(n)+'</span>';
 function stockCard(d){
@@ -13063,13 +13138,13 @@ function choose(root,node){
  root.querySelector('.ar-cell[aria-pressed=true]')?.setAttribute('aria-pressed','false');
  const d=node&&ui.entries.get(node.dataset.rack);
  if(!d){
-   ui.key='';dock.style.removeProperty('--r');
+   ui.key='';dock.classList.remove('rar-5');dock.style.removeProperty('--r');
    dock.innerHTML=seal+'<div class="ar-info"><strong>安全屋整备台</strong><p>选中物品查看属性与操作。随身剩余 '+layoutBag().boxes.reduce((n,b)=>n+b.cells.filter(x=>x===null).length,0)+' 格。</p></div>';
    return;
  }
  ui.key=d.key;
  node.setAttribute('aria-pressed','true');
- dock.style.setProperty('--r',rank(d.lv));
+ dock.classList.toggle('rar-5',d.lv===5);dock.style.setProperty('--r',rank(d.lv));
  const inspect=d.key.startsWith('wh-')||d.key.startsWith('closet-')||d.key.startsWith('w-');
  const thumb='<span class="ar-centrepiece">'+picture(d.c)+'</span>';
  const iconView=inspect?'<button type="button" data-act="inspect" data-arg="w|'+d.it.cid+'" aria-label="单独查看'+esc(d.name)+'" style="background:none;border:0;padding:0">'+thumb+'</button>':thumb;
@@ -14959,21 +15034,7 @@ if(typeof document!=='undefined')boot();
 <script>
 (function v52Polish(){
  'use strict';
- /* 1. 生存手册：两段式（首段一句话概括，次段精炼要点）+ 版本更新 */
- const CHAPTERS=[
-  ['怎么活下来','白天出门搜寻未开卡，天黑前回安全屋过夜，靠开卡与升级一天天活下去。','移动、搜索、开锁、战斗都会推进时间；08:00 和 18:00 自动用餐，22:00 前入睡可得「精神饱满」，24:00 没回家只能露宿。'],
-  ['探索与卡包','搜到的未开卡带回安全屋翻开，装备与补给才真正生效。','每 5 张装一包占 1 格；普通怪掉常规池，精英与悬赏掉精英池，血月夜各升一档，血雾变异体平时掉血月×3、血月夜掉传奇×2。开卡可选四色卡背，单抽或十连。'],
-  ['物品与仓库','仓库点物品即可看效果，「整备」决定穿上什么、带多少出门。','口袋 5 格 + 胸挂 + 背包就是随身容量；弹药箱要先打开才计入随身弹药，白/绿/蓝/紫/金子弹盒各 +6/+8/+8/+10/+12；回血与战术用品按场景使用。'],
-  ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。','敌人在蓄力回合被单次打掉 ≥35% 生命上限会「破势」眩晕 2 回合；蓄力重击可防守或闪避，猛扑必中。枪械必先手、不磨耐久，只吃不低于自身颜色的子弹。'],
-  ['悬赏与地标','地图「赏」字与地标首搜，给你额外目标和奖励。','悬赏每天刷新在离安全屋 3～10 格，避开地标、红雾、首领；「地标寻路」可标记最短路线。医院治疗 25、农贸两份口粮、学校开锁熟练 +5。'],
-  ['门、锁与卡池','撬锁、钥匙卡或砸门进屋，开门方式会改变屋里的卡池。','打开后该屋卡池升半级，搜出的卡约一半来自精英池；撬锁失败会损坏锁芯，只能改砸门或离开。'],
-  ['血雾变异体（第 12 天起）','第 12 天起地图上出现红雾，全天可挑战，同一天机制相同。','震荡晕 1 回合 / 剧毒仅底牌必中且固定 40 血 / 再生每 4 回合回满 / 防弹枪伤 −50% / 荆棘近战反伤 30%（上限 12）/ 五重护体前 5 回合免疫。击败掉血月×3，血月夜掉传奇×2。'],
-  ['进化与修仙','收集线索触发超凡进化后，三条路线各自成长，且不再需要吃饭。','修仙靠灵气弹命中积气点（上限 3/4/5/7，每点灵气弹伤害 +5%），第 3 阶段解锁神识冲击；机械与血肉路线的突破条件和日常循环都在顶部「进化」面板。'],
-  ['存档与版本更新','进度自动保存在本机浏览器；v5.0 重做美术与界面，v5.1 统一手册、弹窗与战斗演出。','v5.0：177 个独立图标、分章手册与可搜索图鉴、仓库整备台、Canvas 战斗分镜、三路线进化演出。v5.1：手册压缩为 9 章两段式并补入版本更新；内置弹窗统一深青金框；战斗改敌我对称对峙条与原地演出；手机端点击看详情、状态前置；数值 +/− 飘字；场景图空闲加载。换浏览器、换路径或清理站点数据会丢档。']
- ];
- window.v433Manual=function(){
-  return CHAPTERS.map(([t,lead,detail])=>'<h3>'+t+'</h3><p class="v5-lead">'+lead+'</p><p class="v5-detail">'+detail+'</p>').join('');
- };
+ /* 1. 生存手册已在主脚本顶部合并为唯一一份（MANUAL_CHAPTERS / manual / window.v433Manual），这里不再覆盖。 */
 
  /* 2. 内置弹窗统一质感：仅处理尚未采用 v5 视觉语言的旧 .panel */
  const EMB='<svg aria-hidden="true" class="v52-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor"><circle cx="32" cy="32" r="26" stroke-width="1.4"/><circle cx="32" cy="32" r="21" stroke-dasharray="1.4 3"/><path d="M32 3L39 25L61 32L39 39L32 61L25 39L3 32L25 25Z" fill="#133435"/><path d="M32 3V32L39 25ZM61 32H32L39 39ZM32 61V32L25 39ZM3 32H32L25 25Z" fill="currentColor"/><circle cx="32" cy="32" r="4.5" fill="#c05229" stroke="none"/></svg>';
