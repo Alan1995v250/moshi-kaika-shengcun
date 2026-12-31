@@ -3609,7 +3609,7 @@ milestoneCheck();
 
 function btn(label, act, opts){
   const o = opts || {};
-  return `<button class="btn ${o.cls||''}" data-act="${act}"${o.dis?' disabled':''}${o.arg!==undefined?` data-arg="${o.arg}"`:''}>${label}</button>`;
+  return `<button class="btn ${o.cls||''}" data-act="${act}"${o.dis?' disabled':''}${o.arg!==undefined?` data-arg="${o.arg}"`:''}${o.tip?` data-tip="${o.tip}"`:''}>${label}</button>`;
 }
 
 function descOf(c){
@@ -3850,7 +3850,13 @@ function renderActs(){
  }else{
  if(h.zone==='wild'){a=btn(c.chest?'开箱 30 分 · '+c.chest+' 箱':'第 '+recoverDay(c,h)+' 天恢复','chest',{cls:'primary',dis:!c.chest})+btn('寻怪 30 分','hunt')}
  else if(isCity(h)){
- if(!c.opened&&c.door){let req=lockReq(c.door);a=btn(c.pickBroken?'锁已损坏':lockLv()<req?'撬锁需 Lv.'+req:'撬锁 30 分 · '+pickLockRate(c.door)+'%','picklock',{dis:c.pickBroken||lockLv()<req})+(keyItem()?btn('刷卡 30 分','keycard'):'')+btn('砸门 '+c.door.slice(-1)+'h · 引怪 '+Math.round(SMASH_ALERT[c.door]*100)+'%','smash',{cls:'warn'});tip=DOOR_NAME[c.door]+' · '+doorRewardText(c.door)}
+ if(!c.opened&&c.door){
+  let req=lockReq(c.door),lv=lockLv(),rate=pickLockRate(c.door),tb=toolBonus();
+  const lockTip=c.pickBroken?'上一次撬锁失败把锁芯撬坏了 —— 这把锁只能砸门或离开'
+    :lv<req?'开锁 Lv.'+lv+' → 需要 Lv.'+req+'｜每成功撬锁 1 次熟练 +1，满 10 点升 1 级'
+    :'成功率 '+rate+'%'+(tb?'（工具 +'+tb+'%）':'')+'｜失败会撬坏锁芯，只能改砸门';
+  const lockLabel=c.pickBroken?'锁已损坏 · 只能砸门':lv<req?'撬锁需 Lv.'+req+'（当前 Lv.'+lv+'）':'撬锁 30 分 · '+rate+'%';
+  a=btn(lockLabel,'picklock',{dis:c.pickBroken||lv<req,tip:lockTip})+(keyItem()?btn('刷卡 30 分','keycard'):'')+btn('砸门 '+c.door.slice(-1)+'h · 引怪 '+Math.round(SMASH_ALERT[c.door]*100)+'%','smash',{cls:'warn'});tip=DOOR_NAME[c.door]+' · '+doorRewardText(c.door)}
  else {a=btn(c.search?'搜索 1h · 余 '+c.search+' 次':'已搜空 · 第 '+recoverDay(c,h)+' 天恢复','search',{cls:'primary',dis:!c.search})+(c.secSearch?btn('暗房 1h · 余 '+c.secSearch,'secsearch',{cls:'primary'}):'')+(st.hour>=22?btn('借宿','sleep-other'):'');tip=distHome()===1?'安全屋近邻 · 搜索不会遇敌':'搜索有 10% 概率惊动敌人'}
  }
  if(st.bossTask && !st.bossTask.done && hexKey(...st.pos)===hexKey(st.bossTask.q,st.bossTask.r)) a=btn(st.hour<20?'讨伐首领 · 等到入夜 20:00':'讨伐首领 · 赤面屠夫','boss-fight',{cls:'warn'})+a;
@@ -11424,7 +11430,9 @@ section{
   background:linear-gradient(180deg,#b75e40,#783224)!important;border:1px solid #e3a06e!important;
   color:#fff0dc!important;box-shadow:0 6px 16px rgba(0,0,0,.25)!important;
 }
-#acts .btn:disabled{opacity:.42!important;filter:grayscale(.45)!important}
+#acts .btn:disabled{opacity:1!important;filter:none!important;cursor:not-allowed}
+#acts .btn:disabled:not(.primary):not(.warn){background:rgba(10,22,23,.78)!important;border-color:rgba(160,178,172,.36)!important;color:#a6b6b2!important;box-shadow:none!important}
+#acts .btn.warn:disabled{background:rgba(99,44,31,.46)!important;border-color:rgba(227,160,110,.38)!important;color:#e0b39b!important;box-shadow:none!important}
 #hint{
   grid-area:hint;font:500 12.5px/1.5 var(--ui-sans);
   color:#c7c9b2;padding-top:2px;
