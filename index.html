@@ -1161,6 +1161,8 @@ function applyLuckLw(lw){
   const a = lw.slice();
   a[0]*=mul[0]; a[1]*=mul[1]; a[2]*=mul[2];
   for(let i=3;i<a.length;i++) a[i]*=(mul[3]||1);
+  /* v5.1：池子原始权重为 0 的档位，幸运不得无中生有（精英/血月/传奇的低档保持 0） */
+  for(let i=0;i<a.length;i++) if(!(lw[i]>0)) a[i]=0;
   return a;
 }
 
@@ -1194,7 +1196,19 @@ function ammoBoxProb(lw){
   }
   return tot ? p/tot : 0;
 }
-function pickAmmoBox(){ return wpick(AMMO_BOX_LVW.map((v,i)=>[AMMO_BOX_BY_LV[i],v])); }
+function pickAmmoBox(lw){
+  /* v5.1：弹药箱颜色跟随该池品质权重（lw 已含幸运修正且低档为 0）→ 高池不再出低档弹药箱 */
+  const base = AMMO_BOX_LVW.map((v,i)=>[AMMO_BOX_BY_LV[i], v]);
+  if(!lw) return wpick(base);
+  const ws = AMMO_BOX_LVW.map((v,i)=>{
+    const c = CARDS[AMMO_BOX_BY_LV[i]];
+    const lv = c ? (c.lvl||0) : i;
+    return v * Math.max(0, lw[lv]||0);
+  });
+  let sum = 0; for(let i=0;i<ws.length;i++) sum += ws[i];
+  if(!(sum>0)) return wpick(base);
+  return wpick(AMMO_BOX_BY_LV.map((id,i)=>[id, ws[i]]));
+}
 /* ===== v2.35 金武投放节奏（只作用于「战斗类 · 金卡档」lvl4）=====
    ① 按卡池与威胁等级（天数档）放大 lvl4 战斗权重：后期金武明显更常见，前期不提前泛滥；
    ② 金卡战斗内部定向偏向武器：提高装备组权重、压低金卡防具占比上限 → 金卡概率不整体膨胀，金武有效产出提高。
@@ -4044,7 +4058,7 @@ const MANUAL_CHAPTERS=[
  ['吃饭与睡觉','08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。','没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。'],
  ['门、锁与卡池','撬锁、钥匙卡或砸门进屋，开门方式会改变屋里的卡池。','打开后该屋卡池升半级，搜出的卡约一半来自精英池、一半来自常规池；撬锁失败会损坏锁芯，只能改砸门或离开。'],
  ['悬赏、地标与变强','开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。',['三处地标首次搜索有额外奖励：医院治疗 25、农贸两份口粮、学校开锁熟练 +5。','悬赏每天刷新在离安全屋 3～10 格，避开地标、红雾、首领与当前所在格；地图「赏」字标出目标，可用「地标寻路」规划路线。','第 9 天后夜里可能出现血月：怪物更强，掉落也更好。触发超凡进化后，打开顶部「进化」面板查看本路线的成长与突破条件。']],
- ['卡池与品质','卡池分常规、精英、血月、传奇四档，掉落由怪物与场景决定；品质只看「幸运」。','普通怪掉常规，精英与悬赏掉精英，血月夜各升一档；血雾变异体平时掉血月 ×3、血月夜掉传奇 ×2。开卡选包界面标出各池即时出卡率，点开池子看完整概率表。传奇池含红品质 4 件，详情见图鉴。'],
+ ['卡池与品质','卡池分常规、精英、血月、传奇四档，掉落由怪物与场景决定；品质只看「幸运」。','普通怪掉常规，精英与悬赏掉精英，血月夜各升一档；血雾变异体平时掉血月 ×3、血月夜掉传奇 ×2。各池有起步档：常规出白，精英不出白，血月不出白/绿，传奇只出紫及以上（弹药箱与携行具同样按起步档，幸运只调档内比例、不会把低档拉回来）。开卡选包界面标出各池即时出卡率，点开池子看完整概率表。传奇池含红品质 4 件，详情见图鉴。'],
  ['血雾变异体（第 12 天起）','第 12 天起，已探索地图每天清晨出现红雾，全天可挑战；同一天机制相同。',['走到红雾格点「挑战红雾」迎战，血量与攻击与同阶段悬赏怪相当；战斗中会显示机制说明与状态。','· 震荡：命中后眩晕你 1 回合。','· 剧毒：闪避极高，普攻与技能打不中，只有底牌道具必中；固定 40 血。','· 再生：每 4 回合回满。','· 防弹：枪械伤害 −50%。','· 荆棘：近战反伤 30%，单次上限 12。','· 五重护体：前 5 回合免疫伤害。','击败掉落血月池未开卡 ×3；血月夜击败掉传奇池 ×2。']],
  ['进化与修仙','收集线索触发超凡进化后，三条路线各自成长，且不再需要吃饭。','修仙靠灵气弹命中积气点（上限 3/4/5/7，每点灵气弹伤害 +5%），第 3 阶段解锁神识冲击；机械与血肉路线的突破条件和日常循环都在顶部「进化」面板。'],
  ['被困者（第 13–14 天）','第 13 天清晨，河对岸出现一名被畸变体围困的幸存者（地图蓝标「困 · 幸存者」）。','第 13–14 天赶去击退围猎畸变体即可救出，必得 15 格「远征背包」；未救出会在第 15 天清晨消失。'],
@@ -8230,6 +8244,15 @@ routeInfoText = function () {
   }
   window.v431NormPool = v431NormPool;
 
+  /* v5.1：池子起步档 = 原始品质表里第一个非 0 档（常规 0 白 / 精英 1 绿 / 血月 2 蓝 / 传奇 3 紫）
+     —— 品质、携行具直出、弹药箱、降档回退都不得低于它 */
+  function v431PoolFloor(pool){
+    var w = V431_QLW[v431NormPool(pool)] || [];
+    for (var i = 0; i < w.length; i++) if ((w[i]||0) > 0) return i;
+    return 0;
+  }
+  window.v431PoolFloor = v431PoolFloor;
+
   function v431PickCombat(list) {
     var g = { equip: [], zc: [], skill: [] };
     for (var i = 0; i < list.length; i++) {
@@ -8266,14 +8289,18 @@ routeInfoText = function () {
   window.v431PickCard = function (pool, lm, zone, minLvl) {
     /* 携行具直出（概率与后备权重来自资源） */
     var CC = POOLS.carrierChance || {};
+    var floorLv = v431PoolFloor(pool);
     if (Math.random() < (pool === 'reg' ? CC.reg : CC.other)) {
       var cvp = (typeof window.v424CarrierPool === 'function')
         ? window.v424CarrierPool()
         : cfgClone(POOLS.carrierFallback || []);
-      /* v4.3.3：已经获得过的胸挂/背包从卡池移除（含已入库的替换件） */
+      /* v4.3.3：已经获得过的胸挂/背包从卡池移除（含已入库的替换件）
+         v5.1：低于该池起步档的携行具也不出（血月只出蓝/紫，传奇只出紫） */
       cvp = cvp.filter(function (pair) {
         var cid2 = pair[0];
-        return !(st && (st.rig === cid2 || st.pack === cid2 || (Array.isArray(st.closet) && st.closet.indexOf(cid2) >= 0)));
+        if (st && (st.rig === cid2 || st.pack === cid2 || (Array.isArray(st.closet) && st.closet.indexOf(cid2) >= 0))) return false;
+        var lv2 = (CARDS[cid2] && CARDS[cid2].lvl) || 0;
+        return lv2 >= floorLv;
       });
       if (cvp.length) return wpick(cvp);
     }
@@ -8300,14 +8327,14 @@ routeInfoText = function () {
         if (!(cw[i] > 0)) continue;
         if (CAT_BY[cat0][tryLvl] && CAT_BY[cat0][tryLvl].length) cats.push([cat0, cw[i]]);
       }
-      if (!cats.length) { tryLvl--; if (tryLvl < 0) break; }
+      if (!cats.length) { if (tryLvl > floorLv) tryLvl--; else break; }
     }
     if (!cats.length) cats = [[CATS[0], 1]];
-    lvl = tryLvl < 0 ? 0 : tryLvl;
+    lvl = tryLvl < floorLv ? floorLv : tryLvl;
     var cat = wpick(cats);
 
-    /* 弹药箱：按该池品质表的概率合成（沿用原函数） */
-    if (cat === 'supply' && Math.random() < ammoBoxProb(lw)) return pickAmmoBox();
+    /* 弹药箱：颜色跟随该池品质权重（高池不出低档弹药箱） */
+    if (cat === 'supply' && Math.random() < ammoBoxProb(lw)) return pickAmmoBox(lw);
 
     var list = CAT_BY[cat][lvl] || [];
     if (!list.length) {
@@ -8599,6 +8626,7 @@ routeInfoText = function () {
   function v431RealOdds(pool){
     var p = v431NormPool(pool);
     var w = V431_QLW[p]; if(!w) return null;
+    var floorLv = v431PoolFloor(p);
     var out = {}, i, j;
     function add(lvl, pr){ if(pr>0) out[lvl]=(out[lvl]||0)+pr; }
     var CC = POOLS.carrierChance || { reg:0.055, other:0.08 };
@@ -8606,15 +8634,14 @@ routeInfoText = function () {
     var cp = (typeof window.v424CarrierPool === 'function') ? window.v424CarrierPool() : cfgClone(POOLS.carrierFallback || []);
     cp = cp.filter(function(pair){
       var id = pair[0];
-      return !(st && (st.rig === id || st.pack === id || (Array.isArray(st.closet) && st.closet.indexOf(id) >= 0)));
+      if (st && (st.rig === id || st.pack === id || (Array.isArray(st.closet) && st.closet.indexOf(id) >= 0))) return false;
+      return ((CARDS[id] && CARDS[id].lvl) || 0) >= floorLv;
     });
     var carrierShare = cp.length ? cc : 0;
+    /* 携行具单列「携行具 x%」，不再混进品质档（避免品质合计 + 携行具 超过 100%） */
     if (carrierShare > 0) {
       var csum = 0; for (i=0;i<cp.length;i++) csum += cp[i][1]||0;
-      if (csum > 0) for (i=0;i<cp.length;i++) {
-        var lvlC = (CARDS[cp[i][0]] && CARDS[cp[i][0]].lvl) || 0;
-        add(lvlC, carrierShare * (cp[i][1]||0) / csum);
-      } else carrierShare = 0;
+      if (!(csum > 0)) carrierShare = 0;
     }
     var lw = applyLuckLw(w.slice());
     var lsum = 0; for (i=0;i<lw.length;i++) lsum += (lw[i]||0);
@@ -8622,8 +8649,14 @@ routeInfoText = function () {
     var cw = (CATW[p] || CATW.reg).slice();
     cw[0] = cw[0] * supplyDayMul();
     if (typeof window.v437SupplyCatMul === 'function') cw[0] = cw[0] * window.v437SupplyCatMul();
-    var abp = ammoBoxProb(lw), abW = 0, guardN = POOLS.guardRetries || 8;
-    for (i=0;i<AMMO_BOX_LVW.length;i++) abW += AMMO_BOX_LVW[i];
+    var abp = ammoBoxProb(lw), guardN = POOLS.guardRetries || 8;
+    /* 弹药箱等级权重与 pickAmmoBox(lw) 同源：固定权重 × 该等级品质权重，低档为 0 则不出 */
+    var abWs = AMMO_BOX_LVW.map(function(v, k){
+      var c = CARDS[AMMO_BOX_BY_LV[k]];
+      var lv = c ? (c.lvl||0) : k;
+      return v * Math.max(0, lw[lv]||0);
+    });
+    var abW = 0; for (j=0;j<abWs.length;j++) abW += abWs[j];
     for (var lv0 = 0; lv0 < lw.length; lv0++) {
       var pLv = (lw[lv0]||0) / lsum; if (!(pLv > 0)) continue;
       var tryLv = lv0, cats = [], guard;
@@ -8633,23 +8666,23 @@ routeInfoText = function () {
           if (!(cw[i] > 0)) continue;
           if (CAT_BY[cat0][tryLv] && CAT_BY[cat0][tryLv].length) cats.push([cat0, cw[i]]);
         }
-        if (!cats.length) { tryLv--; if (tryLv < 0) break; }
+        if (!cats.length) { if (tryLv > floorLv) tryLv--; else break; }
       }
-      var fin = tryLv < 0 ? 0 : tryLv;
+      var fin = tryLv < floorLv ? floorLv : tryLv;
       if (!cats.length) cats = [[CATS[0], 1]];
       var csum2 = 0; for (i=0;i<cats.length;i++) csum2 += cats[i][1];
       for (i=0;i<cats.length;i++) {
         var cat = cats[i][0], pc = cats[i][1]/csum2, base = pLv * (1 - carrierShare) * pc;
         if (cat === 'supply' && abp > 0 && abW > 0) {
-          for (j=0;j<AMMO_BOX_LVW.length;j++) {
+          for (j=0;j<abWs.length;j++) {
             var abLvl = CARDS[AMMO_BOX_BY_LV[j]] ? (CARDS[AMMO_BOX_BY_LV[j]].lvl||0) : 0;
-            add(abLvl, base * abp * AMMO_BOX_LVW[j] / abW);
+            add(abLvl, base * abp * abWs[j] / abW);
           }
           add(fin, base * (1 - abp));
         } else add(fin, base);
       }
     }
-    return { lv: out, carrier: carrierShare };
+    return { lv: out, carrier: carrierShare, floor: floorLv };
   }
   function v431OddsParts(pool){
     var r = v431RealOdds(pool); if(!r) return [];
