@@ -14439,6 +14439,57 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
     g.restore();
   }
 
+  /* v5.3x · 桌面常驻舞台：canvas 常驻在 .vf-duel 里，待机用同一 frame() 画站立呼吸帧，
+     出招时同一块画布播 steps；手机与 reduced-motion 不建舞台。 */
+  const desktop=matchMedia('(min-width:801px)');
+  let arenaCv=null,arenaOn=false,arenaRaf=0,arenaLast=0;
+  function arenaReady(){return desktop.matches}
+  function paintStill(){
+    if(!arenaCv||!CB||!arenaCv.isConnected)return;
+    try{syncCanvas(arenaCv);const q=arenaStep();if(q)frame(arenaCv,q,0,0)}catch(e){}
+  }
+  function arenaStep(){
+    const c=CB;if(!c)return null;
+    return {b:{c,w:weaponInfo(),key:c.key,heroMax:maxHp(),foeMax:c.max,name:c.name,moon:c.moon},
+      who:'you',kind:'idle',ms:1000,h:st.hp,f:c.hp,h0:st.hp,f0:c.hp,tone:ivory,title:'',desc:''};
+  }
+  function syncCanvas(cv){
+    const host=cv&&cv.parentElement;if(!host)return;
+    const r=host.getBoundingClientRect();if(r.width<2||r.height<2)return;
+    const s=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*s),h=Math.round(r.height*s);
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  }
+  function arenaLoop(now){
+    arenaRaf=0;
+    if(!arenaOn)return;
+    if(!CB||!arenaCv||!arenaCv.isConnected){arenaOn=false;return}
+    arenaRaf=requestAnimationFrame(arenaLoop);
+    if(document.hidden||running)return;
+    if(now-arenaLast<32)return;arenaLast=now;
+    try{const q=arenaStep();if(q){syncCanvas(arenaCv);frame(arenaCv,q,0,now/1000)}}catch(e){}
+  }
+  function detachArena(){
+    arenaOn=false;
+    if(arenaRaf){cancelAnimationFrame(arenaRaf);arenaRaf=0}
+    if(arenaCv&&arenaCv.parentElement)arenaCv.remove();
+  }
+  function mountArena(){
+    const duel=document.querySelector('#overlay .ex-duel .vf-duel');
+    if(!duel||!CB||!arenaReady()){detachArena();return}
+    if(!arenaCv){
+      arenaCv=node('canvas','');arenaCv.id='v53-arena';arenaCv.setAttribute('aria-hidden','true');
+      if(!arenaCv.getContext('2d')){arenaCv=null;return}
+    }
+    if(arenaCv.parentElement!==duel||duel.firstElementChild!==arenaCv)duel.prepend(arenaCv);
+    if(!duel.querySelector('.ash-shards')){const sh=node('div','ash-shards');sh.setAttribute('aria-hidden','true');duel.append(sh)}
+    if(reduced.matches){
+      if(arenaRaf){cancelAnimationFrame(arenaRaf);arenaRaf=0}
+      arenaOn=true;arenaLast=0;requestAnimationFrame(paintStill);
+      return;
+    }
+    if(arenaOn&&arenaRaf)return;
+    arenaOn=true;arenaLast=0;arenaRaf=requestAnimationFrame(arenaLoop);
+  }
   function rewards(){
     const end=document.querySelector('#overlay .ex-end');
     if(!end)return;
@@ -14475,8 +14526,12 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
   function finish(){
     const run=running;if(!run)return;running=null;window.__v53Run=null;
     cancelAnimationFrame(run.raf);clearTimeout(run.guard);
-    run.element.remove();document.body.classList.remove('ash-busy');
-    document.querySelectorAll('#overlay .ex-duel.v53-playing').forEach(p=>p.classList.remove('v53-playing'));
+    if(run.element&&run.element.parentElement)run.element.remove();
+    document.querySelectorAll('#overlay .ex-duel.v53-playing').forEach(p=>{
+      p.classList.remove('v53-playing');
+      const sh=p.querySelector('.ash-shards');if(sh)sh.replaceChildren();
+      const du=p.querySelector('.vf-duel');if(du)delete du.dataset.sky;
+    });
     rewards();
     if(run.keyboard){
       const action=run.focus;
@@ -14484,30 +14539,32 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
       if(next)next.focus({preventScroll:true});
     }
   }
-  /* v5.3: 原地演出。舞台插在战斗面板内，直接驱动对峙条上的同一组血条，不再全屏换界面。 */
+  /* v5.3: 原地演出。桌面端在常驻舞台（#v53-arena）上播 steps，说明条与进度条浮在舞台下沿；
+     手机与 reduced-motion 不播动画，直接结算（rewards）。 */
   function play(steps,keyboard,focus){
     document.querySelectorAll('#overlay .ex-pop,#overlay .ex-slash').forEach(x=>x.remove());
     report(steps);
-    if(reduced.matches){rewards();return}
+    if(reduced.matches||!desktop.matches){rewards();return}
     const panel=document.querySelector('#overlay .ex-duel'),duel=panel&&panel.querySelector('.vf-duel');
     if(!duel){rewards();return}
-    const wrap=node('div','v53-inline');
-    const stage=node('div','v53-stage');
-    stage.innerHTML='<canvas aria-hidden="true"></canvas><div class="ash-shards"></div>';
+    if(!arenaCv||arenaCv.parentElement!==duel)mountArena();
+    const canvas=arenaCv;
+    if(!canvas||canvas.parentElement!==duel){rewards();return}
+    const stage=node('div','v53-overlay');
     const cap=node('div','v53-cap');
     cap.innerHTML='<em></em><b></b><p></p><button type="button" aria-label="跳过本次演出">跳过<span>　Esc</span></button>';
     const rail=node('div','v53-rail');
-    wrap.append(stage,cap,rail);duel.after(wrap);panel.classList.add('v53-playing');
-    const $=s=>wrap.querySelector(s);
-    const canvas=$('canvas'),pins=steps.map(()=>node('i',''));rail.append(...pins);
-    if(!canvas.getContext('2d')){wrap.remove();panel.classList.remove('v53-playing');rewards();return}
+    const pins=steps.map(()=>node('i',''));rail.append(...pins);
+    stage.append(cap,rail);duel.append(stage);panel.classList.add('v53-playing');
+    const $=s=>stage.querySelector(s);
+    if(!canvas.getContext('2d')){stage.remove();panel.classList.remove('v53-playing');rewards();return}
     const heroNum=panel.querySelector('#hero .vf-num'),foeNum=panel.querySelector('#foe .vf-num');
     const heroBar=panel.querySelector('#hero .vf-id > .bar i'),foeBar=panel.querySelector('#foe .vf-id > .bar i');
     const fragments=Array.from(document.querySelectorAll('#overlay .v439-armor-fx'));
-    const run=running={element:wrap,keyboard,focus};window.__v53Run=run;
+    const shards=duel.querySelector('.ash-shards');
+    const run=running={element:stage,keyboard,focus};window.__v53Run=run;
     if(keyboard)$('button').focus({preventScroll:true});
-    const scale=Math.min(devicePixelRatio||1,2);
-    canvas.width=Math.round(stage.clientWidth*scale);canvas.height=Math.round(stage.clientHeight*scale);
+    syncCanvas(canvas);
     const total=steps.reduce((n,s)=>n+s.ms,0),factor=total>1100?Math.max(.45,1100/total):1;
     let last=-1,lastHit=false;
     const ts=performance.now();
@@ -14522,23 +14579,23 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
         const changed=i!==last;
         if(changed){
           last=i;
-          wrap.dataset.beat=q.kind;wrap.dataset.side=q.who;
+          duel.dataset.beat=q.kind;duel.dataset.side=q.who;
           cap.querySelector('em').textContent=q.who==='you'?'我方':'敌方';
-          wrap.style.setProperty('--team',q.who==='you'?jade:rust);
+          stage.style.setProperty('--team',q.who==='you'?jade:rust);
           cap.querySelector('b').textContent=q.title;
-          stage.dataset.sky=b.moon||b.key==='boss'?'red':b.key.startsWith('v43')||b.key==='abyss'?'evil':'';
+          duel.dataset.sky=b.moon||b.key==='boss'?'red':b.key.startsWith('v43')||b.key==='abyss'?'evil':'';
           pins.forEach((p,j)=>p.className=j<i?'done':j===i?'now':'');
         }
         if(changed||landed!==lastHit){
           lastHit=landed;
-          wrap.dataset.hit=landed?'1':'0';
+          duel.dataset.hit=landed?'1':'0';
           const nums=landed?[q.h,q.f]:[q.h0,q.f0],maxes=[b.heroMax,b.foeMax];
           [heroNum,foeNum].forEach((el,j)=>{if(el)el.textContent=nums[j]+'/'+maxes[j]});
           [heroBar,foeBar].forEach((el,j)=>{if(el)el.style.width=100*clamp(nums[j]/maxes[j])+'%'});
           const source=q.who==='foe'?b.name:b.cmd==='atk'&&b.w.cid?b.w.name:human;
           cap.querySelector('p').textContent=landed?q.desc:source+'　·　'+(q.who==='foe'&&b.cmd==='start'?'抢先出手':'行动中');
-          if(landed&&q.armor&&fragments.length){
-            const el=fragments.shift();$('.ash-shards').append(el);
+          if(landed&&q.armor&&fragments.length&&shards){
+            const el=fragments.shift();shards.append(el);
           }
         }
         pins[i].style.setProperty('--progress',(v*100).toFixed(2)+'%');
@@ -14563,7 +14620,8 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
       e.preventDefault();e.stopImmediatePropagation();document.querySelector('[data-act=c-swap-close]').click();
     }
   },true);
-  reduced.addEventListener?.('change',()=>{if(reduced.matches)finish()});
+  reduced.addEventListener?.('change',()=>{if(reduced.matches)finish();try{mountArena()}catch(err){}});
+  desktop.addEventListener?.('change',()=>{try{mountArena()}catch(err){}});
   const runOriginal=operate;
   operate=function(e){
     if(running)return;
@@ -14600,6 +14658,7 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
         }
       });
     }
+    try{mountArena()}catch(err){}
     return r;
   };
 })();
@@ -14870,7 +14929,7 @@ if(typeof document!=='undefined')boot();
 })();
 </script>
 <style id="v53-combat">
-/* v5.3 · 敌我对称对峙条 + 原地内联演出 */
+/* v5.3 · 敌我对称对峙条 + 桌面常驻舞台（待机与出招共用一块画布） */
 #overlay .ex-duel .vf-duel{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;
  border:1px solid #c99d54;background:linear-gradient(90deg,#123b3d 0%,#0c262a 48%,#391d18 52%,#2a1714 100%);
  box-shadow:inset 0 0 0 2px #06141788}
@@ -14883,39 +14942,61 @@ if(typeof document!=='undefined')boot();
 #overlay .ex-duel #foe .vf-num{margin-right:auto}
 #overlay .ex-duel #foe .vf-intent{margin-right:calc(var(--face-w) + 14px)}
 #overlay .ex-duel .vf-duel .ex-vs{display:grid}
-.v53-inline{max-width:680px;margin:10px auto 0}
-.v53-stage{position:relative;height:clamp(140px,18vw,185px);overflow:hidden;isolation:isolate;
- border:1px solid #b18d5b;background:linear-gradient(180deg,#28191866,transparent 25%,#fbcc821f 62%,#09161afb 99%),var(--vista-waste,linear-gradient(#5d6868,#dd954f 65%,#0a2127)) center 57%/cover}
-.v53-stage:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0510128c,transparent 33% 67%,#0a0b108c),radial-gradient(ellipse at center,#ffdda247,transparent 65%)}
-.v53-stage[data-sky=red]:before{background:linear-gradient(#70092488,#e445121f 64%,#280c09b0)}
-.v53-stage[data-sky=evil]:before{background:linear-gradient(#28103cab,#7cc36e20 64%,#09383580)}
-.v53-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.v53-stage .ash-shards{position:absolute;top:32%;left:70%;width:24%;height:48%;transform:translateX(-50%)}
-.v53-stage .v439-armor-fx .v439-armor-txt{display:none}
-.v53-cap{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#091b21;border:1px solid #b18d5b;border-top:0;color:#f0d9a9;font:13px var(--font)}
+#overlay .ex-duel .vf-duel .ash-shards{position:absolute;top:30%;left:68.5%;width:24%;height:48%;transform:translateX(-50%);z-index:1;pointer-events:none}
+#overlay .ex-duel .vf-duel .ash-shards .v439-armor-txt{display:none}
+@media (min-width:801px){
+ #overlay .ex-duel .vf-duel{height:252px;overflow:hidden;align-items:start;
+  background:
+   linear-gradient(90deg,#04121ae6 0%,#04121a66 22%,#04121a00 40%,#04121a00 60%,#120c0ccc 76%,#140c0be6 100%),
+   linear-gradient(180deg,#28191866,transparent 25%,#fbcc821f 62%,#09161afb 99%),
+   var(--vista-waste,linear-gradient(#5d6868,#dd954f 65%,#0a2127)) center 57%/cover;
+  border:1px solid #c99d54;box-shadow:inset 0 0 0 2px #06141788}
+ #overlay .ex-duel .vf-duel:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,#0510128c,transparent 33% 67%,#0a0b108c),radial-gradient(ellipse at center,#ffdda247,transparent 65%)}
+ #overlay .ex-duel .vf-duel[data-sky=red]:before{background:linear-gradient(#70092488,#e445121f 64%,#280c09b0)}
+ #overlay .ex-duel .vf-duel[data-sky=evil]:before{background:linear-gradient(#28103cab,#7cc36e20 64%,#09383580)}
+ #overlay .ex-duel .vf-duel canvas#v53-arena{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+ #overlay .ex-duel .vf-duel .vf-card{position:relative;z-index:2;background:none!important;border:0!important;box-shadow:none!important;
+  padding:12px 14px!important;max-width:296px;--face-w:84px;text-shadow:0 1px 2px #000,0 0 10px #0009}
+ #overlay .ex-duel .vf-duel #hero{justify-self:start;border-right:0}
+ #overlay .ex-duel .vf-duel #foe{justify-self:end;align-items:flex-end;text-align:right}
+ #overlay .ex-duel .vf-duel #hero .vf-face,#overlay .ex-duel .vf-duel #foe .vf-face{width:84px}
+ #overlay .ex-duel .vf-duel #hero .vf-status{background:#04141c8c;border:1px solid #c99d5440!important;border-radius:3px;padding:5px 8px!important;margin-top:6px!important;font-size:12px;line-height:1.5;color:#e9dcc0}
+ #overlay .ex-duel .vf-duel #foe .vf-intent{border-left:0!important;border-right:3px solid #d99856;background:#1b0d0980!important;margin:6px 0 0 0!important;padding:5px 8px!important;border-radius:3px;text-align:left}
+ #overlay .ex-duel .vf-duel #foe .vf-intent small{display:block}
+ #overlay .ex-duel .vf-duel .vf-nm b{font-size:19px}
+ #overlay .ex-duel .vf-duel .vf-num{font-size:17px}
+ #overlay .ex-duel .vf-duel .vf-line{font-size:12px}
+}
+@media (min-width:801px) and (max-width:1050px){
+ #overlay .ex-duel .vf-duel .vf-card{max-width:224px;--face-w:68px;padding:10px 10px!important}
+ #overlay .ex-duel .vf-duel #hero .vf-face,#overlay .ex-duel .vf-duel #foe .vf-face{width:68px}
+}
+/* 演出中：说明条 + 进度条浮在舞台下沿，不占布局高度 */
+.v53-overlay{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 6px 5px;pointer-events:none}
+.v53-cap{pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:min(680px,100%);padding:5px 12px;background:#071a1fe6;border:1px solid #b18d5b;border-radius:20px;color:#f0d9a9;font:13px var(--font);box-shadow:0 4px 14px #000a}
 .v53-cap b{font:700 15px var(--font);color:#ffdfa0;white-space:nowrap}
 .v53-cap p{margin:0;flex:1;min-width:0;color:#d8dcd2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.v53-cap em{font-style:normal;font-size:12px;color:var(--team,#92d9cc);border:1px solid currentColor;padding:2px 6px;white-space:nowrap}
-.v53-cap button{flex:none;border:1px solid #95774a;background:#0d2124;color:#e8d5b2;padding:4px 10px;font:12px var(--font);cursor:pointer}
+.v53-cap em{font-style:normal;font-size:12px;color:var(--team,#92d9cc);border:1px solid currentColor;padding:1px 6px;white-space:nowrap}
+.v53-cap button{flex:none;border:1px solid #95774a;background:#0d2124;color:#e8d5b2;padding:3px 10px;font:12px var(--font);cursor:pointer;border-radius:12px}
 .v53-cap button:hover,.v53-cap button:focus-visible{background:#574528;outline:1px solid #e8ca84}
-.v53-rail{display:flex;gap:3px;padding:4px 2px 0}
+.v53-rail{display:flex;gap:3px;width:100%;padding:0 2px}
 .v53-rail i{flex:1;height:2px;background:#54625c}
 .v53-rail .done{background:#c6a26a}
 .v53-rail .now{background:linear-gradient(90deg,#ffdc8d var(--progress),#6c654d var(--progress))}
 .ex-duel.v53-playing .vf-tile,.ex-duel.v53-playing .vf-c{pointer-events:none;opacity:.72}
 @media(max-width:800px){
- #overlay .ex-duel .vf-duel{grid-template-columns:1fr;background:#0a1e22}
+ #overlay .ex-duel .vf-duel{grid-template-columns:1fr;gap:0;background:#0a1e22}
  #overlay .ex-duel .vf-duel .vf-card{--face-w:72px}
  #overlay .ex-duel #hero{border-right:0;border-bottom:1px solid #c99d5455;background:linear-gradient(120deg,#123b3d,#0c262a)}
  #overlay .ex-duel #foe{background:linear-gradient(120deg,#391d18,#2a1714)}
  #overlay .ex-duel .vf-duel .ex-vs{display:none}
  #overlay .ex-duel #foe .vf-intent{margin-right:calc(var(--face-w) + 12px)}
+ #overlay .ex-duel .vf-duel canvas#v53-arena,#overlay .ex-duel .vf-duel .ash-shards{display:none}
 }
-@media(max-width:540px){
- .v53-cap b{font-size:13px}.v53-cap em{display:none}
- .v53-stage{height:120px}
+@media(prefers-reduced-motion:reduce){
+ #overlay .ex-duel .v439-armor-fx{display:none!important}
 }
-@media(prefers-reduced-motion:reduce){.v53-inline{display:none}}
 </style>
 <script>
 (function v53Guard(){
@@ -14925,7 +15006,7 @@ if(typeof document!=='undefined')boot();
   const run=window.__v53Run;
   if(run&&run.element&&!run.element.isConnected){
    const p=document.querySelector('#overlay .ex-duel'),d=p&&p.querySelector('.vf-duel');
-   if(d){d.after(run.element);p.classList.add('v53-playing')}
+   if(d){d.append(run.element);p.classList.add('v53-playing')}
   }
   return out;
  };
