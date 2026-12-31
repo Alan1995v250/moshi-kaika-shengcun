@@ -11850,6 +11850,30 @@ aside .rod{display:none}
 .ex-pack [data-grade="6"] .front{background:radial-gradient(ellipse at 50% 12%,#9e3c25,transparent 75%),#280f12}
 .ex-pack [data-grade="5"] .front{background:radial-gradient(ellipse at 50% 12%,#794378,transparent 75%),#211634}
 .ex-pack [data-grade="5"] .ex-rim{background:conic-gradient(#ffde77,#f894c8,#a9b3ff,#7be9db,#ffde77)}
+/* 彩（lvl5）炫彩：--foil/--peak 在色谱上流转（边框/文字/光晕/射线/计数一起变色），卡面叠一层流动虹彩 */
+@property --foil{syntax:'<color>';inherits:true;initial-value:#ffacde}
+@property --peak{syntax:'<color>';inherits:true;initial-value:#ffacde}
+@keyframes foilShift{
+ 0%{--foil:#ff9dd8;--peak:#ff9dd8}
+ 13%{--foil:#ffa48f;--peak:#ffa48f}
+ 26%{--foil:#ffd76e;--peak:#ffd76e}
+ 40%{--foil:#8ef0b0;--peak:#8ef0b0}
+ 54%{--foil:#74dcff;--peak:#74dcff}
+ 68%{--foil:#96b1ff;--peak:#96b1ff}
+ 82%{--foil:#d39cff;--peak:#d39cff}
+ 100%{--foil:#ff9dd8;--peak:#ff9dd8}
+}
+.foil-5{animation:foilShift 3.6s linear infinite}
+.ex-pack [data-grade="5"] .front{isolation:isolate}
+.ex-pack [data-grade="5"] .front:before{
+ content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+ background:
+  linear-gradient(115deg,#ff9dd873 0%,#ffd76e4d 14%,#8ef0b059 28%,#74dcff66 42%,#96b1ff59 56%,#d39cff66 70%,#ff9dd84d 84%,#ffd76e4d 100%),
+  radial-gradient(ellipse at 50% 12%,#b98cff3d,transparent 72%);
+ background-size:260% 100%,100% 100%;
+ animation:foilSheen 4.2s linear infinite;opacity:.9;
+}
+@keyframes foilSheen{0%{background-position:0 0,0 0}100%{background-position:-260% 0,0 0}}
 .ex-one .front{min-height:345px;justify-content:center;padding:22px 18px;gap:12px}
 .ex-one .front small:first-child{font-size:15px;letter-spacing:4px}
 .ex-one .front small:last-child{font-size:14px;line-height:1.65}
@@ -12149,6 +12173,7 @@ aside .rod{display:none}
       const name=front.querySelector('b').cloneNode(true);
       const txt=front.querySelector('small:last-child').cloneNode(true);
       info.style.setProperty('--foil',foil[CARDS[list[i].cid].lvl]);
+      info.classList.toggle('foil-5',CARDS[list[i].cid].lvl===5);
       info.replaceChildren(name,txt);
     }
     cards.forEach((card,i)=>{
@@ -12157,6 +12182,7 @@ aside .rod{display:none}
       if(lvl>CARDS[list[best].cid].lvl)best=i;
       card.dataset.grade=lvl;
       card.style.setProperty('--foil',foil[lvl]||foil[0]);
+      card.classList.toggle('foil-5',lvl===5);
       card.style.setProperty('--beat',(multi?i*70:0)+'ms');
       const back=card.querySelector('.back'), front=card.querySelector('.front');
       back.textContent='';
@@ -12189,12 +12215,14 @@ aside .rod{display:none}
     const top=CARDS[list[best].cid].lvl;
     panel.style.setProperty('--peak',foil[top]);
     if(top>=4)panel.classList.add('ex-high');
+    const peakEl=panel.querySelector('.title');if(peakEl)peakEl.classList.toggle('foil-5',top===5);
     if(multi){
       const summary=el('div','ex-counts');
       summary.setAttribute('role','status');
       for(let k=6;k>=0;k--)if(grade[k]){
         const count=el('span','',LV_NAME[k]+' × '+grade[k]);
-        count.style.color=foil[k]; summary.append(count);
+        if(k===5){count.style.color='var(--foil)';count.classList.add('foil-5');}else count.style.color=foil[k];
+        summary.append(count);
       }
       head.after(summary);
       batch.after(info);
