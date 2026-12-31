@@ -223,7 +223,7 @@ body.world-mutated .chart{box-shadow:inset 0 0 34px #3c14584d,0 0 0 2px #7c4bb2a
 <div id="legend"></div></div>
 <div id="deck"><div id="position"></div><div id="acts"></div><div id="hint"></div></div>
 </div><aside><div class="rod"></div><div id="side"></div><div class="rod"></div></aside></section>
-</main><div id="overlay" class="ov hidden"></div><div id="tip" role="tooltip"></div><div id="toast" role="status"></div><script src="numbers.js"></script><script src="items.js"></script><script src="skills.js"></script><script src="art.js"></script><script>/* v4.3.10-DeepSeek：v4.3.1-DeepSeek（含 v4.3.10 数值与体验修正）+ 品质优先卡池（四档品质表 · 新红品质 R-08 所罗门之剑 · 传奇池） + 怪物→卡池映射（普通→常规 · 精英/悬赏→精英 · 血月夜升级 · 变异体→血月×3 / 血月夜→传奇×1） + 剧毒变异体（命中 0 · 固定 40 血 · 底牌必中按品质伤害） + 红雾全天 + 悬赏令每日随机格 + 口粮抽取率按天浮动 + 战斗回血/回体归战术用品 + 单抽/十连自动翻牌 + 弹药箱页去重 + 悬赏入口移至地图栏 + 未进化低口粮保护（仓库口粮<2 时口粮权重×3、物资类权重×2） + 血肉线裂变连击（狂化普攻每刀叠 2 层 · 连击联动削甲 · 每次减甲碎裂动画） —— 原 v4.3-DeepSeek：v4.2.3 基线 + 血雾变异怪（6 种机制）+ 每日红雾挑战点 + 第 13–14 天限时被困幸存者（15 格背包 D3）+ 每 3 天变强 + 血月第 9 天 —— 原 v4.2.3：v4.2.2 基线 + M3 物资三分类 / 物品图鉴 + M4 携行具卡池 / 15 格背包路径 / 5 格武器改 4 格 + M2 恢复道具重新分工 + M1 金枪与金弹（金枪附带金弹） + M5 幸运按色分层（每色 2 层 · 总上限 6） + M6 强化白绿回收（含强化件先确认） + M8 四属性成长（食物炼化附带生元经验） */
+</main><div id="overlay" class="ov hidden"></div><div id="tip" role="tooltip"></div><div id="toast" role="status"></div><script src="numbers.js"></script><script src="items.js"></script><script src="skills.js"></script><script src="art.js"></script><script>/* v4.3.10-DeepSeek：v4.3.1-DeepSeek（含 v4.3.10 数值与体验修正）+ 品质优先卡池（四档品质表 · 新红品质 R-08 所罗门之剑 · 传奇池） + 怪物→卡池映射（普通→常规 · 精英/悬赏→精英 · 血月夜升级 · 变异体→血月×3 / 血月夜→传奇×2） + 剧毒变异体（命中 0 · 固定 40 血 · 底牌必中按品质伤害） + 红雾全天 + 悬赏令每日随机格 + 口粮抽取率按天浮动 + 战斗回血/回体归战术用品 + 单抽/十连自动翻牌 + 弹药箱页去重 + 悬赏入口移至地图栏 + 未进化低口粮保护（仓库口粮<2 时口粮权重×3、物资类权重×2） + 血肉线裂变连击（狂化普攻每刀叠 2 层 · 连击联动削甲 · 每次减甲碎裂动画） —— 原 v4.3-DeepSeek：v4.2.3 基线 + 血雾变异怪（6 种机制）+ 每日红雾挑战点 + 第 13–14 天限时被困幸存者（15 格背包 D3）+ 每 3 天变强 + 血月第 9 天 —— 原 v4.2.3：v4.2.2 基线 + M3 物资三分类 / 物品图鉴 + M4 携行具卡池 / 15 格背包路径 / 5 格武器改 4 格 + M2 恢复道具重新分工 + M1 金枪与金弹（金枪附带金弹） + M5 幸运按色分层（每色 2 层 · 总上限 6） + M6 强化白绿回收（含强化件先确认） + M8 四属性成长（食物炼化附带生元经验） */
 /* v3.3-kimi：阶段一方向性体验升级（去泄露 + 隐晦共鸣 + 专属异象反馈）· 修改标识 kimi */
 /* v3.0（基于 v2.35 大升级 + 进化发现流程调整）：第 11–14 天灾变预兆、第 14 天天幕裂隙、第 15 天 18:00 潮汐之兽（可战 / 可逃 / 可硬撑）+ 二阶段怪物、第 16 天起无尽周期；进化入口默认隐藏：第 6 天起在 山脚（距山 2 格内）/ 工业区 / 郊野 击杀怪物有几率掉落「异象卡包」（特殊级别卡包）→ 回家开卡得「未知物品」→ 顶部出现「未知物品」按钮（一页问号 + 仅记录获得之后遇到的异常事件）→ 带未知物品回安全屋过夜，次日醒来弹窗「你的身体发生了奇异的变化」→ 按钮变「进化」，只显示对应路线与初次进化的强力能力（升级部分暂不设计）。
    v2.35（基于 v2.34_qwen 修改）：枪械大类升级 —— 枪械必定先手（敌方带「抢先」时仍先手，但本场枪械命中 −20%）；命中基础 60%（近战/弓 75%）但敏捷命中 +1.5%/点；伤害与暴击吃敏捷不吃力量；同档基础伤害明显高于近战（约 +40–70%）；枪械不磨耐久，只吃子弹；子弹分白/绿/蓝/紫/金五级，五级弹药箱数量统一固定 +6；枪械只吃不低于自身级别的子弹，自动先消耗最低级。金武投放（同日三调）：金卡战斗档权重按威胁等级递增 ×0.60 / ×0.72 / ×2.30（第1–5 / 6–10 / 11–15 天），并按池加权 reg1.15 / elite1.50 / wild1.20 / blood1.40；金卡战斗内部定向偏向武器（装备组 70/86/76/92，防具占比上限 25/15/20/10%）；合金战刃 22→24、重型狙击枪 38→36。
@@ -421,6 +421,7 @@ const CARDS = {
   'R-06':{lvl:5,name:'霸主之刃',form:'equip',sub:'weapon',wt:'melee',size:[5,2],dmg:28,sc:16,tr:{crit:{p:35,m:2.2},extra:{p:25,kind:'stun'}},trText:'彩：暴击 35% 概率 ×2.2；震晕 25% 使目标眩晕 1 回合'},
   'R-07':{lvl:5,name:'鸿运转盘',form:'relic',relic:'lucky',desc:'彩·奇物：幸运 +1（独立一层，不占绿/蓝额度）'},
   'R-08':{lvl:6,name:'所罗门之剑',form:'equip',sub:'weapon',wt:'melee',size:[5, 2],dmg:36,sc:19,inf:true,trText:'红：耐久无限',desc:'伤害 36 · 耗体 19 · 占格 5×2 · 耐久无限（永不磨损）'},
+  'R-08T':{lvl:6,name:'所罗门之剑·体验',form:'equip',sub:'weapon',wt:'melee',size:[5,2],dmg:36,sc:19,dur:1,trial:true,noDrop:true,trText:'红：体验卡 · 耐久 1（整场战斗后报废；放刀系技能不额外磨）',desc:'伤害 36 · 耗体 19 · 占格 5×2 · 耐久 1 · 体验卡（打完这一场就报废；用湮灭等刀系技能不会把它磨爆）'},
   'R-09':{lvl:6,name:'不动明王',form:'equip',sub:'armor',armor:14,size:[2, 2],trText:'红：每场战斗第一次受到的伤害归零',desc:'护甲 14 · 占格 2×2 · 每场战斗第一次受到的伤害归零'},
   'R-10':{lvl:6,name:'泣血',form:'skill',sk:'beng',cost:30,mult:6,guar:true,pay:'none',desc:'伤害 ×6 · 必中 · 自损当前生命的 20%（不致死）· 不耗武器耐久'},
   'R-11':{lvl:6,name:'不朽之心',form:'relic',relic:'immortal',desc:'红·奇物：每场战斗一次 —— 致命伤害时不会倒下，以 50% 生命留下'},
@@ -1301,6 +1302,23 @@ function startOpen10(){
   render();
 }
 
+/* v5.1：首次开启传奇卡包，若这一包/这一批最高只到金/紫（没出彩或红），补一把 1 耐久的体验红刀。
+   1 耐久 = 一整场战斗（普攻在战后结算磨 1 点），放湮灭等刀系技能不会额外磨耐久。 */
+function grantTrialRedBlade(){
+  if(!CARDS['R-08T']) return;
+  st.ware.equips = st.ware.equips || [];
+  st.ware.equips.push({cid:'R-08T', dur:1, plus:0});
+  addLog('首次开启传奇卡包没出彩/红 —— 补给一把「所罗门之剑·体验」（耐久 1 · 打完这一场报废；放刀系技能不额外磨），已放进仓库装备。', 'log-hi');
+  if(typeof toast==='function') toast('首次传奇包保底 · 所罗门之剑·体验（1 耐久）已入仓库');
+}
+function legendFirstCheck(pools, lvls){
+  if(!st || st.legendFirstDone) return;
+  var hit = false, top = -1, i;
+  for(i=0;i<pools.length;i++){ if(pools[i]==='legend'){ hit = true; if((lvls[i]||0) > top) top = lvls[i]||0; } }
+  if(!hit) return;
+  st.legendFirstDone = true;
+  if(top <= 4) grantTrialRedBlade();
+}
 function applyCard(id){
   st.stats.opened++;
   st.got = st.got || {}; if(id && CARDS[id]) st.got[id] = (st.got[id]||0) + 1;   /* v3.1：获得记录（线索检索用） */
@@ -1384,12 +1402,12 @@ function applyCard(id){
     const same = st.ware.equips.findIndex(x=>x.cid===id);
     const held=st.loadout.equip[c.sub];
     const brief = c.sub==='armor' ? `（护甲 ${c.armor}）` : `（伤害 ${c.dmg}）`;   /* v2.31：开出防具/武器一眼看到数值 */
-    if(st.route!=='jixie' && held && held.cid===id){held.plus=Math.min(5,(held.plus||0)+1); held.dur=10; addLog(`${c.name}${brief} 已强化至 +${held.plus}，耐久全满`);return;}
+    if(st.route!=='jixie' && held && held.cid===id){held.plus=Math.min(5,(held.plus||0)+1); held.dur=(c.dur||10); addLog(`${c.name}${brief} 已强化至 +${held.plus}，耐久全满`);return;}
     if(st.route!=='jixie' && same>=0){
-      st.ware.equips[same].plus = Math.min(5,(st.ware.equips[same].plus||0)+1);st.ware.equips[same].dur=10;
+      st.ware.equips[same].plus = Math.min(5,(st.ware.equips[same].plus||0)+1);st.ware.equips[same].dur=(c.dur||10);
       addLog(`获得 ${tag} ${c.name}${brief} —— 同名重复，仓库里那件强化 +${st.ware.equips[same].plus}`, 'log-hi');
     } else {
-      st.ware.equips.push({cid:id, dur:10, plus:0});
+      st.ware.equips.push({cid:id, dur:(c.dur||10), plus:0});
       addLog(`获得 ${tag} ${c.name}${brief} —— 进仓库（整备 → 装备）`, 'log-hi');
     }
     return;
@@ -3509,9 +3527,11 @@ function cUseSkill(id){
     cAfter(); return;
   }
   if(pay==='dur') CB.weaponUsed = true;
+  /* v5.1 枪械平衡：枪不磨耐久，放刀系招式（劈/斩/突刺）只按 50% 基础攻击结算；近战武器不受影响 */
+  const gunMelee = (pay==='dur' && weaponInfo().gun) ? 0.5 : 1;
   const km = (typeof skillDmgMult422 === 'function') ? skillDmgMult422(id) : skMult(id);   /* v4.2.2 A：熟练伤害上限 5 级，并与修仙技能增伤同一加算区 */
   if(sk.mult === undefined) sk.mult = 1;   /* 保险：所有技能都带倍率 */
-  const m = sk.mult * km;   /* v4.2.2 A：km 已含 熟练（上限5级）+ 修仙技能增伤 + 崩拳武学熟练（同一加算区，不再连乘） */
+  const m = sk.mult * km * gunMelee;   /* v4.2.2 A：km 已含 熟练（上限5级）+ 修仙技能增伤 + 崩拳武学熟练（同一加算区，不再连乘） */
   const hits = sk.hits || 1;
   cLog(`${sk.name}！`);
   for(let i=0;i<hits;i++){
@@ -3520,7 +3540,7 @@ function cUseSkill(id){
   /* 只有武器招式（劈 / 斩 / 突刺）磨损武器耐久 1；枪械连射只扣子弹；手脚功夫不磨 */
   if(pay==='dur'){
     const eqw = st.loadout.equip.weapon;
-    if(eqw && eqw.dur>0 && !CB.weaponWearPaid && !CARDS[eqw.cid].inf){
+    if(eqw && eqw.dur>0 && !CB.weaponWearPaid && !CARDS[eqw.cid].inf && !isGunCard(CARDS[eqw.cid]) && !CARDS[eqw.cid].trial){
       eqw.dur = Math.max(0, eqw.dur-1);
       CB.weaponWearPaid = true;
       cLog(`${sk.name}：武器耐久 −1（${CARDS[eqw.cid].name} 剩 ${eqw.dur}/10）${eqw.dur<=0?' —— 坏了！':''}`);
@@ -3649,7 +3669,7 @@ const $=x=>document.getElementById(x);
 const slotName={weapon:'武器',armor:'护甲',rig:'胸挂',pack:'背包'};
 const colors=['#c7c0ac','#76bf85','#75bbf4','#d1a0ff','#ffcb50','#f0959f','#e23b30'];
 /* v5-icon-ledger · 仅按运行时对象身份定位图标，卡表不写入额外字段 */
-const v5CardKey=Object.freeze({"W-01": "machete", "W-02": "dirk", "G-11": "tang-dao", "G-12": "bayonet", "B-10": "cleaver", "P-01": "sabre", "Y-01": "alloy", "R-06": "overlord", "R-08": "solomon", "Y-16": "shade", "W-12": "baseball", "W-13": "prybar", "W-18": "baton", "W-05": "cosh", "G-01": "fire-axe", "B-11": "riot-axe", "P-22": "war-axe", "W-17": "recurve", "G-03": "crossbow", "B-14": "compound", "W-03": "old-pistol", "G-15": "revolver", "B-01": "service-pistol", "W-16": "single-shot", "G-02": "pump-shotgun", "G-13": "double-barrel", "G-16": "submachine", "B-12": "assault-rifle", "B-13": "sniper", "P-02": "heavy-shotgun", "P-03": "marksman", "Y-02": "anti-materiel", "W-04": "quilt", "G-04": "stab-vest", "G-18": "tac-vest", "B-02": "plate", "B-15": "flak-jacket", "P-04": "assault-armor", "Y-03": "exosuit", "R-09": "acala", "T1": "rig-1", "D1": "pack-1", "T2": "rig-2", "D2": "pack-2", "T3": "rig-3", "D3": "pack-3", "S-W4": "ammo-0", "S-G4": "ammo-1", "S-B3": "ammo-2", "P-12": "ammo-3", "Y-15": "ammo-4", "S-G1": "medkit-0", "S-B2": "medkit-1", "P-11": "medkit-2", "Y-11": "medkit-3", "W-22": "plaster", "W-07": "tourniquet", "S-W3": "gauze", "B-22": "injector-0", "S-G5": "injector-1", "S-B4": "injector-2", "P-06": "injector-3", "P-13": "injector-4", "Y-05": "injector-5", "G-22": "hemostat", "S-G2": "tonic", "S-G6": "aerosol", "S-G7": "infusion", "S-B1": "antibiotic", "S-B5": "stimulant", "S-G8": "powder", "S-G3": "energy", "S-W1": "ration-tin", "S-G9": "ration", "S-B6": "ration-deluxe", "Y-10": "field-meal", "G-05": "smoke-can", "G-21": "tear-gas", "B-03": "flash", "B-20": "frag", "B-21": "thermite", "P-05": "high-explosive", "P-07": "stun", "Y-04": "thermobaric", "Y-06": "flare", "G-20": "taser", "W-23": "molotov", "W-21": "caltrops", "W-20": "barricade", "W-06": "blind", "M-01": "alloy-unit", "JX-1": "salvage", "XJ-1": "thunderstone", "XJ-2": "scripture", "XJ-3": "sun-jade", "PACK": "deck", "SPACK": "omen", "UNK-X": "sealed-1", "UNK-Y": "sealed-2", "UNK-J": "sealed-3", "W-33": "lockpick", "G-33": "smith", "B-33": "decoder", "G-34": "keycard", "P-19": "electric-pick", "Y-14": "master-kit", "L-W1": "cigarettes", "L-W2": "coffee", "L-W3": "tea", "L-W4": "mints", "L-W5": "chocolate", "L-W6": "broth", "L-G1": "antique-book", "L-G3": "go-record", "L-G4": "essays", "L-B2": "fitness", "Y-17": "memoirs", "L-B1": "headset", "L-G2": "vinyl-0", "P-14": "vinyl-1", "Y-12": "vinyl-2", "P-15": "whisky", "W-08": "power-0", "G-30": "power-1", "B-07": "power-2", "P-16": "power-3", "W-09": "agility-0", "G-31": "agility-1", "B-30": "agility-2", "P-18": "agility-3", "W-31": "spirit-0", "G-32": "spirit-1", "B-32": "spirit-2", "P-21": "spirit-3", "G-08": "health-1", "B-31": "health-2", "P-17": "health-3", "W-30": "endurance-0", "B-06": "xingyi", "Y-13": "martial", "G-40": "coin", "B-40": "rabbit-foot", "R-01": "fate-die", "R-02": "hunters-eye", "R-04": "mountain", "R-05": "reactor", "R-07": "wheel", "R-11": "eternal-heart", "W-26": "skill-cleave-w-26", "W-27": "skill-rapid-w-27", "W-28": "skill-lunge-w-28", "W-29": "skill-sidestep-w-29", "W-34": "skill-smoke-w-34", "G-06": "skill-cleave-g-06", "G-07": "skill-sidestep-g-07", "G-23": "skill-cleave-g-23", "G-24": "skill-rapid-g-24", "G-25": "skill-lunge-g-25", "G-35": "skill-roar-g-35", "G-36": "skill-follow-g-36", "B-04": "skill-rapid-b-04", "B-05": "skill-lunge-b-05", "B-24": "skill-cleave-b-24", "B-25": "skill-rapid-b-25", "B-26": "skill-lunge-b-26", "B-27": "skill-sidestep-b-27", "B-34": "skill-guard-b-34", "X-01": "skill-beng-x-01", "P-08": "skill-cleave-p-08", "P-09": "skill-rapid-p-09", "P-10": "skill-lunge-p-10", "P-20": "skill-guard-p-20", "Y-07": "skill-cleave-y-07", "Y-08": "skill-rapid-y-08", "Y-09": "skill-lunge-y-09", "R-03": "skill-cleave-r-03", "R-10": "skill-beng-r-10"});
+const v5CardKey=Object.freeze({"W-01": "machete", "W-02": "dirk", "G-11": "tang-dao", "G-12": "bayonet", "B-10": "cleaver", "P-01": "sabre", "Y-01": "alloy", "R-06": "overlord", "R-08": "solomon", "R-08T": "solomon", "Y-16": "shade", "W-12": "baseball", "W-13": "prybar", "W-18": "baton", "W-05": "cosh", "G-01": "fire-axe", "B-11": "riot-axe", "P-22": "war-axe", "W-17": "recurve", "G-03": "crossbow", "B-14": "compound", "W-03": "old-pistol", "G-15": "revolver", "B-01": "service-pistol", "W-16": "single-shot", "G-02": "pump-shotgun", "G-13": "double-barrel", "G-16": "submachine", "B-12": "assault-rifle", "B-13": "sniper", "P-02": "heavy-shotgun", "P-03": "marksman", "Y-02": "anti-materiel", "W-04": "quilt", "G-04": "stab-vest", "G-18": "tac-vest", "B-02": "plate", "B-15": "flak-jacket", "P-04": "assault-armor", "Y-03": "exosuit", "R-09": "acala", "T1": "rig-1", "D1": "pack-1", "T2": "rig-2", "D2": "pack-2", "T3": "rig-3", "D3": "pack-3", "S-W4": "ammo-0", "S-G4": "ammo-1", "S-B3": "ammo-2", "P-12": "ammo-3", "Y-15": "ammo-4", "S-G1": "medkit-0", "S-B2": "medkit-1", "P-11": "medkit-2", "Y-11": "medkit-3", "W-22": "plaster", "W-07": "tourniquet", "S-W3": "gauze", "B-22": "injector-0", "S-G5": "injector-1", "S-B4": "injector-2", "P-06": "injector-3", "P-13": "injector-4", "Y-05": "injector-5", "G-22": "hemostat", "S-G2": "tonic", "S-G6": "aerosol", "S-G7": "infusion", "S-B1": "antibiotic", "S-B5": "stimulant", "S-G8": "powder", "S-G3": "energy", "S-W1": "ration-tin", "S-G9": "ration", "S-B6": "ration-deluxe", "Y-10": "field-meal", "G-05": "smoke-can", "G-21": "tear-gas", "B-03": "flash", "B-20": "frag", "B-21": "thermite", "P-05": "high-explosive", "P-07": "stun", "Y-04": "thermobaric", "Y-06": "flare", "G-20": "taser", "W-23": "molotov", "W-21": "caltrops", "W-20": "barricade", "W-06": "blind", "M-01": "alloy-unit", "JX-1": "salvage", "XJ-1": "thunderstone", "XJ-2": "scripture", "XJ-3": "sun-jade", "PACK": "deck", "SPACK": "omen", "UNK-X": "sealed-1", "UNK-Y": "sealed-2", "UNK-J": "sealed-3", "W-33": "lockpick", "G-33": "smith", "B-33": "decoder", "G-34": "keycard", "P-19": "electric-pick", "Y-14": "master-kit", "L-W1": "cigarettes", "L-W2": "coffee", "L-W3": "tea", "L-W4": "mints", "L-W5": "chocolate", "L-W6": "broth", "L-G1": "antique-book", "L-G3": "go-record", "L-G4": "essays", "L-B2": "fitness", "Y-17": "memoirs", "L-B1": "headset", "L-G2": "vinyl-0", "P-14": "vinyl-1", "Y-12": "vinyl-2", "P-15": "whisky", "W-08": "power-0", "G-30": "power-1", "B-07": "power-2", "P-16": "power-3", "W-09": "agility-0", "G-31": "agility-1", "B-30": "agility-2", "P-18": "agility-3", "W-31": "spirit-0", "G-32": "spirit-1", "B-32": "spirit-2", "P-21": "spirit-3", "G-08": "health-1", "B-31": "health-2", "P-17": "health-3", "W-30": "endurance-0", "B-06": "xingyi", "Y-13": "martial", "G-40": "coin", "B-40": "rabbit-foot", "R-01": "fate-die", "R-02": "hunters-eye", "R-04": "mountain", "R-05": "reactor", "R-07": "wheel", "R-11": "eternal-heart", "W-26": "skill-cleave-w-26", "W-27": "skill-rapid-w-27", "W-28": "skill-lunge-w-28", "W-29": "skill-sidestep-w-29", "W-34": "skill-smoke-w-34", "G-06": "skill-cleave-g-06", "G-07": "skill-sidestep-g-07", "G-23": "skill-cleave-g-23", "G-24": "skill-rapid-g-24", "G-25": "skill-lunge-g-25", "G-35": "skill-roar-g-35", "G-36": "skill-follow-g-36", "B-04": "skill-rapid-b-04", "B-05": "skill-lunge-b-05", "B-24": "skill-cleave-b-24", "B-25": "skill-rapid-b-25", "B-26": "skill-lunge-b-26", "B-27": "skill-sidestep-b-27", "B-34": "skill-guard-b-34", "X-01": "skill-beng-x-01", "P-08": "skill-cleave-p-08", "P-09": "skill-rapid-p-09", "P-10": "skill-lunge-p-10", "P-20": "skill-guard-p-20", "Y-07": "skill-cleave-y-07", "Y-08": "skill-rapid-y-08", "Y-09": "skill-lunge-y-09", "R-03": "skill-cleave-r-03", "R-10": "skill-beng-r-10"});
 const v5ArtCells=new Map((["machete", "dirk", "tang-dao", "bayonet", "cleaver", "sabre", "alloy", "overlord", "solomon", "shade", "baseball", "prybar", "baton", "cosh", "fire-axe", "riot-axe", "war-axe", "recurve", "crossbow", "compound", "old-pistol", "revolver", "service-pistol", "single-shot", "pump-shotgun", "double-barrel", "submachine", "assault-rifle", "sniper", "heavy-shotgun", "marksman", "anti-materiel", "quilt", "stab-vest", "tac-vest", "plate", "flak-jacket", "assault-armor", "exosuit", "acala", "rig-1", "pack-1", "rig-2", "pack-2", "rig-3", "pack-3", "ammo-0", "ammo-1", "ammo-2", "ammo-3", "ammo-4", "medkit-0", "medkit-1", "medkit-2", "medkit-3", "plaster", "tourniquet", "gauze", "injector-0", "injector-1", "injector-2", "injector-3", "injector-4", "injector-5", "hemostat", "tonic", "aerosol", "infusion", "antibiotic", "stimulant", "powder", "energy", "ration-tin", "ration", "ration-deluxe", "field-meal", "smoke-can", "tear-gas", "flash", "frag", "thermite", "high-explosive", "stun", "thermobaric", "flare", "taser", "molotov", "caltrops", "barricade", "blind", "alloy-unit", "salvage", "thunderstone", "scripture", "sun-jade", "deck", "omen", "sealed-1", "sealed-2", "sealed-3", "lockpick", "smith", "decoder", "keycard", "electric-pick", "master-kit", "cigarettes", "coffee", "tea", "mints", "chocolate", "broth", "antique-book", "go-record", "essays", "fitness", "memoirs", "headset", "vinyl-0", "vinyl-1", "vinyl-2", "whisky", "power-0", "power-1", "power-2", "power-3", "agility-0", "agility-1", "agility-2", "agility-3", "spirit-0", "spirit-1", "spirit-2", "spirit-3", "health-1", "health-2", "health-3", "endurance-0", "xingyi", "martial", "coin", "rabbit-foot", "fate-die", "hunters-eye", "mountain", "reactor", "wheel", "eternal-heart", "skill-cleave-w-26", "skill-rapid-w-27", "skill-lunge-w-28", "skill-sidestep-w-29", "skill-smoke-w-34", "skill-cleave-g-06", "skill-sidestep-g-07", "skill-cleave-g-23", "skill-rapid-g-24", "skill-lunge-g-25", "skill-roar-g-35", "skill-follow-g-36", "skill-rapid-b-04", "skill-lunge-b-05", "skill-cleave-b-24", "skill-rapid-b-25", "skill-lunge-b-26", "skill-sidestep-b-27", "skill-guard-b-34", "skill-beng-x-01", "skill-cleave-p-08", "skill-rapid-p-09", "skill-lunge-p-10", "skill-guard-p-20", "skill-cleave-y-07", "skill-rapid-y-08", "skill-lunge-y-09", "skill-cleave-r-03", "skill-beng-r-10", "rounds", "unlisted", "act-atk", "act-dfn", "act-sk2", "act-itm", "act-swap", "seal-jixie", "seal-yibian", "seal-xiuxian"]).map((k,i)=>[k,i]));
 const v5ObjectKey=new WeakMap();
 const art=(i,cls='icon',n=4)=>{
@@ -3955,8 +3975,9 @@ function fight(){
   else if(pay==='dur' && !w.cid){ bad=true; txt='没有可用的武器'; }
   else if(['sidestep','smoke','roar','follow','guard'].includes(s.sk)){ txt=skillBrief(id); bad=(s.sk==='sidestep'&&c.intent==='pounce'&&!c.stun); }
   else {
-    const plan=strikePlan((s.mult||1)*skillDmgMult422(id), s.hitB||0);
-    txt=plan.dmg+(s.hits?'×'+s.hits:'')+' 伤害 · '+(s.guar?'必中':plan.hitP+'% 命中')+(pay==='dur'?' · 耐久 −1':'')+(pay==='ammo'?' · '+s.ammo+' 弹（'+LV_NAME[w.gunLvl||0]+'起）':'');
+    const gm=(pay==='dur'&&w.gun)?0.5:1;
+    const plan=strikePlan((s.mult||1)*skillDmgMult422(id)*gm, s.hitB||0);
+    txt=plan.dmg+(s.hits?'×'+s.hits:'')+' 伤害 · '+(s.guar?'必中':plan.hitP+'% 命中')+(pay==='dur'?(w.gun?' · 枪械施展 ×50%（不磨耐久）':' · 耐久 −1'):'')+(pay==='ammo'?' · '+s.ammo+' 弹（'+LV_NAME[w.gunLvl||0]+'起）':'');
   }
   moves+=action('skill',s.name,s.cost,txt,bad,id,'sk sk'+(s.lvl||0));
  }
@@ -4002,10 +4023,10 @@ const manual=`<h3>怎么玩</h3><p class="v5-lead">白天出门搜寻未开卡�
 <h3>战斗</h3><p class="v5-lead">回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。</p><p class="v5-detail">每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。</p><p class="v5-detail">近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。</p><p class="v5-detail">敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。第 5 回合起敌人会越来越狂暴。</p>
 <h3>吃饭与睡觉</h3><p class="v5-lead">08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。</p><p class="v5-detail">没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。</p>
 <h3>变强</h3><p class="v5-lead">开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。</p><p class="v5-detail">三处地标首次搜索有额外奖励，悬赏任务可接。第 9 天后夜里可能出现血月：怪物更强，掉落也更好。触发超凡进化后，打开顶部「进化」面板查看本路线的成长与突破条件。</p>
-<h3>卡池与品质</h3><p class="v5-lead">卡池分常规、精英、血月、传奇四档，掉落由怪物与场景决定；品质只看「幸运」。</p><p class="v5-detail">普通怪掉常规，精英与悬赏掉精英，血月夜各升一档；血雾变异体平时掉血月 ×3、血月夜掉传奇 ×1。开卡可选四色卡背，单抽或十连；传奇池含红品质 4 件，详情见图鉴。</p>
-<h3>血雾变异体（第 12 天起）</h3><p class="v5-lead">第 12 天起，已探索地图每天清晨出现红雾，全天可挑战；同一天机制相同。</p><p class="v5-detail">走到红雾格点「挑战红雾」迎战，血量与攻击与同阶段悬赏怪相当；战斗中会显示机制说明与状态。</p><p class="v5-detail">· 震荡：命中后眩晕你 1 回合。</p><p class="v5-detail">· 剧毒：闪避极高，普攻与技能打不中，只有底牌道具必中；固定 40 血。</p><p class="v5-detail">· 再生：每 4 回合回满。</p><p class="v5-detail">· 防弹：枪械伤害 −50%。</p><p class="v5-detail">· 荆棘：近战反伤 30%，单次上限 12。</p><p class="v5-detail">· 五重护体：前 5 回合免疫伤害。</p><p class="v5-detail">击败掉落血月池未开卡 ×3；血月夜击败掉传奇池 ×1。</p>
+<h3>卡池与品质</h3><p class="v5-lead">卡池分常规、精英、血月、传奇四档，掉落由怪物与场景决定；品质只看「幸运」。</p><p class="v5-detail">普通怪掉常规，精英与悬赏掉精英，血月夜各升一档；血雾变异体平时掉血月 ×3、血月夜掉传奇 ×2。开卡可选四色卡背，单抽或十连；开卡选包界面会标出各池品质概率（传奇池：紫 34% · 金 28% · 彩 22% · 红 16%），选池后可见完整概率表。传奇池含红品质 4 件，详情见图鉴。</p>
+<h3>血雾变异体（第 12 天起）</h3><p class="v5-lead">第 12 天起，已探索地图每天清晨出现红雾，全天可挑战；同一天机制相同。</p><p class="v5-detail">走到红雾格点「挑战红雾」迎战，血量与攻击与同阶段悬赏怪相当；战斗中会显示机制说明与状态。</p><p class="v5-detail">· 震荡：命中后眩晕你 1 回合。</p><p class="v5-detail">· 剧毒：闪避极高，普攻与技能打不中，只有底牌道具必中；固定 40 血。</p><p class="v5-detail">· 再生：每 4 回合回满。</p><p class="v5-detail">· 防弹：枪械伤害 −50%。</p><p class="v5-detail">· 荆棘：近战反伤 30%，单次上限 12。</p><p class="v5-detail">· 五重护体：前 5 回合免疫伤害。</p><p class="v5-detail">击败掉落血月池未开卡 ×3；血月夜击败掉传奇池 ×2。</p>
 <h3>被困者（第 13–14 天）</h3><p class="v5-lead">第 13 天清晨，河对岸出现一名被畸变体围困的幸存者（地图蓝标「困 · 幸存者」）。</p><p class="v5-detail">第 13–14 天赶去击退围猎畸变体即可救出，必得 15 格「远征背包」；未救出会在第 15 天清晨消失。</p>
-<h3>第 15 天 · 世界大异变（第二阶段）</h3><p class="v5-lead">第 15 天清晨世界大异变：地图不变，各区域进入不同异变生态，出现新怪物与资源倾向。</p><p class="v5-detail">地图每日刷新 ✦ 异变富集点，可在原地「调查异变富集点」获取区域资源。开卡仍是核心，异变后开卡可能触发额外成长共鸣；前期的装备、补给、唱片等后期也有新价值。</p>`;
+<h3>第 15 天 · 世界大异变（第二阶段）</h3><p class="v5-lead">第 15 天清晨世界大异变：地图不变，四类异变生态每 2 天在工业区、行政区、郊野和城区之间轮换一次位置，出现新怪物与资源倾向。</p><p class="v5-detail">地图每日刷新 ✦ 异变富集点，可在原地「调查异变富集点」获取区域资源。开卡仍是核心，异变后开卡可能触发额外成长共鸣；前期的装备、补给、唱片等后期也有新价值。</p>`;
 function renderOverlay(){
  const ov=$('overlay'),close=btn('返回','dismiss'),n=totalUnopened(),m=modal||{};
  const show=(title,body,actions='',cls='')=>{
@@ -4185,6 +4206,7 @@ function handleClick(e){
       OPEN10 = null;
       let gotUnk = false;
       for(const it of cards){ if(CARDS[it.cid] && CARDS[it.cid].form==='unknown') gotUnk = true; applyCard(it.cid); }
+      try{ legendFirstCheck(cards.map(function(x){return x.pool;}), cards.map(function(x){return CARDS[x.cid]?(CARDS[x.cid].lvl||0):0;})); }catch(e){}
       removeEmptyPacks();
       OPEN_CHOICE = totalUnopened() > 0;
       addLog('本批卡牌已结算。', 'log-hi');
@@ -4211,6 +4233,11 @@ function handleClick(e){
       const gotUnk = CARDS[OPEN.cid] && CARDS[OPEN.cid].form==='unknown';
       const solo = !!OPEN.solo, pack = OPEN.pack, soloTotal = OPEN.soloTotal || 1;
       applyCard(OPEN.cid);
+      try{
+        const _lp=[OPEN.pool], _ll=[CARDS[OPEN.cid]?(CARDS[OPEN.cid].lvl||0):0];
+        if(pack && pack.cards) for(const _c of pack.cards){ if(_c.pool==='legend'){ _lp.push('legend'); _ll.push(CARDS[_c.cid]?(CARDS[_c.cid].lvl||0):0); } }
+        legendFirstCheck(_lp,_ll);
+      }catch(e){}
       OPEN = null;
       if(solo){   /* 仓库里单独打开的卡包：收下后接着开这一包，开完回仓库 */
         if(!gotUnk && pack.cards.length){
@@ -4565,7 +4592,7 @@ function worldMutPanelHtml() {
 function mutNewsBody() {
   return `<div class="mut-banner"><b>第 15 天 · 世界大异变</b><span>这不是你一个人的变化 —— 整个世界都变了</span></div>`
     + '<p>清晨醒来，天空不再是昨日的颜色。暗紫色的云层与青金色的裂光交错在一起，城市各处的轮廓没有变，但空气里的气味、远处传来的低吼，全都不同了。</p>'
-    + '<p><b>· 环境变化</b>：五个片区进入各自的异变生态（过载机械 / 灵能泄漏 / 血肉温床 / 都市灵潮），天空与光照持续处于异变状态。<br>'
+    + '<p><b>· 环境变化</b>：五个片区进入各自的异变生态（过载机械 / 灵能泄漏 / 血肉温床 / 都市灵潮），此后四类生态每 2 天轮换一次位置，天空与光照持续处于异变状态。<br>'
     + '<b>· 怪物变化</b>：原有怪物混入异化群体，机械猎杀者、灵魇、饕餮兽、精密构造体等新怪物出没，怪物身上出现了新的材料价值。<br>'
     + '<b>· 资源变化</b>：工业区多出机械残骸与灵石，行政区的精神与能源材料富集，郊野孕育高活性生命体，城区漂浮着灵潮补给。地图上每日刷新 <b>✦ 异变富集点</b>。<br>'
     + '<b>· 抽卡变化</b>：异变后的卡包在翻开时可能出现「异变共鸣」，额外产出成长资源；前期囤积的普通补给、唱片、装备也都有了第二种用途。</p>'
@@ -6975,6 +7002,7 @@ routeInfoText = function () {
     if (c.form === 'pack') return '未开卡满 5 张自动装包（不是单独掉落）';
     if (c.form === 'unknown') return '未知物品：特殊事件获得，不进普通卡池';
     if (c.noDrop) {
+      if (id === 'R-08T') return '首次开启传奇卡包未出彩/红时补给（体验卡 · 不进卡池）';
       if (id === 'X-01') return '由武学「形意拳」解锁（不进普通卡池）';
       return '不进普通卡池（当前无卡池出率 · 特殊奖励）';
     }
@@ -7671,7 +7699,7 @@ routeInfoText = function () {
     if (st.day === V43_NPC_FROM && !st.v43Npc && !st.v43NpcDone) v43SpawnNpc();
     if (st.day >= V43_MIST_FROM) {
       var n = v43SpawnMist();
-      if (n > 0) addLog('☁ 血雾涌动 —— 地图上新出现 ' + n + ' 处红雾（全天可前往挑战变异体：血月池 ×3；血月夜击败 → 传奇池 ×1）。', 'log-hi');
+      if (n > 0) addLog('☁ 血雾涌动 —— 地图上新出现 ' + n + ' 处红雾（全天可前往挑战变异体：血月池 ×3；血月夜击败 → 传奇池 ×2）。', 'log-hi');
     }
   }
   var _nextDay43 = nextDay;
@@ -7730,7 +7758,7 @@ routeInfoText = function () {
       var mk = st.v43Mist[mi].key, mm = V43_MUT[mk] || { name: '血雾变异体', tip: '' };
       var hint = $('hint');
       acts.insertAdjacentHTML('afterbegin', btn('挑战红雾 · ' + mm.name, 'v43-mist-fight', { cls: 'warn' }));
-      if (hint) { hint.textContent = '☁ 红雾 · ' + mm.tip + '（全天可打；血月夜击败：传奇池 ×1 · 其它时段：血月池 ×3）'; hint.className = ''; }
+      if (hint) { hint.textContent = '☁ 红雾 · ' + mm.tip + '（全天可打；血月夜击败：传奇池 ×2 · 其它时段：血月池 ×3）'; hint.className = ''; }
     }
     if (npcHere) {
       acts.insertAdjacentHTML('afterbegin', btn('营救被困者', 'v43-npc-rescue', { cls: 'warn' }));
@@ -8147,7 +8175,7 @@ routeInfoText = function () {
  *  B) 怪物 → 卡池映射（v431LootPool）
  *     普通怪 → 常规池 · 精英/悬赏 → 精英池
  *     血月夜：普通 → 精英池 · 精英 → 血月池
- *     变异体：非血月夜 → 血月池 ×3 ；血月夜 → 传奇池 ×1
+ *     变异体：非血月夜 → 血月池 ×3 ；血月夜 → 传奇池 ×2
  *  C) 剧毒变异体：命中 0（必中技能也落空）· 固定 40 血 · 底牌道具必中按品质基准伤害
  *  D) 红雾：全天可打（血月夜败 → 传奇池）
  *  E) 悬赏令：每日随机格（地图「赏」标记），走到该格才能接
@@ -8521,7 +8549,11 @@ routeInfoText = function () {
       '.v431-xwrap{position:sticky;top:0;margin-right:-26px;height:0;display:flex;justify-content:flex-end;z-index:30;pointer-events:none}' +
       '.v431-x{pointer-events:auto;transform:translateY(-22px);width:30px;height:30px;border-radius:50%;border:1px solid #836034;' +
       'background:#f6ecd8;color:#5a3a1c;font-size:14px;line-height:1;cursor:pointer;z-index:20;padding:0;font-family:inherit;box-shadow:0 1px 4px #0002}' +
-      '.v431-x:hover{background:#e9d9b9}';
+      '.v431-x:hover{background:#e9d9b9}' +
+      '.v431-back em{font-style:normal;font-weight:400;font-size:11px;opacity:.92;letter-spacing:0;line-height:1.15}' +
+      '.v431-odds-full{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:12px 0 4px;font-size:12px}' +
+      '.v431-odds-full b{font-size:12px;opacity:.72;font-weight:400}' +
+      '.v431-odds-full span{padding:2px 8px;border-radius:4px;font-weight:700}';
     if (document.head) document.head.appendChild(el);
   })();
 
@@ -8529,6 +8561,25 @@ routeInfoText = function () {
   var V431_POOL_SEL = null;
   window.v431PoolSel = function () { return V431_POOL_SEL; };
 
+  function v431FmtPct(v){ return String(Math.round(v*100)/100); }
+  function v431OddsParts(pool){
+    var w = (V431_QLW && V431_QLW[pool]) ? V431_QLW[pool] : null; if(!w) return [];
+    var sum = 0, i; for(i=0;i<w.length;i++) sum += (w[i]||0);
+    if(!(sum>0)) return [];
+    var out = []; for(i=0;i<w.length;i++) if((w[i]||0)>0) out.push([i, w[i]/sum*100]);
+    return out;
+  }
+  function v431OddsText(pool){
+    var p = v431OddsParts(pool); if(!p.length) return '';
+    return p.slice(-2).reverse().map(function(x){ return LV_NAME[x[0]] + v431FmtPct(x[1]) + '%'; }).join(' · ');
+  }
+  function v431OddsFullHtml(pool){
+    var p = v431OddsParts(pool); if(!p.length) return '';
+    return '<div class="v431-odds-full"><b>品质概率</b>' + p.map(function(x){
+      var bg = (typeof colors !== 'undefined' && colors[x[0]]) ? colors[x[0]] : '#d9d4c4';
+      return '<span style="background:' + bg + ';color:' + (x[0] >= 6 ? '#fff' : '#231f17') + '">' + LV_NAME[x[0]] + ' ' + v431FmtPct(x[1]) + '%</span>';
+    }).join('') + '</div>';
+  }
   window.v431ChooseUI = function () {
     var u = unopenedStats();
     var n = totalUnopened();
@@ -8548,6 +8599,7 @@ routeInfoText = function () {
       else {
         var h2 = '<p>已点开 <b>' + sNm + '池</b> 的卡背 —— 这个池子还有 <b>' + cnt + '</b> 张未开卡。</p>';
         h2 += '<div style="display:flex;justify-content:center;margin:16px 0"><div class="v431-back" style="width:170px;cursor:default;background:' + sBg + ';border-color:' + sBd + ';color:' + sFg + '">' + sNm + '<small>剩 ' + cnt + ' 张</small></div></div>';
+        h2 += v431OddsFullHtml(sel);
         h2 += '<p><b>翻开</b>：翻出这个池子的下一张卡。<br><b>十连</b>：一次翻开这一池最多 10 张（不足 10 张就全开）。</p>';
         h2 += '<p>翻牌后收下，装备和物资入库，能力直接生效。</p>';
         var acts = btn('翻开', 'choose-pool1', { cls: 'primary' }) + btn('十连', 'choose-pool10', { dis: cnt < 2 }) + btn('返回', 'choose-back') + btn('稍后再开', 'choose-cancel');
@@ -8561,8 +8613,10 @@ routeInfoText = function () {
       if (k === 'reg') cnt += (u.wild || 0);   /* 旧存档里的 wild 包并入常规卡背 */
       /* v4.3.3：未持有该池未开卡时隐藏卡背，避免「看得到拿不到」的焦虑 */
       if (!(cnt > 0)) continue;
+      var od = v431OddsText(k);
       h += '<button class="v431-back" data-act="choose-pool" data-arg="' + k + '"'
         + ' style="background:' + bg + ';border-color:' + bd + ';color:' + fg + '">' + nm
+        + (od ? '<em class="v431-odds">' + od + '</em>' : '')
         + '<small>剩 ' + cnt + ' 张</small></button>';
     }
     if (u.site) h += '<button class="v431-back" data-act="choose-pool" data-arg="site" style="background:linear-gradient(135deg,#2c6e6a,#123331);border-color:#7fd8d0">异象<small>剩 ' + u.site + ' 张</small></button>';
@@ -9361,9 +9415,10 @@ routeInfoText = function () {
       } else if (pay === 'dur' && !w.cid) { bad = true; txt = '没有可用的武器'; }
       else if (['sidestep', 'smoke', 'roar', 'follow', 'guard'].includes(s.sk)) { txt = skillBrief(id); bad = (s.sk === 'sidestep' && c.intent === 'pounce' && !c.stun); }
       else {
-        const plan = strikePlan((s.mult || 1) * skillDmgMult422(id), s.hitB || 0);
+        const gm = (pay === 'dur' && w.gun) ? 0.5 : 1;
+        const plan = strikePlan((s.mult || 1) * skillDmgMult422(id) * gm, s.hitB || 0);
         txt = plan.dmg + (s.hits ? '×' + s.hits : '') + ' 伤害 · ' + (s.guar ? '必中' : plan.hitP + '% 命中')
-          + (pay === 'dur' ? ' · 耐久 −1' : '') + (pay === 'ammo' ? ' · ' + s.ammo + ' 弹（' + LV_NAME[w.gunLvl || 0] + '起）' : '');
+          + (pay === 'dur' ? (w.gun ? ' · 枪械施展 ×50%（不磨耐久）' : ' · 耐久 −1') : '') + (pay === 'ammo' ? ' · ' + s.ammo + ' 弹（' + LV_NAME[w.gunLvl || 0] + '起）' : '');
       }
       const dis = bad || s.cost > st.sta;
       row1 += '<button class="vf-c skillskill" data-act="c-skill" data-arg="' + id + '"' + (dis ? ' disabled' : '') + ' style="--rar:' + colors[s.lvl || 0] + '">'
@@ -10328,12 +10383,12 @@ routeInfoText = function () {
   window.v433Manual = function () {
     return [
       '<h3>怎么活下来</h3><p>白天出门搜集物资、开卡变强，天黑前回安全屋过夜。移动、搜索、开锁、战斗都会推进时间；饥饿、感染和体力都会影响战斗力。死亡后进入虚弱，第二天清晨恢复。</p>',
-      '<h3>探索与卡包</h3><p>搜到的卡先装进卡包，回安全屋「开卡」才会生效。开卡界面只显示你当前真正拥有的卡包：<b>常规 / 精英 / 血月 / 传奇</b>四色卡背，选池后可单抽或十连；十连会直接摊开当前池最多 10 张。</p><p>普通怪掉常规卡包；精英怪与悬赏掉精英卡包；血月夜普通怪升为精英、精英升为血月；血雾变异体平时掉血月×3，血月夜掉传奇×1。胸挂和背包只会在尚未拥有时从卡池出现，获得后即移出卡池。</p>',
+      '<h3>探索与卡包</h3><p>搜到的卡先装进卡包，回安全屋「开卡」才会生效。开卡界面只显示你当前真正拥有的卡包：<b>常规 / 精英 / 血月 / 传奇</b>四色卡背，选池后可单抽或十连；十连会直接摊开当前池最多 10 张；卡背上标出该池最高的两档品质概率，点开池子可看完整概率表。</p><p>普通怪掉常规卡包；精英怪与悬赏掉精英卡包；血月夜普通怪升为精英、精英升为血月；血雾变异体平时掉血月×3，血月夜掉传奇×2。胸挂和背包只会在尚未拥有时从卡池出现，获得后即移出卡池。</p>',
       '<h3>物品与仓库</h3><p>仓库物品点一下即可看效果。弹药箱只在「弹药箱」页签与使用界面出现，不再混进消耗品；白色子弹盒 +6、绿色 +8、蓝色 +8、紫色 +10、金色 +12。血包和体力药剂随时可用（战斗外也能用）。技能书学习后若遗忘，书不会退回。</p>',
       '<h3>战斗</h3><p>战斗按回合进行：普攻耗体力，防守减伤，闪避每场 2 次、耗体力 6（闪开后可反击）。待机可回复体力。敌人头顶只显示意图和风险，不再给「建议防守/闪避」。</p><p><b>破势</b>：敌人处于「蓄力」的当回合，单次出手打掉其生命上限 ≥35% 即可打断，使其眩晕 2 回合；<b>仅在蓄力回合生效</b>，普通重击回合不会触发。胖僵尸类敌人的蓄力重击与猛扑可被闪避或防守应对。</p>',
       '<h3>悬赏令</h3><p>每天刷新悬赏怪，位置离安全屋 <b>3～10 格</b>，不会刷在地标、红雾、首领或当前所在格。有悬赏的日子，地图栏「地标寻路」旁会出现「🎯 悬赏 N 步」按钮，点一下即可在小地图规划路线；地图上的「赏」字也会标出目标格。</p>',
       '<h3>门、锁与卡池</h3><p>锁着的门可以撬锁、用钥匙卡或砸门。砸门、撬锁或用钥匙卡打开后，该屋的卡池升半级：搜出来的卡约一半来自精英池、一半来自常规池。撬锁失败会损坏锁芯，只能改砸门或离开。</p>',
-      '<h3>血雾变异体（第 12 天起）</h3><p>每天清晨在已探索区域出现红雾，全天可挑战。同一天所有红雾的变异机制相同：震荡（命中后眩晕你 1 回合）、剧毒（只有底牌道具必中，固定 40 血）、再生（每 4 回合回满，血量已下调）、防弹（枪械伤害 −50%）、荆棘（近战反伤 30%，单次上限 12）、五重护体（前 5 回合免疫）。击败后掉落血月池×3，血月夜掉传奇池×1。</p>',
+      '<h3>血雾变异体（第 12 天起）</h3><p>每天清晨在已探索区域出现红雾，全天可挑战。同一天所有红雾的变异机制相同：震荡（命中后眩晕你 1 回合）、剧毒（只有底牌道具必中，固定 40 血）、再生（每 4 回合回满，血量已下调）、防弹（枪械伤害 −50%）、荆棘（近战反伤 30%，单次上限 12）、五重护体（前 5 回合免疫）。击败后掉落血月池×3，血月夜掉传奇池×2。</p>',
       '<h3>修仙 · 气点与灵气弹</h3><p>灵气弹不耗气点、命中后 +1，气点上限 3/4/5/7 且跨战斗保留；<b>每 1 点气点使灵气弹伤害 +5%</b>，受「怒吼」等增伤正常放大。第 3 阶段解锁「神识冲击」：消耗全部气点，每 1 点伤害 ×1，超过 3 / 5 点附带眩晕 1 / 2 回合。悟道叠满 8 层后本场战斗保持满层。</p>',
       '<h3>进化与幸存者</h3><p>触发超凡进化后不再需要吃饭，也不会因饥饿掉血；初次进化与路线突破都会把体力回满。幸存者每次升级可选择加成，等级过高时升级速度会放缓。</p>',
       '<h3>存档与提示</h3><p>游戏会自动存档；菜单里可查看当前状态与重新开始。把鼠标移到物品或资源上可查看详细说明。</p>'
@@ -14907,12 +14962,12 @@ if(typeof document!=='undefined')boot();
  /* 1. 生存手册：两段式（首段一句话概括，次段精炼要点）+ 版本更新 */
  const CHAPTERS=[
   ['怎么活下来','白天出门搜寻未开卡，天黑前回安全屋过夜，靠开卡与升级一天天活下去。','移动、搜索、开锁、战斗都会推进时间；08:00 和 18:00 自动用餐，22:00 前入睡可得「精神饱满」，24:00 没回家只能露宿。'],
-  ['探索与卡包','搜到的未开卡带回安全屋翻开，装备与补给才真正生效。','每 5 张装一包占 1 格；普通怪掉常规池，精英与悬赏掉精英池，血月夜各升一档，血雾变异体平时掉血月×3、血月夜掉传奇×1。开卡可选四色卡背，单抽或十连。'],
+  ['探索与卡包','搜到的未开卡带回安全屋翻开，装备与补给才真正生效。','每 5 张装一包占 1 格；普通怪掉常规池，精英与悬赏掉精英池，血月夜各升一档，血雾变异体平时掉血月×3、血月夜掉传奇×2。开卡可选四色卡背，单抽或十连。'],
   ['物品与仓库','仓库点物品即可看效果，「整备」决定穿上什么、带多少出门。','口袋 5 格 + 胸挂 + 背包就是随身容量；弹药箱要先打开才计入随身弹药，白/绿/蓝/紫/金子弹盒各 +6/+8/+8/+10/+12；回血与战术用品按场景使用。'],
   ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。','敌人在蓄力回合被单次打掉 ≥35% 生命上限会「破势」眩晕 2 回合；蓄力重击可防守或闪避，猛扑必中。枪械必先手、不磨耐久，只吃不低于自身颜色的子弹。'],
   ['悬赏与地标','地图「赏」字与地标首搜，给你额外目标和奖励。','悬赏每天刷新在离安全屋 3～10 格，避开地标、红雾、首领；「地标寻路」可标记最短路线。医院治疗 25、农贸两份口粮、学校开锁熟练 +5。'],
   ['门、锁与卡池','撬锁、钥匙卡或砸门进屋，开门方式会改变屋里的卡池。','打开后该屋卡池升半级，搜出的卡约一半来自精英池；撬锁失败会损坏锁芯，只能改砸门或离开。'],
-  ['血雾变异体（第 12 天起）','第 12 天起地图上出现红雾，全天可挑战，同一天机制相同。','震荡晕 1 回合 / 剧毒仅底牌必中且固定 40 血 / 再生每 4 回合回满 / 防弹枪伤 −50% / 荆棘近战反伤 30%（上限 12）/ 五重护体前 5 回合免疫。击败掉血月×3，血月夜掉传奇×1。'],
+  ['血雾变异体（第 12 天起）','第 12 天起地图上出现红雾，全天可挑战，同一天机制相同。','震荡晕 1 回合 / 剧毒仅底牌必中且固定 40 血 / 再生每 4 回合回满 / 防弹枪伤 −50% / 荆棘近战反伤 30%（上限 12）/ 五重护体前 5 回合免疫。击败掉血月×3，血月夜掉传奇×2。'],
   ['进化与修仙','收集线索触发超凡进化后，三条路线各自成长，且不再需要吃饭。','修仙靠灵气弹命中积气点（上限 3/4/5/7，每点灵气弹伤害 +5%），第 3 阶段解锁神识冲击；机械与血肉路线的突破条件和日常循环都在顶部「进化」面板。'],
   ['存档与版本更新','进度自动保存在本机浏览器；v5.0 重做美术与界面，v5.1 统一手册、弹窗与战斗演出。','v5.0：177 个独立图标、分章手册与可搜索图鉴、仓库整备台、Canvas 战斗分镜、三路线进化演出。v5.1：手册压缩为 9 章两段式并补入版本更新；内置弹窗统一深青金框；战斗改敌我对称对峙条与原地演出；手机端点击看详情、状态前置；数值 +/− 飘字；场景图空闲加载。换浏览器、换路径或清理站点数据会丢档。']
  ];
@@ -15038,5 +15093,231 @@ if(typeof document!=='undefined')boot();
   }
   return out;
  };
+})();
+</script>
+<script>
+/* ==================== v5.1 · 异变生态 2 天轮换（同步自 4.3.10） ====================
+   四类生态（过载机械 / 灵能泄漏 / 血肉温床 / 都市灵潮）每 2 天在
+   工业区、行政区、郊野、城区之间轮换一次；怪物池、搜索产出、
+   异变富集点与面板展示全部跟随当前生态位置。 */
+(function () {
+  'use strict';
+
+  WORLD_MUT_CFG.cycleDays = 2;
+  const ecoGroups = ['ind', 'gov', 'wild', 'city'];
+  const ecoBiomes = ['ind', 'gov', 'wild', 'city'];
+  const ecoCityZones = ['biz', 'life', 'slum'];
+  const ecoNodePrefBiome = { metal: ['ind', 'gov'], bio: ['wild'], spirit: ['city'] };
+
+  function cycleDays() { return (WORLD_MUT_CFG && WORLD_MUT_CFG.cycleDays) || 2; }
+  function cycleStartDay() { return (st && st.mutStartDay) || (WORLD_MUT_CFG && WORLD_MUT_CFG.startDay) || 15; }
+  function cycleForDay(day) {
+    const d = Math.max(cycleStartDay(), Number(day) || (st && st.day) || cycleStartDay());
+    return Math.floor((d - cycleStartDay()) / cycleDays());
+  }
+  function nextCycleDay(day) {
+    const d = Math.max(cycleStartDay(), Number(day) || (st && st.day) || cycleStartDay());
+    const n = cycleDays(), off = (d - cycleStartDay()) % n;
+    return d + (n - off);
+  }
+  function groupOf(zone) {
+    if (zone === 'ind' || zone === 'gov' || zone === 'wild') return zone;
+    if (zone === 'biz' || zone === 'life' || zone === 'slum') return 'city';
+    return null;
+  }
+  function groupLabel(group) {
+    return group === 'city' ? '商业区 / 生活区 / 贫民区' : (ZNAME[group] || group);
+  }
+  function biomeKeyForGroup(group, cycle) {
+    const gi = ecoGroups.indexOf(group);
+    if (gi < 0) return null;
+    const c = Number(cycle) || 0;
+    return ecoBiomes[((gi + c) % ecoBiomes.length + ecoBiomes.length) % ecoBiomes.length];
+  }
+  function biomeKeyForZone(zone) {
+    const g = groupOf(zone);
+    return g ? biomeKeyForGroup(g, cycleForDay(st && st.day)) : null;
+  }
+  function groupsForBiome(biome, cycle) {
+    const out = [];
+    for (let i = 0; i < ecoGroups.length; i++) if (biomeKeyForGroup(ecoGroups[i], cycle) === biome) out.push(ecoGroups[i]);
+    return out;
+  }
+  function distributionText(cycle, sep) {
+    return ecoBiomes.map(function (b) {
+      const names = groupsForBiome(b, cycle).map(function (g) { return g === 'city' ? '城区' : (ZNAME[g] || g); });
+      return (MUT_ZONES[b] && MUT_ZONES[b].name || b).replace(/生态$/, '') + '→' + (names.join('/') || '无');
+    }).join(sep || '，');
+  }
+  function poolKeyForZone(zone) {
+    const g = groupOf(zone);
+    if (!g) return 'base';
+    const b = biomeKeyForGroup(g, cycleForDay(st && st.day));
+    if (b === 'city') {
+      if (g === 'city' && ecoCityZones.indexOf(zone) >= 0) return zone;
+      return 'biz';
+    }
+    return b;
+  }
+  function preferredGroupsForNode(type, cycle) {
+    const want = ecoNodePrefBiome[type] || [], out = [];
+    for (let i = 0; i < ecoGroups.length; i++) if (want.indexOf(biomeKeyForGroup(ecoGroups[i], cycle)) >= 0) out.push(ecoGroups[i]);
+    return out;
+  }
+
+  /* ---------- 生态查询 ---------- */
+  const _mutZoneInfoEco = mutZoneInfo;
+  mutZoneInfo = function (zone) {
+    if (!st || !st.worldMutated) return _mutZoneInfoEco.apply(this, arguments);
+    const g = groupOf(zone);
+    if (!g) return _mutZoneInfoEco.apply(this, arguments);
+    return MUT_ZONES[biomeKeyForGroup(g, cycleForDay(st.day))] || MUT_ZONES.city;
+  };
+
+  /* ---------- 怪物池 ---------- */
+  const _pickMobEco = pickMob;
+  pickMob = function (zone) {
+    if (!st || !st.worldMutated) return _pickMobEco.apply(this, arguments);
+    const key = poolKeyForZone(zone);
+    let list = WORLD_MUT_CFG.poolWeights[key] || WORLD_MUT_CFG.poolWeights.base;
+    if (st.day < WORLD_MUT_CFG.abyssFromDay) list = list.filter(function (e) { return e[0] !== 'abyss'; });
+    return wpick(list.map(function (e) { return [e[0], e[1]]; }).filter(function (e) { return e[1] > 0; }));
+  };
+
+  /* ---------- 异变富集点：节点类型跟随生态搬家 ---------- */
+  genMutNodes = function () {
+    st.mutNodes = {};
+    st.mutNodeUsed = {};
+    if (!st.worldMutated) return;
+    const cycle = cycleForDay(st.day), kinds = [];
+    for (const k in WORLD) {
+      const h = WORLD[k];
+      if (['river', 'mountain', 'bridge'].includes(h.terrain)) continue;
+      if (hexDist(h.q, h.r, HOME[0], HOME[1]) < 2) continue;
+      if (!st.cells[k]) continue;
+      kinds.push({ k: k, zone: h.zone, group: groupOf(h.zone), q: h.q, r: h.r });
+    }
+    for (let i = kinds.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1)), t = kinds[i]; kinds[i] = kinds[j]; kinds[j] = t;
+    }
+    const want = [];
+    for (let i = 0; i < WORLD_MUT_CFG.nodeCount; i++) want.push(i === 0 ? 'rift' : (i % 3 === 1 ? 'metal' : (i % 3 === 2 ? 'bio' : 'spirit')));
+    const used = new Set();
+    for (let wi = 0; wi < want.length; wi++) {
+      const t = want[wi], prefGroups = preferredGroupsForNode(t, cycle);
+      const pickOne = kinds.find(function (x) { return !used.has(x.k) && prefGroups.indexOf(x.group) >= 0; })
+        || kinds.find(function (x) { return !used.has(x.k); });
+      if (!pickOne) break;
+      used.add(pickOne.k);
+      st.mutNodes[pickOne.k] = t;
+    }
+  };
+
+  /* ---------- 每日刷新：每 2 天广播一次生态轮换 ---------- */
+  mutDailyRefresh = function () {
+    if (!st || !st.worldMutated) return;
+    genMutNodes();
+    if (st.huntDaily.day !== st.day) st.huntDaily = { day: st.day, counts: {} };
+    const offset = st.day - cycleStartDay(), cycle = cycleForDay(st.day);
+    st._ecoCycleSeen = cycle;
+    if (offset === 0) return;
+    if (offset % cycleDays() === 0) {
+      addLog('🌌 异变生态轮换 —— ' + distributionText(cycle) + '（每 ' + cycleDays() + ' 天轮换一次，下次第 ' + nextCycleDay() + ' 天清晨）。', 'log-hi');
+    }
+    addLog('🌌 异变第 ' + (st.day - WORLD_MUT_CFG.startDay + 1) + ' 天：区域内的异变富集点位置发生了变化（地图 ✦ 标记）。', 'log-hi');
+  };
+
+  /* ---------- 世界异变面板：按当前周期显示生态位置 ---------- */
+  worldMutPanelHtml = function () {
+    const md = st.worldMutated ? (st.day - WORLD_MUT_CFG.startDay + 1) : 0;
+    let h = '<p><b>当前世界阶段</b>：' + (st.worldMutated ? ('世界大异变第 ' + md + ' 天（从第 ' + st.mutStartDay + ' 天开始）') : '第一阶段 · 普通人类求生（第 1–14 天）') + '</p>';
+    if (!st.worldMutated) {
+      h += '<p>第 15 天将发生全球性的世界大异变。保留原有城市结构，但各区域会进入异变生态，此后生态位置每 ' + cycleDays() + ' 天轮换一次。</p>';
+      h += '<p><small>世界异变不等于个人进化：异变对所有人同时发生，只有满足隐藏条件的人才能觉醒超凡路线。</small></p>';
+      return h;
+    }
+    const cycle = cycleForDay(st.day), next = nextCycleDay();
+    h += '<p>天空被暗紫与青金裂光笼罩，地图结构未变，但区域生态每 <b>' + cycleDays() + ' 天轮换一次位置</b>；下次轮换：<b>第 ' + next + ' 天清晨</b>。每日清晨刷新 <b>✦ 异变富集点</b>，前往当前格点击「调查异变富集点」可获得区域专属资源（也可能惊动异变生物）。</p>';
+    h += '<h3>区域异变生态（按 ' + cycleDays() + ' 天周期轮换）</h3>';
+    for (let i = 0; i < ecoBiomes.length; i++) {
+      const b = ecoBiomes[i], z = MUT_ZONES[b], names = [], gs = groupsForBiome(b, cycle);
+      for (let j = 0; j < gs.length; j++) names.push(groupLabel(gs[j]));
+      h += '<p><b style="color:' + z.color + '">◆ ' + z.name + '</b>（' + names.join('、') + '）<br><small>' + z.desc + '<br>价值来源：' + z.favor + '</small></p>';
+    }
+    h += '<h3>富集点图例与今日分布</h3>';
+    for (const t in MUT_NODE_TYPES) {
+      const n = Object.values(st.mutNodes).filter(function (x) { return x === t; }).length, nt = MUT_NODE_TYPES[t];
+      h += '<p><span style="color:' + (nt.textColor || nt.color) + ';font-weight:800">✦ ' + nt.name + '</span>（今日 ' + n + ' 处）<br><small>' + nt.desc + '</small></p>';
+    }
+    h += '<h3>新出现的异变怪物</h3>';
+    h += '<p><small>· 机械猎杀者（高敏捷切割）：掉落机械零件与能源核心<br>· 灵魇（精神尖啸，无视 50% 护甲）：掉落精神组织与灵材<br>· 饕餮兽（高生命；生命低于 50% 时每回合再生 6%）：掉落大量生命器官<br>· 精密构造体（高护甲精英）：掉落稀有源质与大量机械零件<br>· 深渊畸变体（裂隙点必出 / 第 19 天起稀有遭遇）：高威胁首领级资源</small></p>';
+    return h;
+  };
+
+  /* ---------- 首次异变时补充轮换提示 ---------- */
+  const _checkWorldMutationEco = checkWorldMutation;
+  checkWorldMutation = function () {
+    const r = _checkWorldMutationEco.apply(this, arguments);
+    if (r && st) {
+      st._ecoCycleSeen = cycleForDay(st.day);
+      addLog('🌌 异变生态每 ' + cycleDays() + ' 天轮换一次位置；首次轮换在 ' + nextCycleDay() + ' 天清晨。', 'log-hi');
+    }
+    return r;
+  };
+
+  /* ---------- 行动面板：在生态名后补上轮换倒计时 ---------- */
+  const _renderActsEco = renderActs;
+  renderActs = function () {
+    const r = _renderActsEco.apply(this, arguments);
+    try {
+      if (st && st.worldMutated) {
+        const posEl = $('position'), h = curHex();
+        if (posEl && h.zone !== 'bridge') {
+          const smalls = posEl.querySelectorAll('div.small');
+          for (let i = smalls.length - 1; i >= 0; i--) {
+            const el = smalls[i];
+            if (el.textContent.indexOf('🌌 ') >= 0) {
+              if (el.textContent.indexOf('下次轮换') < 0) el.insertAdjacentHTML('beforeend', ' · 下次轮换：第 ' + nextCycleDay() + ' 天清晨');
+              break;
+            }
+          }
+        }
+      }
+    } catch (e) { if (window.console) console.error(e); }
+    return r;
+  };
+
+  /* ---------- 兜底：复活/跨日等未走 nextDay 的场景，进入渲染时也能同步新生态 ---------- */
+  const _renderEco = render;
+  render = function () {
+    try {
+      if (st && st.worldMutated) {
+        const cycle = cycleForDay(st.day);
+        if (st._ecoCycleSeen === undefined) st._ecoCycleSeen = cycle;
+        else if (st._ecoCycleSeen !== cycle) {
+          st._ecoCycleSeen = cycle;
+          genMutNodes();
+          addLog('🌌 跨日归来，异变生态已轮换 —— ' + distributionText(cycle) + '（下次第 ' + nextCycleDay() + ' 天清晨）。', 'log-hi');
+        }
+      }
+    } catch (e) { if (window.console) console.error(e); }
+    return _renderEco.apply(this, arguments);
+  };
+
+  const ecoApi = {
+    version: 'v5.1-eco-cycle',
+    cycleDays: cycleDays,
+    cycleForDay: cycleForDay,
+    nextCycleDay: nextCycleDay,
+    groupOf: groupOf,
+    biomeKeyForGroup: biomeKeyForGroup,
+    biomeKeyForZone: biomeKeyForZone,
+    poolKeyForZone: poolKeyForZone,
+    groupsForBiome: groupsForBiome,
+    distributionText: distributionText,
+    preferredGroupsForNode: preferredGroupsForNode
+  };
+  window.v51Eco = ecoApi;
+  window.v4311Eco = ecoApi;
 })();
 </script></body></html>
