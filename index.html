@@ -3818,9 +3818,19 @@ function ensureBossTask(){
 function worldRevealed(){ return (st.day||1) > 15 || !!st.tideDue || !!st.tideFought || !!st.tideFled; }
 const contracts=[
  {name:'清剿游尸',enemy:'youshi',title:'落单游尸',hp:20,atk:5,loot:1,lv:1},
- {name:'重锤悬赏',enemy:'pangshi',title:'重锤暴徒',hp:135,atk:14,loot:3,lv:2},
- {name:'铁壁悬赏',enemy:'brute',title:'铁壁守卫',hp:260,atk:19,loot:4,lv:2}
+ {name:'重锤悬赏',enemy:'pangshi',title:'重锤暴徒',hp:260,atk:14,loot:3,lv:2},
+ {name:'铁壁悬赏',enemy:'brute',title:'铁壁守卫',hp:198,atk:19,loot:4,lv:2}
 ];
+function jobPreview(j){
+ const moon=isBloodMoon();
+ const P=(typeof PRESS40!=='undefined')?PRESS40:null;
+ let hp=Math.max(1,Math.round(j.hp*(P?(1+P.jobHpTierScale*Math.min(5,tier())):1)*(moon?1.5:1)));
+ let atk=j.atk*(P?(1+P.jobAtkPScale*(pressAtkP(st.day)-1)):1)*(moon?1.3:1)*(P?(st.route?P.evoAtkMult:(P.nonEvoAtkMult*pressNonEvoLateMult(st.day))):1);
+ atk=Math.round(atk*10)/10;
+ const E=(window.V432NUM&&V432NUM.events&&V432NUM.events.early);
+ if(E&&st.day<=E.maxDay){const T=E.job||{},arrH=T.hp||[1],arrA=T.atk||[1];const fh=st.day<arrH.length?arrH[st.day]:1,fa=st.day<arrA.length?arrA[st.day]:1;if(fh!==1&&hp>0)hp=Math.max(1,Math.round(hp*fh));if(fa!==1)atk=Math.round(atk*fa*10)/10}
+ return {hp,atk,armor:(MOBS[j.enemy].armor||0)};
+}
 function availableJob(){return contracts.findIndex((j,i)=>!st.jobs[i]&&tier()>=i&&distHome()>=(i?2:1))}
 function objective(){
  if(!st.started)return '拆开补给箱，抽取首件胸挂';
@@ -4029,8 +4039,8 @@ function renderOverlay(){
  if(m.type==='starter')return show('首日补给 · 已自动穿戴',`<div class="present">${art(icon(CARDS[st.rig]))}<h2>${CARDS[st.rig].name}</h2><p>${descOf(CARDS[st.rig])}</p></div><p>点相邻街区移动；搜集 5 张未开卡带回安全屋。</p>`,btn('开始探索','dismiss',{cls:'primary'}));
  if(m.type==='revive')return show('十字架碎裂 · 已复活','<p>你在安全屋醒来。胸挂和背包仍在，随身物资和武器留在遗物标记处。前往取回，至少可保留一件原有物品。</p>'+((typeof window.v431ReviveNote==='function')?window.v431ReviveNote():''),close+btn('标记遗物','dest',{arg:hexKey(...st.corpses.at(-1).pos)}));
  if(m.type==='job'){
- let j=contracts[m.id],moon=isBloodMoon();
- return show(j.name,'<p>'+j.title+' · 生命 '+Math.round(j.hp*(moon?1.5:1))+' · 攻击 '+Math.round(j.atk*(moon?1.3:1))+' · 护甲 '+(MOBS[j.enemy].armor||0)+'</p><p>击败后获得 '+j.loot+' 张'+(moon?'血月':'精英')+'卡（首张至少'+LV_NAME[j.lv]+'色）。</p>',close+btn('开始战斗','engage',{cls:'warn',dis:space()<j.loot}))
+ let j=contracts[m.id],moon=isBloodMoon(),pv=jobPreview(j);
+ return show(j.name,'<p>'+j.title+' · 生命 '+pv.hp+' · 攻击 '+pv.atk+' · 护甲 '+pv.armor+'</p><p>击败后获得 '+j.loot+' 张'+(moon?'血月':'精英')+'卡（首张至少'+LV_NAME[j.lv]+'色）。</p>',close+btn('开始战斗','engage',{cls:'warn',dis:space()<j.loot}))
  }
  if(m.type==='routes')return show('地标寻路','<p>选择目的地，地图将显示最短可通行路线。地标首搜有额外奖励。</p>'+Object.entries(LM).map(([k,lm])=>`<article><div><b>${lm}　${shortest(k).length} 步</b><small>${st.landmarks[lm]?'首搜奖励已领取':{医院:'治疗 25 · 绷带入库',农贸:'两份口粮入库',学校:'开锁熟练 +5 · 简易撬锁器入库'}[lm]}</small></div>${btn('标记','dest',{arg:k})}</article>`).join('')+((st.bossTask&&!st.bossTask.done)?`<article><div><b>首领 · ${ZNAME[WORLD[hexKey(st.bossTask.q,st.bossTask.r)].zone]||''}　${shortest(hexKey(st.bossTask.q,st.bossTask.r)).length} 步</b><small>讨伐目标 · 入夜 20:00 后现身</small></div>${btn('标记','dest',{arg:hexKey(st.bossTask.q,st.bossTask.r)})}</article>`:'')+st.corpses.map(c=>btn('找回遗物','dest',{arg:hexKey(...c.pos)})).join(''),close+(!atHome()?btn('安全屋','homepath'):''));
  if(m.type==='journal')return show('行动记录',st.log.map(l=>'<p><time>'+l.t+'</time>'+l.msg+'</p>').join(''),close);
