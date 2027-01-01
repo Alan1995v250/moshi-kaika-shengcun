@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><title>明日将至 · v5.4</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><title>明日将至 · v5.4.1</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -4166,7 +4166,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.4','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.4.1','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -11947,7 +11947,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<img class="brand-logo" src="logo.png" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><b>明日将至</b><small>v5.4</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b><small>v5.4.1</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12697,7 +12697,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.1"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
@@ -14321,10 +14321,12 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
     g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.lineWidth=width;g.strokeStyle=color;g.stroke();
   }
   function dot(x,y,rx,ry,col,stroke,width=1,rot=0){
+    rx=Math.max(0,Number(rx)||0);ry=Math.max(0,Number(ry)||0);
     g.beginPath();g.ellipse(x,y,rx,ry,rot,0,TAU);
     if(col){g.fillStyle=col;g.fill()}if(stroke){g.lineWidth=width;g.strokeStyle=stroke;g.stroke()}
   }
   function glow(x,y,r,col){
+    r=Math.max(0,Number(r)||0);
     g.save();const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,col.slice(0,7)+'00');
     dot(x,y,r,r,gr);g.restore();
   }
@@ -14560,7 +14562,7 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
       case 'charge':case 'roar':
         for(let i=0;i<4;i++){
           const r=8+((t*1.67+i*.25)%1)*86;
-          const c=k==='charge'?93-r:r;
+          const c=Math.max(0,k==='charge'?93-r:r);
           g.globalAlpha=p*(1-r*.009);
           dot(0,0,c,c*.78,null,col,3);
           for(let j=0;j<6;j++){const a=j*PI/3-t;dot(c*cos(a),c*.78*sin(a),4,2,ivory,null,1,a)}
@@ -14848,12 +14850,17 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
     const run=running;if(!run)return;running=null;window.__v53Run=null;
     cancelAnimationFrame(run.raf);clearTimeout(run.guard);
     if(run.element&&run.element.parentElement)run.element.remove();
+    if(run.endPanel){
+      const ov=$('overlay');
+      if(ov&&run.endPanel.parentElement!==ov)ov.replaceChildren(run.endPanel);
+    }
     document.querySelectorAll('#overlay .v53-final').forEach(x=>x.remove());
     document.querySelectorAll('#overlay .ex-duel.v53-playing').forEach(p=>{
       p.classList.remove('v53-playing');
       const sh=p.querySelector('.ash-shards');if(sh)sh.replaceChildren();
       const du=p.querySelector('.vf-duel');if(du)delete du.dataset.sky;
     });
+    try{paintStill()}catch(err){}
     rewards();
     if(run.keyboard){
       const action=run.focus;
@@ -14863,31 +14870,40 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
   }
   /* v5.3: 原地演出。桌面端在常驻舞台（#v53-arena）上播 steps，说明条与进度条浮在舞台下沿；
      手机与 reduced-motion 不播动画，直接结算（rewards）。 */
-  function play(steps,keyboard,focus){
+  function play(steps,keyboard,focus,prevPanel){
     document.querySelectorAll('#overlay .ex-pop,#overlay .ex-slash').forEach(x=>x.remove());
     report(steps);
     if(reduced.matches||!desktop.matches){rewards();return}
     let panel=document.querySelector('#overlay .ex-duel'),duel=panel&&panel.querySelector('.vf-duel');
-    let finalMode=false;
+    let finalMode=false,endP=null;
     if(!duel){
-      /* v5.2 修复：击杀 / 阵亡当回合 cWin 先渲染了结算面板，原逻辑直接 return ——
-         终幕（victory / fall）整段被跳过，敌人 / 幸存者没有任何倒下演出就消失。
-         现在把终幕步骤在结算面板顶部补播一遍，播完由 finish() 移除舞台。 */
-      const endP=document.querySelector('#overlay .panel.ex-end');
+      /* v5.4.1 修复：击杀 / 阵亡当回合 cWin 已先渲染结算面板。
+         先将结算面板原样收起，恢复刚才的战场节点并把终幕播完；finish() 再交还结算面板。
+         不再把动画叠在结算内容上，也不使用没有尺寸约束的临时画布。 */
+      endP=document.querySelector('#overlay .panel.ex-end');
       const fin=steps.filter(q=>q.kind==='victory'||q.kind==='fall');
-      if(endP&&fin.length){panel=endP;duel=node('div','vf-duel v53-final');endP.prepend(duel);finalMode=true}
+      if(endP&&fin.length&&prevPanel&&prevPanel.classList.contains('ex-duel')&&arenaCv&&arenaCv.getContext('2d')){
+        const ov=document.getElementById('overlay');
+        panel=prevPanel;duel=panel.querySelector('.vf-duel');
+        if(duel){
+          ov.replaceChildren(panel);
+          if(arenaCv.parentElement!==duel||duel.firstElementChild!==arenaCv)duel.prepend(arenaCv);
+          finalMode=true;
+        } else {rewards();return}
+      }
       else{rewards();return}
     }
     let canvas;
     if(finalMode){
-      canvas=node('canvas','');canvas.setAttribute('aria-hidden','true');
-      canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%';
-      duel.append(canvas);
+      canvas=arenaCv;
     }else{
       if(!arenaCv||arenaCv.parentElement!==duel)mountArena();
       canvas=arenaCv;
     }
-    if(!canvas||canvas.parentElement!==duel){rewards();return}
+    if(!canvas||canvas.parentElement!==duel){
+      if(finalMode&&endP&&endP.parentElement!==document.getElementById('overlay'))document.getElementById('overlay').replaceChildren(endP);
+      rewards();return
+    }
     const stage=node('div','v53-overlay');
     const cap=node('div','v53-cap');
     cap.innerHTML='<em></em><b></b><p></p><button type="button" aria-label="跳过本次演出">跳过<span>　Esc</span></button>';
@@ -14895,12 +14911,16 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
     const pins=steps.map(()=>node('i',''));rail.append(...pins);
     stage.append(cap,rail);duel.append(stage);panel.classList.add('v53-playing');
     const $=s=>stage.querySelector(s);
-    if(!canvas.getContext('2d')){stage.remove();panel.classList.remove('v53-playing');rewards();return}
+    if(!canvas.getContext('2d')){
+      stage.remove();panel.classList.remove('v53-playing');
+      if(finalMode&&endP&&endP.parentElement!==document.getElementById('overlay'))document.getElementById('overlay').replaceChildren(endP);
+      rewards();return
+    }
     const heroNum=panel.querySelector('#hero .vf-num'),foeNum=panel.querySelector('#foe .vf-num');
     const heroBar=panel.querySelector('#hero .vf-id > .bar i'),foeBar=panel.querySelector('#foe .vf-id > .bar i');
     const fragments=Array.from(document.querySelectorAll('#overlay .v439-armor-fx'));
     const shards=duel.querySelector('.ash-shards');
-    const run=running={element:stage,keyboard,focus};window.__v53Run=run;
+    const run=running={element:stage,keyboard,focus,endPanel:finalMode?endP:null};window.__v53Run=run;
     if(keyboard)$('button').focus({preventScroll:true});
     syncCanvas(canvas);
     const total=steps.reduce((n,s)=>n+s.ms,0),factor=total>1100?Math.max(.45,1100/total):1;
@@ -14968,13 +14988,14 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
     const action=el.dataset.act;
     const buckets=[];
     if(CB)buckets.push(read(CB,action.slice(2),el.dataset.arg));
+    const prevPanel=CB?document.querySelector('#overlay .ex-duel'):null;
     track=buckets;
     let result;
     try{result=runOriginal.apply(this,arguments)}finally{track=null}
     try{
       const steps=buckets.flatMap((b,i)=>{b.reinforce=i>0;return plan(b)});
       const focus=({skill:'skill',route:'skill',item:'items',zc:'items',swap:'swap',def:'def',wait:'def',dodge:'def',flee:'def'})[action.slice(2)];
-      if(steps.length)play(steps,e.detail===0,focus?'c-ui-'+focus:action);
+      if(steps.length)play(steps,e.detail===0,focus?'c-ui-'+focus:action,prevPanel);
     }catch(err){finish();console.error('战斗分镜',err)}
     return result;
   };
@@ -15580,6 +15601,18 @@ input,textarea,select{user-select:text;-webkit-user-select:text}
  #acts{position:sticky;bottom:10px;z-index:8;justify-content:center;flex-wrap:wrap;max-width:none}
  #acts .btn{box-shadow:0 5px 16px #000c,inset 0 0 0 1px #f9df9d}
  main{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+/* v5.4.1 · 桌面底栏定高：文案/按钮数量变化不再挤压地图；按钮多时在自己那一行内横向滚动 */
+@media(min-width:901px){
+ #deck{height:160px;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,58%);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(240,203,125,.42) transparent}
+ #position{align-self:center;min-width:0}
+ #acts{flex-wrap:nowrap;justify-content:flex-start;align-items:center;max-width:none;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:2px 1px 6px;scrollbar-width:thin;scrollbar-color:rgba(240,203,125,.42) transparent}
+ #acts::before{content:"";flex:1 1 0;min-width:0}
+ #acts .btn{flex:0 0 auto;white-space:nowrap;padding:9px 14px!important}
+ #hint{min-width:0}
+}
+@media(min-width:901px) and (max-width:1160px){
+ #deck{height:200px;grid-template-columns:minmax(0,1fr) minmax(0,58%)}
 }
 </style>
 <script>
