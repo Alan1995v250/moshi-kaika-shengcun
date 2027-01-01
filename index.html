@@ -257,7 +257,7 @@ const CARDS = {
   'W-23':{lvl:0,name:'燃烧瓶',form:'zc',zc:'dmg',dmg:12,desc:'立刻造成 12 点伤害（不占回合）'},
   /* ---- 白 · 技能 ---- */
   'W-26':{lvl:0,name:'快劈',form:'skill',cost:15,sk:'cleave',mult:1.5,desc:'伤害 ×1.5 · 武器耐久 −1'},
-  'W-27':{lvl:0,name:'二连射',form:'skill',cost:15,sk:'rapid',mult:0.55,hits:2,ammo:2,desc:'耗 2 弹（不耗枪耐久）· 两枪各 ×0.55'},
+  'W-27':{lvl:0,name:'二连射',form:'skill',cost:15,sk:'rapid',mult:0.8,hits:2,ammo:2,desc:'耗 2 弹（不耗枪耐久）· 两枪各 ×0.8'},
   'W-28':{lvl:0,name:'铁头撞',form:'skill',cost:15,sk:'lunge',mult:1.35,hitB:5,pay:'none',desc:'伤害 ×1.35 · 命中 +5%（手脚功夫）'},
   'W-29':{lvl:0,name:'翻滚',form:'skill',cost:10,sk:'sidestep',dodge:45,counter:1.3,desc:'本回合额外闪避 +45%；闪开则下一击 ×1.3（身法 · 闪避总上限 95%）'},
   'W-34':{lvl:0,name:'烟幕',form:'skill',cost:15,sk:'smoke',turns:2,pct:35,desc:'2 回合闪避 +35%（本回合后手：施放后敌人先动；闪开则下一次攻击 ×1.25）'},
@@ -281,10 +281,11 @@ const CARDS = {
   'G-06':{lvl:1,name:'重劈',form:'skill',cost:25,sk:'cleave',mult:1.8,desc:'伤害 ×1.8 · 武器耐久 −1'},
   'G-07':{lvl:1,name:'侧闪',form:'skill',cost:15,sk:'sidestep',dodge:55,counter:1.4,desc:'本回合额外闪避 +55%；闪开则下一击 ×1.4（身法 · 闪避总上限 95%）'},
   'G-23':{lvl:1,name:'横扫',form:'skill',cost:20,sk:'cleave',mult:1.65,desc:'伤害 ×1.65 · 武器耐久 −1'},
-  'G-24':{lvl:1,name:'点射',form:'skill',cost:20,sk:'rapid',mult:0.65,hits:2,ammo:2,desc:'耗 2 弹（不耗枪耐久）· 两枪各 ×0.65'},
+  'G-24':{lvl:1,name:'点射',form:'skill',cost:20,sk:'rapid',mult:0.85,hits:2,ammo:2,desc:'耗 2 弹（不耗枪耐久）· 两枪各 ×0.85'},
   'G-25':{lvl:1,name:'突刺',form:'skill',cost:25,sk:'lunge',mult:1.7,hitB:10,desc:'伤害 ×1.7 · 命中 +10% · 武器耐久 −1'},
   'G-35':{lvl:1,name:'怒吼',form:'skill',cost:20,sk:'roar',turns:4,pct:30,desc:'4 次出手伤害 +30% · 暴击 +10%（施放当回合不计）'},
   'G-36':{lvl:1,name:'追击',form:'skill',cost:20,sk:'follow',turns:4,pct:50,desc:'4 次出手内每次出手命中后追加 50% 伤害（每次出手只触发首击；施放当回合不计）'},
+  'G-37':{lvl:1,name:'急救术',form:'skill',cost:20,sk:'heal',hpPct:0.2,desc:'回复 20% 最大生命 · 占一个回合'},
   /* ---- 蓝 · 装备 ---- */
   'B-01':{lvl:2,name:'制式手枪',form:'equip',sub:'weapon',wt:'pistol',size:[1,2],dmg:23,sc:14,mag:7,tr:{extra:{p:25,m:0.5,kind:'burst'}},trText:'连发：命中后 25% 补一枪 ×0.5（再耗 1 弹）'},
   'B-02':{lvl:2,name:'防弹背心',form:'equip',sub:'armor',armor:4,size:[1,1]},
@@ -300,10 +301,10 @@ const CARDS = {
   'B-21':{lvl:2,name:'铝热剂',form:'zc',zc:'dmg',dmg:24,desc:'立刻造成 24 点伤害（不占回合）'},
   'B-22':{lvl:2,name:'急救针',form:'zc',zc:'heal',heal:40,desc:'立刻回血 +40（不占回合）'},
   /* ---- 蓝 · 技能 ---- */
-  'B-04':{lvl:2,name:'连射',form:'skill',cost:25,sk:'rapid',mult:0.8,hits:2,ammo:2,desc:'耗 2 弹（不耗枪耐久）· 两枪各 ×0.8'},
+  'B-04':{lvl:2,name:'连射',form:'skill',cost:25,sk:'rapid',mult:0.95,hits:2,ammo:2,desc:'耗 2 弹（不耗枪耐久）· 两枪各 ×0.95'},
   'B-05':{lvl:2,name:'突进斩',form:'skill',cost:30,sk:'lunge',mult:1.9,hitB:10,desc:'伤害 ×1.9 · 命中 +10% · 武器耐久 −1'},
   'B-24':{lvl:2,name:'狂劈',form:'skill',cost:30,sk:'cleave',mult:2.05,desc:'伤害 ×2.05 · 武器耐久 −1'},
-  'B-25':{lvl:2,name:'双击',form:'skill',cost:30,sk:'rapid',mult:0.9,hits:2,ammo:2,desc:'耗 2 弹（不耗枪耐久）· 两枪各 ×0.9'},
+  'B-25':{lvl:2,name:'穿甲双击',form:'skill',cost:30,sk:'rapid',mult:0.9,hits:2,ammo:2,desc:'耗 2 弹（不耗枪耐久）· 两枪各 ×0.9 · 无视护甲',pierce:true},
   'B-26':{lvl:2,name:'破甲斩',form:'skill',cost:35,sk:'lunge',mult:2.05,hitB:10,desc:'伤害 ×2.05 · 命中 +10% · 武器耐久 −1'},
   'B-27':{lvl:2,name:'后跃',form:'skill',cost:20,sk:'sidestep',dodge:65,counter:1.5,desc:'本回合额外闪避 +65%；闪开则下一击 ×1.5（身法 · 闪避总上限 95%）'},
   'B-34':{lvl:2,name:'铁壁',form:'skill',cost:25,sk:'guard',turns:2,pct:40,desc:'2 回合内受到的伤害 −40%（施放当回合算 1 回合）'},
@@ -374,7 +375,7 @@ const CARDS = {
   'P-07':{lvl:3,name:'震撼弹',form:'zc',zc:'flash',desc:'眩晕 1 回合 + 清空蓄力 + 糊眼 2 回合'},
   /* ---- 紫 · 技能 ---- */
   'P-08':{lvl:3,name:'裂空斩',form:'skill',cost:35,sk:'cleave',mult:2.45,evoTag:'yibian',desc:'伤害 ×2.45 · 武器耐久 −1'},
-  'P-09':{lvl:3,name:'三连射',form:'skill',cost:35,sk:'rapid',mult:0.8,hits:3,ammo:3,desc:'耗 3 弹（不耗枪耐久）· 三枪各 ×0.8'},
+  'P-09':{lvl:3,name:'三连射',form:'skill',cost:35,sk:'rapid',mult:0.9,hits:3,ammo:3,desc:'耗 3 弹（不耗枪耐久）· 三枪各 ×0.9'},
   'P-10':{lvl:3,name:'雷霆突刺',form:'skill',cost:35,sk:'lunge',mult:2.35,hitB:15,evoTag:'yibian',desc:'伤害 ×2.35 · 命中 +15% · 武器耐久 −1'},
   'P-20':{lvl:3,name:'引气诀',form:'skill',cost:30,sk:'guard',turns:3,pct:35,evoTag:'xiuxian',desc:'3 回合内受伤 −35% · 静心调息，气息绵长'},
   /* ---- 紫 · 补给 ---- */
@@ -401,7 +402,7 @@ const CARDS = {
   'Y-06':{lvl:4,name:'强效闪光弹',form:'zc',zc:'flash',desc:'眩晕 1 回合 + 清空蓄力 + 糊眼 2 回合'},
   /* ---- 金 · 技能 ---- */
   'Y-07':{lvl:4,name:'断岳斩',form:'skill',cost:40,sk:'cleave',mult:2.85,evoTag:'yibian',desc:'伤害 ×2.85 · 武器耐久 −1'},
-  'Y-08':{lvl:4,name:'风暴连射',form:'skill',cost:40,sk:'rapid',mult:0.95,hits:3,ammo:3,desc:'耗 3 弹（不耗枪耐久）· 三枪各 ×0.95'},
+  'Y-08':{lvl:4,name:'风暴连射',form:'skill',cost:40,sk:'rapid',mult:1,hits:3,ammo:3,desc:'耗 3 弹（不耗枪耐久）· 三枪各 ×1'},
   'Y-09':{lvl:4,name:'疾影突刺',form:'skill',cost:40,sk:'lunge',mult:2.7,hitB:20,evoTag:'yibian',desc:'伤害 ×2.7 · 命中 +20% · 武器耐久 −1'},
   /* ---- 金 · 补给 ---- */
   'Y-10':{lvl:4,name:'军用特供餐',form:'supply',size:[1,1],ration:3,hype:true,staRegen:true,luck:true,buffH:12,desc:'一顿 · 兴奋 12h + 战斗回体 12h（每回合 +4 体）+ 幸运 12h（双搜多翻 1 张 · 幸运 +1）'},
@@ -774,6 +775,14 @@ function buffVal(id, kind){
   if(kind==='guard') v=Math.min(70, v);
   return v;
 }
+/* v5.2 减伤叠乘：铁壁 / 引气诀 / 护盾底牌 / 超载力场共用 guard 槽 → 按 1-(1-a)×(1-b) 叠加，合计封顶 70%；同一来源重放只刷新 */
+function guardCombine(v, key){
+  CB.guardSrcs = CB.guardSrcs || {};
+  CB.guardSrcs[key] = v;
+  let prod = 1;
+  for(const gk in CB.guardSrcs) prod *= 1 - CB.guardSrcs[gk] / 100;
+  return Math.min(70, Math.round((1 - prod) * 100));
+}
 const BUFF_NAME={smoke:'烟幕', roar:'怒吼', follow:'追击', guard:'铁壁'};
 function skillBrief(id){
   const c=CARDS[id]; if(!c) return '';
@@ -787,6 +796,7 @@ function skillBrief(id){
   if(c.sk==='roar') return `${c.turns} 次出手伤害 +${buffVal(id,'roar')}% · 暴击 +10%（施放当回合不计）`;
   if(c.sk==='follow') return `${c.turns} 次出手追击 ${buffVal(id,'follow')}%（每次出手命中后追加一击，只触发首击；施放当回合不计）`;
   if(c.sk==='guard') return `${c.turns} 回合受伤 −${buffVal(id,'guard')}%`;
+  if(c.sk==='heal') return `回复最大生命 ${Math.round((c.hpPct||0.2)*100)}%（约 ${Math.round(maxHp()*(c.hpPct||0.2))} 点）· 占一个回合`;
   return c.desc||'';
 }
 function reveal(){
@@ -1776,7 +1786,7 @@ function search(){
 }
 
 
-/* v2.31 开锁：开局 Lv.1；只靠撬锁成功 +1 熟练（10 点 = 1 级），不再有开锁经验卡；成功率靠工具堆 */
+/* v2.31 开锁：开局 Lv.1；v5.2：成功撬锁 +2 熟练、失败 +1（满 10 点升 1 级），不再有开锁经验卡；成功率靠工具堆 */
 function lockReq(door){ return door==='lock1' ? 1 : (door==='lock2' ? 2 : 3); }
 function lockLv(){ return 1 + Math.floor((st.locksmith||0)/10); }
 function toolInBag(){
@@ -1818,13 +1828,14 @@ function pickLock(){
   if(Math.random()*100 < rate){
     cell.opened = true;
     cell.halfElite = true;   /* v4.3.3：开锁后卡池升半级 */
-    st.locksmith = (st.locksmith||0) + 1;
-    addLog(`撬锁成功（成功率 ${rate}%${tb?` · 工具 +${tb}%`:''}）—— ${DOOR_NAME[cell.door]}开了（0.5h · 静悄悄）。开锁熟练 +1（Lv${lockLv()} · 熟练 ${st.locksmith}）`, 'log-hi');
+    st.locksmith = (st.locksmith||0) + 2;   /* v5.2：成功 +2 */
+    addLog(`撬锁成功（成功率 ${rate}%${tb?` · 工具 +${tb}%`:''}）—— ${DOOR_NAME[cell.door]}开了（0.5h · 静悄悄）。开锁熟练 +2（Lv${lockLv()} · 熟练 ${st.locksmith}）`, 'log-hi');
     if(tick(0.5)) return render();
     render(); return;
   }
   cell.pickBroken = true;
-  addLog(`撬锁失败（成功率 ${rate}%）—— 锁芯撬坏了，**这把锁不能再撬**；白耗 0.5h（没惊动什么）。只能砸门，或者离开放弃。`, 'log-hi');
+  st.locksmith = (st.locksmith||0) + 1;   /* v5.2：失败也 +1 熟练（吃一堑长一智） */
+  addLog(`撬锁失败（成功率 ${rate}%）—— 锁芯撬坏了，**这把锁不能再撬**；白耗 0.5h（没惊动什么）。只能砸门，或者离开放弃。开锁熟练 +1（Lv${lockLv()} · 熟练 ${st.locksmith}）。`, 'log-hi');
   if(tick(0.5)) return render();
   render();
 }
@@ -3574,9 +3585,24 @@ function cUseSkill(id){
   if(sk.sk==='smoke' || sk.sk==='roar' || sk.sk==='follow' || sk.sk==='guard'){
     CB.buffs = CB.buffs || {}; CB.buffVal = CB.buffVal || {};
     CB.buffs[sk.sk] = Math.max(CB.buffs[sk.sk] || 0, sk.turns || 2);
-    CB.buffVal[sk.sk] = buffVal(id, sk.sk);
+    if(sk.sk==='guard'){
+      /* v5.2：多个减伤技能按 1-(1-a)×(1-b) 叠乘，合计封顶 70% */
+      CB.buffVal.guard = guardCombine(buffVal(id, 'guard'), id);
+      cLog(`${sk.name}：${skillBrief(id)}${Object.keys(CB.guardSrcs).length > 1 ? `（与场上其他减伤叠乘：现在共受伤 −${CB.buffVal.guard}%）` : ''}`);
+    } else {
+      CB.buffVal[sk.sk] = buffVal(id, sk.sk);
+      cLog(`${sk.name}：${skillBrief(id)}${sk.sk==='smoke'?'（本回合后手：敌人先行动）':''}`);
+    }
     if(sk.sk==='roar' || sk.sk==='follow'){ CB.buffFresh = CB.buffFresh || {}; CB.buffFresh[sk.sk] = true; }
-    cLog(`${sk.name}：${skillBrief(id)}${sk.sk==='smoke'?'（本回合后手：敌人先行动）':''}`);
+    cAfter(); return;
+  }
+  /* v5.2 回血技能：占一个回合，按最大生命百分比回复，不磨武器 */
+  if(sk.sk==='heal'){
+    const hv = Math.max(1, Math.round(maxHp() * (sk.hpPct || 0.2)));
+    const hb = st.hp;
+    st.hp = Math.min(maxHp(), st.hp + hv);
+    CB_FLOAT = {t:'+'+(st.hp-hb), k:'heal'};
+    cLog(`${sk.name}：回复 +${st.hp-hb} 血（${Math.round((sk.hpPct||0.2)*100)}% 最大生命）`);
     cAfter(); return;
   }
   if(pay==='dur') CB.weaponUsed = true;
@@ -3937,7 +3963,7 @@ function renderActs(){
  if(!c.opened&&c.door){
   let req=lockReq(c.door),lv=lockLv(),rate=pickLockRate(c.door),tb=toolBonus();
   const lockTip=c.pickBroken?'上一次撬锁失败把锁芯撬坏了 —— 这把锁只能砸门或离开'
-    :lv<req?'开锁 Lv.'+lv+' → 需要 Lv.'+req+'｜每成功撬锁 1 次熟练 +1，满 10 点升 1 级'
+    :lv<req?'开锁 Lv.'+lv+' → 需要 Lv.'+req+'｜每成功撬锁熟练 +2、失败 +1，满 10 点升 1 级'
     :'成功率 '+rate+'%'+(tb?'（工具 +'+tb+'%）':'')+'｜失败会撬坏锁芯，只能改砸门';
   const lockLabel=c.pickBroken?'锁已损坏 · 只能砸门':lv<req?'撬锁需 Lv.'+req+'（当前 Lv.'+lv+'）':'撬锁 30 分 · '+rate+'%';
   const lockOff=c.pickBroken||lv<req;
@@ -4027,7 +4053,7 @@ function fight(){
   let bad=false, txt='';
   if(pay==='ammo' && (!w.gun || ammoUsable(w.gunLvl||0)<s.ammo)){ bad=true; txt=w.gun?('需 '+s.ammo+' 发'+LV_NAME[w.gunLvl]+'色及以上子弹（现有 '+ammoUsable(w.gunLvl||0)+'）'):('需枪械和 '+s.ammo+' 发对应子弹'); }
   else if(pay==='dur' && !w.cid){ bad=true; txt='没有可用的武器'; }
-  else if(['sidestep','smoke','roar','follow','guard'].includes(s.sk)){ txt=skillBrief(id); bad=(s.sk==='sidestep'&&c.intent==='pounce'&&!c.stun); }
+  else if(['sidestep','smoke','roar','follow','guard','heal'].includes(s.sk)){ txt=skillBrief(id); bad=(s.sk==='sidestep'&&c.intent==='pounce'&&!c.stun); }
   else {
     const gm=(pay==='dur'&&w.gun)?0.5:1;
     const plan=strikePlan((s.mult||1)*skillDmgMult422(id)*gm, s.hitB||0);
@@ -4075,7 +4101,7 @@ const MANUAL_CHAPTERS=[
  ['怎么玩','白天出门搜寻未开卡，天黑前回安全屋过夜，靠开卡与升级一天天活下去。','移动、搜索、开锁、战斗都会推进时间；08:00 和 18:00 自动用餐，22:00 前入睡可得「精神饱满」，24:00 没回家只能露宿。'],
  ['移动与搜索','点亮边的相邻格子移动，一步 30 分钟；点远处会自动规划路线。','河只能走桥，山不能通过。搜索房屋、开郊野箱或击败怪物都会得到<b>未开卡</b>，带回家在「开卡」里翻开。'],
  ['开卡与仓库','每 5 张未开卡装成一包，回家在「开卡」里翻开。','开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。开卡可选常规 / 精英 / 血月 / 传奇四色卡背，单抽或十连；卡背与池子详情显示的是<b>即时出卡率</b>（按当前幸运、已拥有携行具、当日物资权重实时计算，含携行具直出与类别回退）。'],
- ['属性与判定','属性与各系精通在「整备 → 技能」顶部查看。',['敏捷影响先手、闪避、暴击与命中。枪械必定先手（敌方抢先时仍先手，但命中 −20%），命中和伤害吃敏捷，不磨耐久，只吃不低于自身颜色的子弹。','开锁靠成功撬锁提升熟练；技能「遗忘」退回技能书（再学回来不亏），重复技能书「研习」提升熟练。']],
+ ['属性与判定','属性与各系精通在「整备 → 技能」顶部查看。',['敏捷影响先手、闪避、暴击与命中。枪械必定先手（敌方抢先时仍先手，但命中 −20%），命中和伤害吃敏捷，不磨耐久，只吃不低于自身颜色的子弹。','开锁熟练：成功撬锁 +2、失败 +1，满 10 点升 1 级；技能「遗忘」退回技能书（再学回来不亏），重复技能书「研习」提升熟练。']],
  ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。',['每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。','近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。枪械施放刀系技能（劈 / 斩 / 突刺，如「湮灭」）按 50% 基础攻击结算。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。','敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。蓄力或重击回合被单次打掉 ≥35% 生命上限会「破势」：打断并眩晕 2 回合（按削血上限生效前的原始伤害判定；被眩晕或霸体挣脱都不会恢复被打断的蓄力）。第 5 回合起敌人会越来越狂暴。','每场战斗结束后会检查主武器：损坏或没有可用子弹会弹窗提醒。']],
  ['吃饭与睡觉','08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。','没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。'],
  ['门、锁与卡池','撬锁、钥匙卡或砸门进屋，开门方式会改变屋里的卡池。','打开后该屋卡池升半级，搜出的卡约一半来自精英池、一半来自常规池；撬锁失败会损坏锁芯，只能改砸门或离开。'],
@@ -5237,7 +5263,8 @@ function cMechRoute(id) {
     CB.shield = Math.min(CB.shieldMax, b + target);
     CB.buffs = CB.buffs || {}; CB.buffVal = CB.buffVal || {};
     CB.buffs.guard = Math.max(CB.buffs.guard || 0, 2);
-    CB.buffVal.guard = Math.max(CB.buffVal.guard || 0, 40);
+    /* v5.2：与铁壁 / 引气诀 / 护盾底牌叠乘 */
+    CB.buffVal.guard = guardCombine(40, 'zc:field');
     CB_FX = 'heal'; CB_FLOAT = { t: '+' + (CB.shield - b) + '盾', k: 'heal' };
     st.mechStats.fields = (st.mechStats.fields || 0) + 1;
     cLog(`超载力场展开：护盾 +${CB.shield - b}（现 ${CB.shield}/${CB.shieldMax}），本回合起 2 次受击减伤 40%`);
@@ -8017,7 +8044,7 @@ routeInfoText = function () {
   };
 
   /* 8.8 玩家行动：眩晕期间禁止攻击 */
-  var V43_FREE_SKILLS = ['sidestep', 'smoke', 'roar', 'follow', 'guard'];
+  var V43_FREE_SKILLS = ['sidestep', 'smoke', 'roar', 'follow', 'guard', 'heal'];
   var _cAct43 = cAct;
   cAct = function (kind, arg) {
     if (CB && !CB.over && !st.dead && CB.v43PStun > 0) {
@@ -9587,7 +9614,7 @@ routeInfoText = function () {
         bad = true;
         txt = w.gun ? ('需 ' + s.ammo + ' 发' + LV_NAME[w.gunLvl] + '色及以上子弹（现有 ' + ammoUsable(w.gunLvl || 0) + '）') : ('需枪械和 ' + s.ammo + ' 发对应子弹');
       } else if (pay === 'dur' && !w.cid) { bad = true; txt = '没有可用的武器'; }
-      else if (['sidestep', 'smoke', 'roar', 'follow', 'guard'].includes(s.sk)) { txt = skillBrief(id); bad = (s.sk === 'sidestep' && c.intent === 'pounce' && !c.stun); }
+      else if (['sidestep', 'smoke', 'roar', 'follow', 'guard', 'heal'].includes(s.sk)) { txt = skillBrief(id); bad = (s.sk === 'sidestep' && c.intent === 'pounce' && !c.stun); }
       else {
         const gm = (pay === 'dur' && w.gun) ? 0.5 : 1;
         const plan = strikePlan((s.mult || 1) * skillDmgMult422(id) * gm, s.hitB || 0);
@@ -10396,8 +10423,9 @@ routeInfoText = function () {
         if (c.zc === 'guard') {
           CB.buffs = CB.buffs || {}; CB.buffVal = CB.buffVal || {};
           CB.buffs.guard = Math.max(CB.buffs.guard || 0, c.turns || 2);
-          CB.buffVal.guard = Math.max(CB.buffVal.guard || 0, c.pct || 35);
-          cLog(c.name + '：接下来的 ' + (c.turns || 2) + ' 回合内受到的伤害 −' + (c.pct || 35) + '%');
+          /* v5.2：与铁壁 / 引气诀 / 超载力场叠乘 */
+          CB.buffVal.guard = guardCombine(c.pct || 35, 'zc:' + it.cid);
+          cLog(c.name + '：接下来的 ' + (c.turns || 2) + ' 回合内受到的伤害 −' + (c.pct || 35) + '%' + (Object.keys(CB.guardSrcs).length > 1 ? '（减伤叠乘：现在共受伤 −' + CB.buffVal.guard + '%）' : ''));
         } else {
           CB.burn = Math.max(CB.burn || 0, c.turns || 2);
           CB.burnDmg = Math.max(CB.burnDmg || 0, c.burnDmg || 10);
@@ -10507,7 +10535,9 @@ routeInfoText = function () {
           for (var i = 0; i < arr.length; i++) {
             if (arr[i] && arr[i].id === 'qi') {
               var q = (typeof CB !== 'undefined' && CB) ? Math.max(0, Math.floor(CB.qi || 0)) : 0;
-              arr[i].desc += ' · 气点加成 +' + Math.round(q * V433_QI_PER_POINT * 100) + '%';
+              var wu = (typeof CB !== 'undefined' && CB) ? Math.max(0, Math.floor(CB.xiuStacks || 0)) : 0;
+              arr[i].desc += '（伤害已含气点加成 +' + Math.round(q * V433_QI_PER_POINT * 100) + '%'
+                + (wu > 0 ? ' · 已含悟道增伤 +' + (wu * Math.round(((CURVE.xiuxian.stackPct[xStage()] || 0) * 100))) + '%' : '') + '）';
               arr[i].cost = '不耗气点' + (q > 0 ? '（现有 ' + q + ' 点：每点使本弹伤害 +' + Math.round(V433_QI_PER_POINT * 100) + '%）' : '');
             }
           }
@@ -14202,6 +14232,9 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
       else if(cmd==='skill'&&sk&&['smoke','sidestep','roar','follow','guard'].includes(sk.sk)&&m.startsWith(sk.name+'：')){
         act('you',sk.sk,sk.name,m.slice(sk.name.length+1).split('（')[0],'',sk.sk==='roar'?rust:steel,620);
       }else if(cmd==='route'&&/超载力场展开|电弧护罩启动/.test(m))act('you',arg,ability[arg],m.split('：')[1],'',steel,615);
+      else if(cmd==='skill'&&sk&&sk.sk==='heal'&&m.startsWith(sk.name+'：')){
+        status(r,'heal',sk.name,jade); skillDone=true;
+      }
       else if(sk&&!skillDone&&(cmd==='item'||cmd==='zc')&&(m.startsWith(sk.name+'：')||m.startsWith('用 '+sk.name))){
         if(r.h!==hp)status(r,'heal',sk.name,jade);
         else{
