@@ -6877,6 +6877,8 @@ routeInfoText = function () {
         }
         if (c.stun > 0 && Math.random() < CFG.b.tideTenacity) {
           c.stun = 0;
+          /* v5.5：挣脱眩晕 ≠ 恢复蓄力/重击；与 apex 同规则，把已蓄的动作降回普通攻击 */
+          if (c.intent === 'charge' || c.intent === 'heavy') c.intent = 'atk';
           cLog('潮汐之兽从眩晕中挣脱！');
         }
       }
@@ -11944,8 +11946,8 @@ aside .rod{display:none}
     var unopened = atHome() ? totalUnopened() : fieldCards();
     $('top').innerHTML =
       '<div class="brand">' +
-        '<span class="brand-mark" aria-hidden="true">✥</span>' +
-        '<span class="brand-copy"><b>明日将至</b><small>废土生存 · v5.2</small></span>' +
+        '<img class="brand-logo" src="logo.png" alt="明日将至" draggable="false">' +
+        '<span class="brand-copy"><small>废土生存 · v5.2</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12748,6 +12750,16 @@ aside .rod{display:none}
 }
 @media(max-height:540px){.v5-book .v5-cover{height:84px}.v5-book .v5-wordmark{font-size:32px}.v5-cover .v5-coordinates{display:none}}
 @media(prefers-reduced-motion:reduce){#side *,#top *,.v5-book *,.v5-index *,.panel:has(>.present) .present *,#land .pulse{animation:none!important;transition:none!important}}
+/* v5.5 · 新主视觉 Logo：附件透明底图裁去透明留白后的 logo.png（520×500，1.04:1），可随容器缩放 */
+#top{padding-top:6px;padding-bottom:6px}
+#top .brand{gap:10px}
+#top .brand-logo{display:block;flex:none;height:66px;width:auto;aspect-ratio:520/500;object-fit:contain;padding:2px;border-radius:50%;background:radial-gradient(circle,rgba(246,229,186,.96) 0%,rgba(234,211,160,.8) 54%,rgba(198,157,92,.28) 76%,rgba(160,118,58,0) 82%);filter:drop-shadow(0 2px 5px rgba(0,0,0,.58));user-select:none;-webkit-user-drag:none}
+#top .brand-copy b{display:none}
+.v5-cover .v5-wordmark-logo{display:block;flex:none;height:clamp(92px,13.2dvh,132px);width:auto;max-width:70vw;object-fit:contain;object-position:left center;margin:8px 0 6px -2px;padding:4px;border-radius:50%;background:radial-gradient(circle,rgba(249,236,202,.97) 0%,rgba(237,215,164,.92) 52%,rgba(193,150,85,.6) 72%,rgba(125,86,36,.2) 82%,rgba(120,80,30,0) 86%);filter:drop-shadow(0 8px 16px rgba(0,0,0,.58));user-select:none;-webkit-user-drag:none}
+@media(max-width:900px){#top .brand-logo{height:58px}}
+@media(max-width:770px){.v5-cover .v5-wordmark-logo{height:clamp(62px,11dvh,96px);margin:5px 0 4px -1px;padding:3px}}
+@media(max-width:550px){#top .brand-logo{height:52px}}
+@media(max-height:540px){.v5-cover .v5-wordmark-logo{height:46px;margin:0;padding:1px}}
 </style>
 <script>
 /* v5-archive · 首屏、图鉴、地图身份标志。仅更新当前视图。 */
@@ -12755,11 +12767,11 @@ aside .rod{display:none}
  'use strict';
  const north='<svg aria-hidden="true" class="v5-north" viewBox="0 0 64 64" fill="none" stroke="#edcb89"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="21" stroke-dasharray="1.4 3"/><path fill="#b58648" d="M14 14L32 25L50 14L39 32L50 50L32 39L14 50L25 32Z"/><path d="M32 2L39 25L62 32L39 39L32 62L25 39L2 32L25 25Z" fill="#133435"/><path d="M32 2V32L39 25ZM62 32H32L39 39ZM32 62V32L25 39ZM2 32H32L25 25Z" fill="#f6d995"/><circle cx="32" cy="32" r="5" fill="#c05229"/></svg>';
  const topOld=renderTop;
- renderTop=function(){
+  renderTop=function(){
   const v=topOld.apply(this,arguments);
+  if(!st)return v;
   const brand=document.querySelector('#top .brand-mark');
-  if(!brand||!st)return v;
-  brand.innerHTML=north;
+  if(brand)brand.innerHTML=north;
   const root=document.querySelector('main'),button=$('top').querySelector('[data-act=evolve]');
   const r=st.unknown?.awake&&st.route,ink=({xiuxian:'#9feacb',jixie:'#96dbfa',yibian:'#ff967e'})[r];
   if(ink){
@@ -12781,7 +12793,7 @@ aside .rod{display:none}
   const head=p.querySelector('.title'),foot=p.querySelector('footer');
   if(!head||!foot)return;
   const banner=make('div','v5-cover');
-  banner.innerHTML='<span class="v5-guide-label">生存手册</span><div class="v5-wordmark">明日将至</div><div class="v5-coordinates">'+north+'废土生存 <span>v5.2</span></div>';
+  banner.innerHTML='<span class="v5-guide-label">生存手册</span><img class="v5-wordmark-logo" src="logo.png" alt="明日将至" draggable="false"><div class="v5-coordinates">'+north+'废土生存 <span>v5.2</span></div>';
   const pages=make('div','v5-pages'),nav=make('div','v5-chapters'),doc=make('div','v5-paper'),jump=make('select','v5-jump');
   doc.tabIndex=0;doc.setAttribute('role','region');doc.setAttribute('aria-label','手册正文');
   jump.setAttribute('aria-label','跳转至章节');
