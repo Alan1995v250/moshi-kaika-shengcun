@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><title>明日将至 | v5.2</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><title>明日将至</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -231,7 +231,7 @@ body.world-mutated .chart{box-shadow:inset 0 0 34px #3c14584d,0 0 0 2px #7c4bb2a
    v2.33 · DSH修改版（相对 v2.32）
    修正：击杀后重插旧面板造成的假受伤、进攻增益少 1 次出手、眩晕时浪费糊眼/震慑、
    身法三档同效且白卡倒挂、叠加闪避可超过 100%、铁壁未纳入意图伤害预览、空手仍记武器磨损。
-   详细前后数值与回归结果见同目录《末世开卡生存-v2.33_DSH修改记录.md》。 */
+   详细前后数值与回归结果见同目录《明日将至-v2.33_DSH修改记录.md》。 */
 const CARDS = {
   /* v2.31：武器压平数值阶梯（白 7–10 → 绿 10–13 → 蓝 14–18 → 紫 18–21 → 金 22–24 → 彩 28），
      用 sc（普攻耗体：轻 11–13 / 中 15 / 重 17–19）与特性区分定位；删掉 4 把白 + 3 把绿重复武器；
@@ -4113,7 +4113,7 @@ const MANUAL_CHAPTERS=[
  ['进化与修仙','收集线索触发超凡进化后，三条路线各自成长，且不再需要吃饭。','修仙靠灵气弹命中积气点（四个阶段上限依次为 3/5/7/9，跨战斗保留；每点气点使灵气弹伤害 +5%）。第 3 阶段解锁「神识冲击」：消耗全部气点，每多 1 点伤害 +70%；超过 5 点眩晕 1 回合、超过 7 点眩晕 2 回合。机械与血肉路线的突破条件和日常循环都在顶部「进化」面板。'],
  ['被困者（第 13–14 天）','第 13 天清晨，河对岸出现一名被畸变体围困的幸存者（地图蓝标「困 · 幸存者」）。','第 13–14 天赶去击退围猎畸变体即可救出，必得 15 格「远征背包」；未救出会在第 15 天清晨消失。'],
  ['第 15 天 · 世界大异变（第二阶段）','第 15 天清晨世界大异变：地图不变，四类异变生态每 2 天在工业区、行政区、郊野和城区之间轮换一次位置，出现新怪物与资源倾向。','地图每日刷新 ✦ 异变富集点，可在原地「调查异变富集点」获取区域资源。开卡仍是核心，异变后开卡可能触发额外成长共鸣；前期的装备、补给、唱片等后期也有新价值。'],
- ['存档与版本更新','进度自动保存在本机浏览器；v5.0 重做美术与界面，v5.1 统一手册、弹窗、战斗与平衡，v5.2 重新实装气点节奏并同步终阶命名。','v5.0：177 个独立图标、分章手册与可搜索图鉴、仓库整备台、Canvas 战斗分镜、三路线进化演出。v5.1：手册合并为一份并按两段式重写；内置弹窗统一深青金框；战斗改桌面常驻舞台 + 画面内悬浮信息、手机纯文字结算；手机端点击看详情、状态前置；数值 +/− 飘字；彩卡改为炫彩；枪械施放刀系技能按 50% 基础攻击结算；血月传奇包 ×2，首次开传奇包未出彩/红补一把体验红刀；选包界面显示即时出卡率；悬赏前期血量下调；场景图空闲加载。v5.2：重新实装修仙 3/5/7/9 气点节奏（每多点 +70%，>5/>7 点眩晕 1/2 回合），三路线终阶主标签改为「修仙·化神 / 机械飞升·完美机械体 / 血肉异变·顶级掠食者」，并保留破势窗口与异变生态特效修正。换浏览器、换路径或清理站点数据会丢档。']
+ ['存档','进度自动保存在本机浏览器；换浏览器、换路径或清理站点数据可能丢档。','菜单里可以「导出 / 导入存档」：导出会复制并下载当前进度 JSON，导入可粘贴或选择文件覆盖当前进度并刷新。'],
 ];
 const manual=MANUAL_CHAPTERS.map(function(ch){
  const t=ch[0], lead=ch[1], detail=ch[2];
@@ -4166,7 +4166,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.2','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -5893,7 +5893,7 @@ const ACT40 = {
 
 /* =========================================================================
  * 4.0 世界压力与生存筛选曲线模块（40_pressure.js）
- * 依据：《末世开卡生存-v3.3-kimi_死亡曲线数值调整策划案.md》v2（先生拍板口径）
+ * 依据：《明日将至-v3.3-kimi_死亡曲线数值调整策划案.md》v2（先生拍板口径）
  * 职责：
  *  1. 怪物攻击曲线 atkPressure(day)：第 4–15 天平滑爬坡，第 20–30 天陡升，第 30 天严格封顶（无尽不再增长）
  *  2. tier() 超过封顶日（默认第 30 天）后锁定第 30 天数值（HP 缩放与悬赏解锁不再无限膨胀）
@@ -11947,7 +11947,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<img class="brand-logo" src="logo.png" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><small>废土生存 · v5.2</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12697,7 +12697,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.2"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
@@ -12754,9 +12754,9 @@ aside .rod{display:none}
 #top{padding-top:6px;padding-bottom:6px}
 #top .brand{gap:10px}
 #top .brand-logo{display:block;flex:none;height:66px;width:auto;aspect-ratio:520/500;object-fit:contain;padding:2px;border-radius:50%;background:radial-gradient(circle,rgba(246,229,186,.96) 0%,rgba(234,211,160,.8) 54%,rgba(198,157,92,.28) 76%,rgba(160,118,58,0) 82%);filter:drop-shadow(0 2px 5px rgba(0,0,0,.58));user-select:none;-webkit-user-drag:none}
-#top .brand-copy b{display:none}
+#top .brand-copy b{color:#ffe3a2}
 .v5-cover .v5-wordmark-logo{display:block;flex:none;height:clamp(92px,13.2dvh,132px);width:auto;max-width:70vw;object-fit:contain;object-position:left center;margin:8px 0 6px -2px;padding:4px;border-radius:50%;background:radial-gradient(circle,rgba(249,236,202,.97) 0%,rgba(237,215,164,.92) 52%,rgba(193,150,85,.6) 72%,rgba(125,86,36,.2) 82%,rgba(120,80,30,0) 86%);filter:drop-shadow(0 8px 16px rgba(0,0,0,.58));user-select:none;-webkit-user-drag:none}
-@media(max-width:900px){#top .brand-logo{height:58px}}
+@media(max-width:900px){#top .brand-logo{height:58px}#top .brand-copy{display:none}}
 @media(max-width:770px){.v5-cover .v5-wordmark-logo{height:clamp(62px,11dvh,96px);margin:5px 0 4px -1px;padding:3px}}
 @media(max-width:550px){#top .brand-logo{height:52px}}
 @media(max-height:540px){.v5-cover .v5-wordmark-logo{height:46px;margin:0;padding:1px}}
@@ -12793,7 +12793,7 @@ aside .rod{display:none}
   const head=p.querySelector('.title'),foot=p.querySelector('footer');
   if(!head||!foot)return;
   const banner=make('div','v5-cover');
-  banner.innerHTML='<span class="v5-guide-label">生存手册</span><img class="v5-wordmark-logo" src="logo.png" alt="明日将至" draggable="false"><div class="v5-coordinates">'+north+'废土生存 <span>v5.2</span></div>';
+  banner.innerHTML='<span class="v5-guide-label">生存手册</span><img class="v5-wordmark-logo" src="logo.png" alt="明日将至" draggable="false"><div class="v5-coordinates">'+north+'明日将至</div>';
   const pages=make('div','v5-pages'),nav=make('div','v5-chapters'),doc=make('div','v5-paper'),jump=make('select','v5-jump');
   doc.tabIndex=0;doc.setAttribute('role','region');doc.setAttribute('aria-label','手册正文');
   jump.setAttribute('aria-label','跳转至章节');

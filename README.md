@@ -1,6 +1,6 @@
-# 末世开卡生存 · 围城十五日
+# 明日将至
 
-v5.2 · [在线试玩](https://alan1995v250.github.io/moshi-kaika-shengcun/)
+[在线试玩](https://alan1995v250.github.io/moshi-kaika-shengcun/)
 
 > 在线版由以下文件组成：`index.html`（核心）、`numbers.js`（数值资源）、`items.js`（物品数据）、`skills.js`（技能数据）、`art.js`（首屏美术资源）、`art5.js`（非首屏场景图，页面加载后空闲注入）、`logo.png`（顶栏与生存手册主视觉 Logo）、`icon-180.png`（iOS 桌面图标）。后续更新按改动类别只发布对应文件。
 
