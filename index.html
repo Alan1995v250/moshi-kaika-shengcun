@@ -9979,13 +9979,19 @@ routeInfoText = function () {
         /* 注意：dmgEnemy422 返回“扣血后的新生命值”，调用方再赋给 cb.hp；包装内 cb.hp 尚未变 */
         if (cb && typeof CB !== 'undefined' && cb === CB && !cb.over && before > 0) {
           var afterHp = (typeof res === 'number') ? res : cb.hp;
-          var dealt = before - afterHp;
           /* v4.3.3：破势只在敌方蓄力/重击窗口计数与触发；普通攻击回合不显示、不累积 */
           /* v5.3：重击回合（intent='heavy'）也纳入破势窗口 —— 单次伤害超阈值即可打断已蓄好的重击；
              锁血（apex 削血上限）发生在 cb.hp 赋值阶段，此处 res 是赋值前的原始扣血结果，
              因此打断判定天然先于锁血、按原始伤害计算 */
+          /* v5.4：补「原始伤害致死」这一格 —— 锁血生效时 res 会夹到 0，旧条件 afterHp>0 会把破势整段跳过。
+             锁血 floor>0 时怪不会真死，此时按传入的原始伤害 d 计数并允许触发 */
+          var lockHeld = false;
+          if (afterHp <= 0 && cb._apexMech40 && typeof PRESS40 !== 'undefined' && PRESS40.enabled && PRESS40.apexTurnLossCap > 0 && cb._turnStartHp) {
+            lockHeld = Math.round(cb._turnStartHp - (cb.max || 0) * PRESS40.apexTurnLossCap) > 0;
+          }
+          var dealt = lockHeld ? ((typeof d === 'number' && d > 0) ? d : before) : (before - afterHp);
           var charging = (cb.intent === 'charge' || cb.intent === 'heavy');
-          if (dealt > 0 && afterHp > 0 && charging) {
+          if (dealt > 0 && (afterHp > 0 || lockHeld) && charging) {
             turnBurst432.dmg += dealt;
             var BURST = CBAL.burst || {};
             var need = Math.max(1, Math.ceil((cb.max || 0) * BURST.thresholdPct));
