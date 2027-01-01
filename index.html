@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><title>明日将至 · v5.4.1</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><title>明日将至 · v5.4.2</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -4166,7 +4166,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.4.1','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.4.2','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -4500,11 +4500,14 @@ function boot(){
  tip.style.left=Math.max(5,Math.min(innerWidth-tip.offsetWidth-7,x+12))+'px';
  tip.style.top=(y+18+tip.offsetHeight>innerHeight?Math.max(6,y-tip.offsetHeight-10):y+18)+'px'
  }
- document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hint(e)});
+ /* v5.4.2 性能：悬浮提示每帧最多测量一次布局，避免鼠标快速划过时反复强制回流 */
+ let hintEv=null,hintRaf=0;
+ function hideTip(){hintEv=null;if(hintRaf){cancelAnimationFrame(hintRaf);hintRaf=0}tip.style.display='none'}
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hintEv=e;if(hintRaf)return;hintRaf=requestAnimationFrame(()=>{hintRaf=0;const ev=hintEv;hintEv=null;if(ev)hint(ev)})});
  document.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hint(e)});
- document.addEventListener('focusout',()=>tip.style.display='none');
- document.addEventListener('scroll',()=>tip.style.display='none',true);
- document.addEventListener('pointerleave',()=>tip.style.display='none');
+ document.addEventListener('focusout',hideTip);
+ document.addEventListener('scroll',hideTip,true);
+ document.addEventListener('pointerleave',hideTip);
  window.addEventListener('resize',renderMap);
 }
 /* ==================== 4.0-kimi 独立模块源码（装配自 src_40/，游戏运行不依赖外部文件） ==================== */
@@ -11946,8 +11949,8 @@ aside .rod{display:none}
     var unopened = atHome() ? totalUnopened() : fieldCards();
     $('top').innerHTML =
       '<div class="brand">' +
-        '<img class="brand-logo" src="logo.png" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><b>明日将至</b><small>v5.4.1</small></span>' +
+        '<img class="brand-logo" src="assets/logo.webp" alt="明日将至" draggable="false">' +
+        '<span class="brand-copy"><b>明日将至</b><small>v5.4.2</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12697,7 +12700,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.1"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.2"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
@@ -12793,7 +12796,7 @@ aside .rod{display:none}
   const head=p.querySelector('.title'),foot=p.querySelector('footer');
   if(!head||!foot)return;
   const banner=make('div','v5-cover');
-  banner.innerHTML='<span class="v5-guide-label">生存手册</span><img class="v5-wordmark-logo" src="logo.png" alt="明日将至" draggable="false"><div class="v5-coordinates">'+north+'明日将至</div>';
+  banner.innerHTML='<span class="v5-guide-label">生存手册</span><img class="v5-wordmark-logo" src="assets/logo.webp" alt="明日将至" draggable="false"><div class="v5-coordinates">'+north+'明日将至</div>';
   const pages=make('div','v5-pages'),nav=make('div','v5-chapters'),doc=make('div','v5-paper'),jump=make('select','v5-jump');
   doc.tabIndex=0;doc.setAttribute('role','region');doc.setAttribute('aria-label','手册正文');
   jump.setAttribute('aria-label','跳转至章节');
