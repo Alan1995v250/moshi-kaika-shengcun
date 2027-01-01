@@ -3573,6 +3573,7 @@ function cUseSkill(id){
     if(ammoUsable(needLv) < sk.ammo) return toast(`子弹不够（要 ${sk.ammo} 发${LV_NAME[needLv]}色及以上子弹，现有 ${ammoUsable(needLv)} 发）`);
   }
   if(pay==='dur' && !weaponInfo().cid) return toast('没有可用的武器 —— 这招用不了');
+  if(pay==='dur' && weaponInfo().wt==='bow') return toast('弩不能施展近战招式 —— 换近战武器，或改用增益 / 战术技能');
   if(st.sta < sk.cost) return toast(`体力不够（${sk.name} −${sk.cost}）`);
   st.sta -= sk.cost;
   if(st.route==='xiuxian') xiuOnSkillCardCast(id);   /* v3.4-kimi 修仙技能成长：额外熟练 */
@@ -4053,6 +4054,7 @@ function fight(){
   let bad=false, txt='';
   if(pay==='ammo' && (!w.gun || ammoUsable(w.gunLvl||0)<s.ammo)){ bad=true; txt=w.gun?('需 '+s.ammo+' 发'+LV_NAME[w.gunLvl]+'色及以上子弹（现有 '+ammoUsable(w.gunLvl||0)+'）'):('需枪械和 '+s.ammo+' 发对应子弹'); }
   else if(pay==='dur' && !w.cid){ bad=true; txt='没有可用的武器'; }
+  else if(pay==='dur' && w.wt==='bow'){ bad=true; txt='弩不能施展近战招式'; }
   else if(['sidestep','smoke','roar','follow','guard','heal'].includes(s.sk)){ txt=skillBrief(id); bad=(s.sk==='sidestep'&&c.intent==='pounce'&&!c.stun); }
   else {
     const gm=(pay==='dur'&&w.gun)?0.5:1;
@@ -4102,7 +4104,7 @@ const MANUAL_CHAPTERS=[
  ['移动与搜索','点亮边的相邻格子移动，一步 30 分钟；点远处会自动规划路线。','河只能走桥，山不能通过。搜索房屋、开郊野箱或击败怪物都会得到<b>未开卡</b>，带回家在「开卡」里翻开。'],
  ['开卡与仓库','每 5 张未开卡装成一包，回家在「开卡」里翻开。','开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。开卡可选常规 / 精英 / 血月 / 传奇四色卡背，单抽或十连；卡背与池子详情显示的是<b>即时出卡率</b>（按当前幸运、已拥有携行具与奇物、当日物资权重实时计算，含携行具直出与类别回退）。'],
  ['属性与判定','属性与各系精通在「整备 → 技能」顶部查看。',['敏捷影响先手、闪避、暴击与命中。枪械必定先手（敌方抢先时仍先手，但命中 −20%），命中和伤害吃敏捷，不磨耐久，只吃不低于自身颜色的子弹。','开锁熟练：成功撬锁 +2、失败 +1，满 10 点升 1 级；技能「遗忘」退回技能书（再学回来不亏），重复技能书「研习」提升熟练。']],
- ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。',['每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。','近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。枪械施放刀系技能（劈 / 斩 / 突刺，如「湮灭」）按 50% 基础攻击结算。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。','敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。蓄力或重击回合被单次打掉 ≥35% 生命上限会「破势」：打断并眩晕 2 回合（按削血上限生效前的原始伤害判定；被眩晕或霸体挣脱都不会恢复被打断的蓄力）。第 5 回合起敌人会越来越狂暴。','每场战斗结束后会检查主武器：损坏或没有可用子弹会弹窗提醒。']],
+ ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。',['每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。','近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。枪械施放刀系技能（劈 / 斩 / 突刺，如「湮灭」）按 50% 基础攻击结算；弩（弓弩）不能施展近战技能，只用于普攻射击。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。','敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。蓄力或重击回合被单次打掉 ≥35% 生命上限会「破势」：打断并眩晕 2 回合（按削血上限生效前的原始伤害判定；被眩晕或霸体挣脱都不会恢复被打断的蓄力）。第 5 回合起敌人会越来越狂暴。','每场战斗结束后会检查主武器：损坏或没有可用子弹会弹窗提醒。']],
  ['吃饭与睡觉','08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。','没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。'],
  ['门、锁与卡池','撬锁、钥匙卡或砸门进屋，开门方式会改变屋里的卡池。','打开后该屋卡池升半级，搜出的卡约一半来自精英池、一半来自常规池；撬锁失败会损坏锁芯，只能改砸门或离开。'],
  ['悬赏、地标与变强','开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。',['三处地标首次搜索有额外奖励：医院治疗 25、农贸两份口粮、学校开锁熟练 +5。','悬赏每天刷新在离安全屋 3～10 格，避开地标、红雾、首领与当前所在格；地图「赏」字标出目标，可用「地标寻路」规划路线。','第 9 天后夜里可能出现血月：怪物更强，掉落也更好。触发超凡进化后，打开顶部「进化」面板查看本路线的成长与突破条件。']],
@@ -7306,7 +7308,7 @@ routeInfoText = function () {
 
   /* ---------- 7. 修仙炼化：S-G3 改体力 / S-G6 改 buff → 雷灵 ---------- */
   if (typeof XIU_MAP_EXPLICIT !== 'undefined' && XIU_MAP_EXPLICIT) {
-    XIU_MAP_EXPLICIT['S-G3'] = { lei: 16 };
+    XIU_MAP_EXPLICIT['S-G3'] = { lei: 14 };   /* v5.2：原 16 与唱片撞值 */
     XIU_MAP_EXPLICIT['S-G6'] = { lei: 12 };
   }
 
@@ -9626,6 +9628,7 @@ routeInfoText = function () {
         bad = true;
         txt = w.gun ? ('需 ' + s.ammo + ' 发' + LV_NAME[w.gunLvl] + '色及以上子弹（现有 ' + ammoUsable(w.gunLvl || 0) + '）') : ('需枪械和 ' + s.ammo + ' 发对应子弹');
       } else if (pay === 'dur' && !w.cid) { bad = true; txt = '没有可用的武器'; }
+      else if (pay === 'dur' && w.wt === 'bow') { bad = true; txt = '弩不能施展近战招式'; }
       else if (['sidestep', 'smoke', 'roar', 'follow', 'guard', 'heal'].includes(s.sk)) { txt = skillBrief(id); bad = (s.sk === 'sidestep' && c.intent === 'pounce' && !c.stun); }
       else {
         const gm = (pay === 'dur' && w.gun) ? 0.5 : 1;
@@ -9859,10 +9862,8 @@ routeInfoText = function () {
       var mult = st.route ? P.reviveHurtEvoMult : P.reviveHurtMult;
       if (mult === undefined || mult === null) mult = 1;
       if (mult === 1) return '';
-      var nd = Math.max(1, P.reviveHurtDays || 1);
-      var until = st._reviveHurtUntil || (st.day + nd - 1);
       var pct = Math.round((mult - 1) * 100);
-      return '<p class="v431-revive-warn"><b>复活虚弱</b>：第 ' + st.day + ' 天至第 ' + until + ' 天，你受到的伤害 +' + pct + '%（×' + mult + '）。</p>';
+      return '<p class="v431-revive-warn"><b>复活虚弱</b>：今天你受到的伤害 +' + pct + '%（×' + mult + '），明天恢复。</p>';
     } catch (e) { return ''; }
   };
 
@@ -14810,6 +14811,7 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
     const run=running;if(!run)return;running=null;window.__v53Run=null;
     cancelAnimationFrame(run.raf);clearTimeout(run.guard);
     if(run.element&&run.element.parentElement)run.element.remove();
+    document.querySelectorAll('#overlay .v53-final').forEach(x=>x.remove());
     document.querySelectorAll('#overlay .ex-duel.v53-playing').forEach(p=>{
       p.classList.remove('v53-playing');
       const sh=p.querySelector('.ash-shards');if(sh)sh.replaceChildren();
@@ -14828,10 +14830,26 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
     document.querySelectorAll('#overlay .ex-pop,#overlay .ex-slash').forEach(x=>x.remove());
     report(steps);
     if(reduced.matches||!desktop.matches){rewards();return}
-    const panel=document.querySelector('#overlay .ex-duel'),duel=panel&&panel.querySelector('.vf-duel');
-    if(!duel){rewards();return}
-    if(!arenaCv||arenaCv.parentElement!==duel)mountArena();
-    const canvas=arenaCv;
+    let panel=document.querySelector('#overlay .ex-duel'),duel=panel&&panel.querySelector('.vf-duel');
+    let finalMode=false;
+    if(!duel){
+      /* v5.2 修复：击杀 / 阵亡当回合 cWin 先渲染了结算面板，原逻辑直接 return ——
+         终幕（victory / fall）整段被跳过，敌人 / 幸存者没有任何倒下演出就消失。
+         现在把终幕步骤在结算面板顶部补播一遍，播完由 finish() 移除舞台。 */
+      const endP=document.querySelector('#overlay .panel.ex-end');
+      const fin=steps.filter(q=>q.kind==='victory'||q.kind==='fall');
+      if(endP&&fin.length){panel=endP;duel=node('div','vf-duel v53-final');endP.prepend(duel);finalMode=true}
+      else{rewards();return}
+    }
+    let canvas;
+    if(finalMode){
+      canvas=node('canvas','');canvas.setAttribute('aria-hidden','true');
+      canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+      duel.append(canvas);
+    }else{
+      if(!arenaCv||arenaCv.parentElement!==duel)mountArena();
+      canvas=arenaCv;
+    }
     if(!canvas||canvas.parentElement!==duel){rewards();return}
     const stage=node('div','v53-overlay');
     const cap=node('div','v53-cap');
