@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.16</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.17</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -1479,9 +1479,10 @@ function applyCard(id){
   if(c.form==='equip'){
     const same = st.ware.equips.findIndex(x=>x.cid===id);
     const held=st.loadout.equip[c.sub];
+    const inBag=(st.loadout.bag||[]).some(x=>x && x.cid===id);   /* v5.4.17：随身背包里的同名装备同样算重复 */
     const brief = c.sub==='armor' ? `（护甲 ${c.armor}）` : `（伤害 ${c.dmg}）`;   /* v2.31：开出防具/武器一眼看到数值 */
     /* v5.4.4：非机械路线 —— 同名重复不再自动强化，按品质分解为强化石，由玩家在整备里自选强化/维修 */
-    if(st.route!=='jixie' && ((held && held.cid===id) || same>=0)){
+    if(st.route!=='jixie' && ((held && held.cid===id) || same>=0 || inBag)){
       const gain = stoneOf(c);
       st.stones = (st.stones||0) + gain;
       addLog(`获得 ${tag} ${c.name}${brief} —— 重复，分解为强化石 +${gain}（共 ${st.stones} · 到整备里自选强化）`, 'log-hi');
@@ -4207,7 +4208,7 @@ function goalsPanel(){return `<p>${statsLine()}</p><h3>生存目标 · 完成四
 const MANUAL_CHAPTERS=[
  ['怎么玩','白天出门搜寻未开卡，天黑前回安全屋过夜，靠开卡与升级一天天活下去。','移动、搜索、开锁、战斗都会推进时间；08:00 和 18:00 自动用餐，22:00 前入睡可得「精神饱满」，24:00 没回家只能露宿。'],
  ['移动与搜索','点亮边的相邻格子移动，一步 30 分钟；点远处会自动规划路线。','河只能走桥，山不能通过。搜索房屋、开郊野箱或击败怪物都会得到<b>未开卡</b>，带回家在「开卡」里翻开。'],
- ['开卡与仓库','每 5 张未开卡装成一包，回家在「开卡」里翻开。','开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。开卡可选常规 / 精英 / 血月 / 传奇四色卡背，单抽或十连；卡背与池子详情显示的是<b>即时出卡率</b>（按当前幸运、已拥有携行具与奇物、当日物资权重实时计算，含携行具直出与类别回退）。<br>重复开到的武器 / 护甲不再自动强化，而是按品质分解为<b>强化石</b>（白1 / 绿2 / 蓝4 / 紫8 / 金16 / 彩32 / 红64）。到整备 → 装备里自选强化哪一件：每级消耗 白2 / 绿3 / 蓝6 / 紫12 / 金24 / 彩48 / 红96 石（各级一样），强化同时回满耐久；上限 白绿蓝 +5、紫金 +4、彩红 +3，到顶后按钮变成维修。'],
+ ['开卡与仓库','每 5 张未开卡装成一包，回家在「开卡」里翻开。','开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。开卡可选常规 / 精英 / 血月 / 传奇四色卡背，单抽或十连；卡背与池子详情显示的是<b>即时出卡率</b>（按当前幸运、已拥有携行具与奇物、当日物资权重实时计算，含携行具直出与类别回退）。<br>已穿戴、仓库或随身背包里已有同名的武器 / 护甲再次开到后，不再自动强化，而是按品质分解为<b>强化石</b>（白1 / 绿2 / 蓝4 / 紫8 / 金16 / 彩32 / 红64）。到整备 → 装备里自选强化哪一件：每级消耗 白2 / 绿3 / 蓝6 / 紫12 / 金24 / 彩48 / 红96 石（各级一样），强化同时回满耐久；上限 白绿蓝 +5、紫金 +4、彩红 +3，到顶后按钮变成维修。'],
  ['属性与判定','属性与各系精通在「整备 → 技能」顶部查看。',['敏捷影响先手、闪避、暴击与命中。枪械必定先手（敌方抢先时仍先手，但命中 −20%），命中和伤害吃敏捷，不磨耐久，只吃不低于自身颜色的子弹。','开锁熟练：成功撬锁 +2、失败 +1，满 10 点升 1 级；技能「遗忘」退回技能书（再学回来不亏），重复技能书「研习」提升熟练。']],
  ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。',['每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。','近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。枪械施放刀系技能（劈 / 斩 / 突刺，如「湮灭」）按 50% 基础攻击结算；弩（弓弩）不能施展近战技能，只用于普攻射击。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。','敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。蓄力或重击回合被单次打掉 ≥35% 生命上限会「破势」：必定打断当前这次蓄力/重击，并让敌人本回合无法行动（按削血上限生效前的原始伤害判定；破势打断不可被霸体或潮汐挣脱，也不附带下回合眩晕）。第 5 回合起敌人会越来越狂暴。','每场战斗结束后会检查主武器：损坏或没有可用子弹会弹窗提醒。']],
  ['吃饭与睡觉','08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。','没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。'],
@@ -4271,7 +4272,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.4.16','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.4.17','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -12100,7 +12101,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<img class="brand-logo" src="assets/logo.webp" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><b>明日将至</b><small>v5.4.16</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b><small>v5.4.17</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12850,7 +12851,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.16"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.17"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
