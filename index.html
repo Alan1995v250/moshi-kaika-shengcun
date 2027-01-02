@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.9</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.10</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -3569,9 +3569,10 @@ function cWin(){
     st.pendingHours=(st.pendingHours||0)+hrs; const nx = CB.mates.shift();
     const rest = CB.mates.slice();
     const nm = MOBS[nx].name;
+    /* v5.4.10：连续交战不直接开下一场，先停在「战间补给」；玩家可使用补给品后再迎战 */
+    st.groupIntermission={next:nx,rest:rest,from:CB.name};
     CB = null;
     addLog(`组队：又一只 ${nm} 冲了上来${rest.length?`（还剩 ${rest.length} 只）`:''}！`, 'log-hi');
-    startCombat(nx, rest);
     return render();
   }
   CB = null;
@@ -4260,7 +4261,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.4.9','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.4.10','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -9160,7 +9161,7 @@ routeInfoText = function () {
   var _inWin = 0;
   var _sc = startCombat;
   startCombat = function () {
-    if (st && !st.dead && !_inWin) {
+    if (st && !st.dead && !_inWin && !window.__v5410ContinueGroup) {
       var p = P(), k = tileK();
       if (p.k === k) p.n = (p.n || 0) + 1; else { p.k = k; p.n = 1; }
     }
@@ -12063,7 +12064,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<img class="brand-logo" src="assets/logo.webp" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><b>明日将至</b><small>v5.4.9</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b><small>v5.4.10</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12813,7 +12814,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.9"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.10"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
@@ -16102,6 +16103,231 @@ input,textarea,select{user-select:text;-webkit-user-select:text}
       return v + (on ? 10 : 0);
     };
   }
+})();
+</script>
+<!-- ===== v5.4.10-DeepSeek · 连续交战：第二场开场前的「战间补给」 ===== -->
+<style id="v5410-css">
+.panel.battle.gp-pause{width:min(760px,96vw);max-height:92vh;max-height:92dvh;padding:21px 26px 17px;display:flex;flex-direction:column;gap:11px;overflow:hidden;color:#f6e8c2;background:linear-gradient(145deg,#184244 0%,#102c30 55%,#0b2125 100%);border:4px double #d4aa5d;border-radius:8px;box-shadow:inset 0 0 38px #06191bcc,0 14px 36px #000a}
+.gp-pause .gp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-bottom:10px;border-bottom:1px solid #d4aa5d55;flex:none}
+.gp-pause .gp-kicker{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;color:#e2bd77}
+.gp-pause .gp-title{margin:3px 0 0;font-size:25px;line-height:1.2;font-weight:700;letter-spacing:.05em;color:#fff0c9;text-shadow:0 2px 0 #06191b}
+.gp-pause .gp-next{flex:none;text-align:right;padding:6px 12px;border:1px solid #c99d5444;border-radius:4px;background:#071b1d99}
+.gp-pause .gp-next small{display:block;font-size:11px;color:#9ecac4;letter-spacing:.08em}
+.gp-pause .gp-next b{display:block;font-size:17px;color:#ffd98f;line-height:1.35}
+.gp-pause .gp-next span{display:block;font-size:11px;color:#d7b48a}
+.gp-pause .gp-lead{margin:0;font-size:13.5px;line-height:1.65;color:#d9e7de;flex:none}
+.gp-pause .gp-lead b{color:#ffe3a3}
+.gp-pause .gp-vitals{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+.gp-pause .gp-vital{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #c99d5444;border-radius:4px;background:#0a2225b3;font-size:12.5px;line-height:1.3;color:#a9d0c9}
+.gp-pause .gp-vital b{color:#fff0c9;font-size:13px;white-space:nowrap}
+.gp-pause .gp-vital .bar{width:112px;height:8px;margin:0;flex:none}
+.gp-pause .gp-buff{display:flex;align-items:baseline;gap:10px;padding:7px 11px;border:1px solid #d9b26666;border-radius:4px;background:linear-gradient(90deg,#d4aa5d1f,#d4aa5d09);font-size:12.5px;line-height:1.5;flex:none}
+.gp-pause .gp-buff span{flex:none;color:#e8c987;font-weight:700;letter-spacing:.04em}
+.gp-pause .gp-buff b{font-weight:600;color:#ffe8b0}
+.gp-pause .gp-buff b.none{font-weight:400;color:#a9c3c0}
+.gp-pause .gp-sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;font-size:13px;font-weight:700;letter-spacing:.05em;color:#f1d596;flex:none}
+.gp-pause .gp-sec em{font-style:normal;font-weight:400;font-size:11.5px;letter-spacing:0;color:#9ecac4}
+.gp-pause .gp-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto;padding-right:3px;scrollbar-width:thin;scrollbar-color:#b28a5266 transparent}
+.gp-pause .gp-row{display:flex;align-items:center;gap:11px;padding:8px 10px;border:1px solid #c99d5466;border-radius:4px;background:linear-gradient(160deg,#1a4446,#0d2528);flex:none}
+.gp-pause .gp-row.off{opacity:.62}
+.gp-pause .gp-ic{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #a9854e;border-radius:3px;background:#0b2a2d}
+.gp-pause .gp-ic .icon{display:block;width:100%;height:auto;max-width:100%;max-height:100%;margin:0}
+.gp-pause .gp-info{flex:1;min-width:0}
+.gp-pause .gp-info b{display:block;font-size:14.5px;line-height:1.35;color:#fff1c9}
+.gp-pause .gp-info b em{font-style:normal;margin-left:6px;font-size:12px;color:#f4c979}
+.gp-pause .gp-info b i{font-style:normal;margin-left:7px;padding:0 5px;border:1px solid #52807a;border-radius:2px;font-size:10.5px;font-weight:400;color:#a9d0c9;vertical-align:1px}
+.gp-pause .gp-info small{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:#d6e4d8}
+.gp-pause .gp-use{flex:none;min-width:70px;padding:6px 10px;font-size:13px}
+.gp-pause .gp-empty{margin:0;padding:20px 12px;text-align:center;font-size:13px;line-height:1.6;color:#b4cdc7;border:1px dashed #6e9a9266;border-radius:4px}
+.gp-pause footer{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:2px;flex:none}
+.gp-pause .gp-hint{font-size:12px;line-height:1.5;color:#a9c3c0}
+.gp-pause .gp-go{flex:none;min-width:156px;padding:9px 20px;font-size:15px}
+@media(max-width:600px){
+ .panel.battle.gp-pause{width:96vw;padding:14px 13px 13px;gap:9px}
+ .gp-pause .gp-head{align-items:flex-start;flex-direction:column;gap:7px}
+ .gp-pause .gp-title{font-size:20px}
+ .gp-pause .gp-next{display:flex;align-items:baseline;gap:8px;text-align:left;padding:4px 9px;width:100%}
+ .gp-pause .gp-next small{flex:none}
+ .gp-pause .gp-next b{font-size:15px}
+ .gp-pause .gp-lead{font-size:12.5px;line-height:1.6}
+ .gp-pause .gp-vital{padding:5px 8px;font-size:11.5px;gap:6px}
+ .gp-pause .gp-vital b{font-size:12px}
+ .gp-pause .gp-vital .bar{width:72px}
+ .gp-pause .gp-buff{padding:6px 9px;font-size:12px;gap:7px}
+ .gp-pause .gp-row{padding:7px 8px;gap:8px}
+ .gp-pause .gp-ic{width:36px;height:36px}
+ .gp-pause .gp-info b{font-size:13.5px}
+ .gp-pause .gp-info small{font-size:11.5px}
+ .gp-pause .gp-use{min-width:56px;padding:5px 8px;font-size:12px}
+ .gp-pause .gp-hint{width:100%;text-align:center}
+ .gp-pause .gp-go{width:100%}
+}
+</style>
+<script>
+/* =====================================================================
+ * v5.4.10-DeepSeek · 连续交战：第二场开场前的「战间补给」
+ *  - 组队连战第一场胜利并结算后不再立刻生成第二只敌人，先暂停在补给面板；
+ *    核心入口仍是普通 startCombat(next, rest)，不新增或改写战斗数值。
+ *  - 战间补给 = 战斗内可用（回血/回体/弹药/底牌）∪ 战外可用（下一战增益/生活道具），
+ *    直接调用最终版 usableNow / applyUse，因此 buff 合并与道具文案与仓库整备一致。
+ *  - st.groupIntermission 随存档保存，刷新/读档后仍停在「第二场开场前」。
+ *  - 第二场真正开始时用 __v5410ContinueGroup 告诉同格遭遇保底：这是同一场组队连战，
+ *    不要重复累计“连续战斗场数”。
+ * ===================================================================== */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined') return;
+
+  function activePause() {
+    try {
+      if (typeof st === 'undefined' || !st || st.dead || !st.groupIntermission) return null;
+      if (typeof CB !== 'undefined' && CB) return null;
+      if (!st.groupIntermission.next || !MOBS[st.groupIntermission.next]) return null;
+      return st.groupIntermission;
+    } catch (e) { return null; }
+  }
+
+  /* 战间可考虑使用的消耗品：既包含仅战斗内道具，也包含仅战斗外道具 */
+  function eligible(cid) {
+    try {
+      if (!CARDS[cid]) return false;
+      return !!(usableNow(cid, true) || usableNow(cid, false));
+    } catch (e) { return false; }
+  }
+
+  /* 当前状态下使用是否真有效果：避免满血吃绷带、已有同级增益重复吃冲剂 */
+  function benefit(cid) {
+    var c = CARDS[cid];
+    if (!c || !eligible(cid)) return false;
+    var u = c.use || {};
+    if (u.hp && st.hp < maxHp()) return true;
+    if (u.sta && st.sta < staMax()) return true;
+    if (u.ammo) return true;
+    if (c.mood) return true;
+    if (u.buff) {
+      var b = st.buffBattle || {};
+      if (u.buff.dmg != null && u.buff.dmg > (b.dmg || 1)) return true;
+      if (u.buff.hit != null && u.buff.hit > (b.hit || 0)) return true;
+      if (u.buff.heal != null && u.buff.heal > (b.heal || 0)) return true;
+      if (u.buff.dmg == null && u.buff.hit == null && u.buff.heal == null && !b.label) return true;
+    }
+    return false;
+  }
+
+  function useSupply(cid) {
+    var p = activePause();
+    if (!p) return false;
+    var it = null, idx = -1;
+    for (var i = 0; i < st.loadout.bag.length; i++) {
+      if (st.loadout.bag[i] && st.loadout.bag[i].cid === cid && eligible(cid)) { it = st.loadout.bag[i]; idx = i; break; }
+    }
+    if (idx < 0) { toast('背包里已经没有可用的「' + ((CARDS[cid] && CARDS[cid].name) || '补给品') + '」'); render(); return true; }
+    var c = CARDS[cid];
+    if (!benefit(cid)) {
+      var u = c.use || {}, why = '当前状态已满';
+      if (u.buff && !u.hp && !u.sta && !u.ammo && !c.mood) why = '当前下一战增益已覆盖它的效果';
+      toast(why + '，未消耗「' + c.name + '」');
+      return true;
+    }
+    st.loadout.bag.splice(idx, 1);
+    var txt = applyUse(cid, true);
+    addLog('战间补给 · 用 ' + c.name + (txt ? '：' + txt : '。'), 'log-hi');
+    toast('已使用「' + c.name + '」' + (txt ? ' · ' + txt : ''));
+    render();
+    return true;
+  }
+
+  function goNext() {
+    var p = activePause();
+    if (!p) return false;
+    var nx = p.next;
+    var rest = Array.isArray(p.rest) ? p.rest.slice() : [];
+    delete st.groupIntermission;
+    window.__v5410ContinueGroup = true;
+    try {
+      startCombat(nx, rest);
+    } catch (err) {
+      st.groupIntermission = p;
+      console.error('连续交战开始第二场失败', err);
+      toast('接战失败，请再试一次');
+      render();
+      return true;
+    } finally {
+      window.__v5410ContinueGroup = false;
+    }
+    render();
+    return true;
+  }
+
+  function renderSupplyPause() {
+    var ov = $('overlay');
+    var p = activePause();
+    if (!ov || !p) return;
+    var main = document.querySelector('main');
+    if (main) { try { main.inert = true; } catch (e) { main.setAttribute('inert', ''); } }
+    var nm = MOBS[p.next].name || '下一只敌人';
+    var rest = Array.isArray(p.rest) ? p.rest : [];
+    var hpMax = maxHp(), stMax = staMax();
+    var bt = (typeof window.v425BuffText === 'function') ? window.v425BuffText(st.buffBattle) : ((st.buffBattle && st.buffBattle.label) || '');
+    var counts = {}, order = [];
+    (st.loadout.bag || []).forEach(function (it) {
+      if (!it || !eligible(it.cid)) return;
+      if (!counts[it.cid]) { counts[it.cid] = 0; order.push(it.cid); }
+      counts[it.cid]++;
+    });
+    var rows = order.map(function (cid) {
+      var c = CARDS[cid], u = c.use || {}, ok = benefit(cid);
+      var desc = descOf(c).replace(/<br\s*\/?>/gi, ' · ');
+      var tag = c.useMode === 'combat' ? '仅战斗内' : (c.useMode === 'out' ? '仅战前' : '战间可用');
+      return '<div class="gp-row' + (ok ? '' : ' off') + '" data-cid="' + cid + '">'
+        + '<span class="gp-ic">' + art(icon(c)) + '</span>'
+        + '<div class="gp-info"><b>' + c.name + (counts[cid] > 1 ? '<em>×' + counts[cid] + '</em>' : '') + '<i>' + tag + '</i></b><small>' + desc + '</small></div>'
+        + '<button type="button" class="btn gp-use" data-act="gp-use" data-arg="' + cid + '"' + (ok ? '' : ' disabled') + '>' + (ok ? '使用' : '无需使用') + '</button>'
+        + '</div>';
+    }).join('');
+    var listHtml = rows || '<p class="gp-empty">背包里暂时没有可用的补给品。<br>可以先去安全屋整备补充，或直接迎战下一场。</p>';
+    var goLabel = rest.length ? '迎战下一场' : '迎战第二场';
+    ov.className = 'ov';
+    ov.innerHTML =
+      '<div class="panel battle gp-pause" role="dialog" aria-modal="true" aria-label="组队连战 · 第二场开场前">'
+      + '<div class="gp-head"><div><span class="gp-kicker">组队连战 · 第一场已结算</span><h2 class="gp-title">第二场开场前 · 战间补给</h2></div>'
+      + '<div class="gp-next"><small>下一场对手</small><b>' + nm + '</b>' + (rest.length ? '<span>其后还有 ' + rest.length + ' 只</span>' : '') + '</div></div>'
+      + '<p class="gp-lead">第一场的战利品已经入账。<b>可以先使用补给品再迎战</b>，这里用掉的道具会立刻生效并从背包扣除。</p>'
+      + '<div class="gp-vitals">'
+      + '<div class="gp-vital"><span>生命</span>' + bar(st.hp, hpMax, 'hp') + '<b>' + Math.round(st.hp) + ' / ' + hpMax + '</b></div>'
+      + '<div class="gp-vital"><span>体力</span>' + bar(st.sta, stMax, 'sta') + '<b>' + Math.round(st.sta) + ' / ' + stMax + '</b></div>'
+      + '<div class="gp-vital"><span>弹药</span><b>' + ammoSummary() + '</b></div>'
+      + '<div class="gp-vital"><span>精神</span><b>' + st.attrs.spi + '</b></div>'
+      + '</div>'
+      + '<div class="gp-buff"><span>下一战增益</span><b' + (bt ? '' : ' class="none"') + '>' + (bt || '暂无 · 可使用冲剂、旧书等战前道具叠加') + '</b></div>'
+      + '<div class="gp-sec"><span>可用补给品</span><em>' + (order.length ? order.length + ' 种可选用 · 使用后立即生效' : '无') + '</em></div>'
+      + '<div class="gp-list">' + listHtml + '</div>'
+      + '<footer><span class="gp-hint">不补给也可以直接迎战 · 同类增益不叠加，取更高值</span>'
+      + '<button type="button" class="btn primary gp-go" data-act="gp-go">' + goLabel + ' →</button></footer>'
+      + '</div>';
+  }
+
+  var _renderOverlay5410 = renderOverlay;
+  renderOverlay = function () {
+    if (activePause()) { renderSupplyPause(); return; }
+    return _renderOverlay5410.apply(this, arguments);
+  };
+
+  var _dispatch5410 = dispatch;
+  dispatch = function (a, arg, el) {
+    if (activePause()) {
+      if (a === 'gp-use') { useSupply(arg); return true; }
+      if (a === 'gp-go') { goNext(); return true; }
+      /* 暂停面板期间不响应旧页面的其它动作，防止跳过结算或误触战斗 */
+      if (String(a || '').indexOf('gp-') === 0) return true;
+    }
+    return _dispatch5410.apply(this, arguments);
+  };
+
+  window.v5410Pause = { active: activePause, eligible: eligible, benefit: benefit, use: useSupply, go: goNext, render: renderSupplyPause };
+
+  /* 脚本在 boot() 之后加载：若读档恢复出来的是连战暂停状态，立刻接管覆盖层 */
+  try { if (activePause()) renderOverlay(); } catch (e) {}
 })();
 </script>
 </body></html>
