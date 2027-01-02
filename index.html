@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.13</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.14</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -4271,7 +4271,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.4.13','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.4.14','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -12088,7 +12088,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<img class="brand-logo" src="assets/logo.webp" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><b>明日将至</b><small>v5.4.13</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b><small>v5.4.14</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12838,7 +12838,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.13"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.14"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
@@ -16551,4 +16551,168 @@ input,textarea,select{user-select:text;-webkit-user-select:text}
   window.v5412MonsterTipLines = window.v5412MonsterTip;
 })();
 </script>
+<style id="v5414-eco-art-css">
+/* v5.4.14 · 地图异变生态美术：蓝/紫/柠檬黄晶体 + 原红雾挑战点红雾动效 */
+.eco-art-crystal{opacity:.67;filter:saturate(1.17) contrast(1.07) brightness(.99);transform-box:fill-box;transform-origin:center;animation:v5414GemBreath 5.5s ease-in-out infinite alternate}
+.v5414-fog-img{opacity:.44;transform-box:fill-box;transform-origin:center;will-change:transform,opacity;filter:brightness(1.25) saturate(1.08);animation:v5414FogSwirl var(--fog-dur,9s) ease-in-out var(--fog-delay,0s) infinite alternate}
+@keyframes v5414GemBreath{from{opacity:.62;filter:saturate(1.15) contrast(1.06) brightness(1)}to{opacity:.72;filter:saturate(1.2) contrast(1.08) brightness(.98)}}
+@keyframes v5414FogSwirl{0%{transform:translate(-4%,2%) scale(1.12) rotate(-10deg);opacity:.38}45%{transform:translate(3%,-3%) scale(1.24) rotate(8deg);opacity:.5}100%{transform:translate(-2%,3%) scale(1.14) rotate(18deg);opacity:.42}}
+@media (prefers-reduced-motion:reduce){.eco-art-crystal,.v5414-fog-img{animation:none}.eco-art-crystal{opacity:.67}.v5414-fog-img{opacity:.44}}
+</style>
+<script>
+/* ==================== v5.4.14 · 地图生态美术（仅地图样式，不动进化背景/玩法） ====================
+ * 蓝晶 → 过载机械生态  ｜  紫晶 → 灵能泄漏生态  ｜  柠檬黄晶 → 血肉温床生态（暂不使用红色水晶）
+ * 红雾烟雾 → 叠在原有 v4.3 红雾挑战点上（保留红色描边与可挑战逻辑，仅替换视觉）
+ * 纯渲染包装：几何范围/裁剪/视口裁剪与 v5.3 生态皮肤同源，不改生态数据与战斗逻辑。
+ */
+(function v5414EcoArt(){
+ 'use strict';
+ if (typeof renderMap !== 'function' || typeof st === 'undefined') return;
+ if (window.__v5414EcoArtInstalled) return;
+ window.__v5414EcoArtInstalled = true;
+ var ART = {
+  ind:  'assets/art-eco-mech.webp',
+  gov:  'assets/art-eco-spirit.webp',
+  wild: 'assets/art-eco-vital.webp'
+ };
+ var FOG_ART = 'assets/art-eco-fog.webp';
+ var INK = { ind: '#52d5ff', gov: '#c18bff', wild: '#ffe36a' };
+ var FOG_SIZE = 92;
+ var BIOMES = ['ind', 'gov', 'wild'];
+ var SVGNS = 'http://www.w3.org/2000/svg';
+
+ function removeNode(id) {
+  var el = document.getElementById(id);
+  if (el && el.parentNode) el.parentNode.removeChild(el);
+ }
+
+ var _renderMap5414 = renderMap;
+ renderMap = function () {
+  var r = _renderMap5414.apply(this, arguments);
+  try {
+   /* 每次重绘先清掉旧美术层，避免重复/残留 */
+   removeNode('eco-art');
+   removeNode('eco-art-clips');
+   removeNode('v5414-fog-art');
+   removeNode('v5414-fog-clips');
+   var svg = $('hexmap'), defs = $('defs'), land = $('land');
+   if (!svg || !defs || !land) return r;
+   var ratio = svg.clientWidth / Math.max(1, svg.clientHeight) || 1;
+   var height = MAP_FULL ? Math.max(905, 1000 / ratio) : Math.max(282, 395 / ratio), width = height * ratio;
+   var px = MAP_FULL ? { x: 0, y: 0 } : hexXY(st.pos[0], st.pos[1]);
+
+   /* ---------- A. 三个生态区域：晶体主视觉 ---------- */
+   if (st && st.worldMutated && !st.dead) {
+    var eco = window.v51Eco || window.v4311Eco;
+    if (eco) {
+     var cells = {};
+     for (var k in WORLD) {
+      var h = WORLD[k], biome = eco.biomeKeyForZone(h.zone);
+      if (BIOMES.indexOf(biome) < 0) continue;           /* 都市灵潮（city）保持原样式 */
+      if (!(st.seen.has(k) || k === homeKey() || h.lm)) continue;
+      var p = hexXY(h.q, h.r), x = p.x - px.x, y = p.y - px.y;
+      if (Math.abs(x) >= width / 2 + 27 || Math.abs(y) >= height / 2 + 28) continue;
+      (cells[biome] || (cells[biome] = [])).push({ x: x, y: y });
+     }
+     /* 旧平面色块/斜纹 → 仅替换三类生态；第四类都市灵潮原样保留 */
+     var tg = document.getElementById('eco-tints');
+     if (tg) {
+      var kids = Array.prototype.slice.call(tg.children);
+      for (var i = 0; i < kids.length; i += 2) {
+       var el = kids[i];
+       if (!el) continue;
+       var m = null;
+       for (var bi = 0; bi < BIOMES.length; bi++) {
+        if (MUT_ZONES[BIOMES[bi]].color === el.getAttribute('fill')) { m = BIOMES[bi]; break; }
+       }
+       if (!m) continue;
+       el.setAttribute('fill', INK[m]);
+       el.setAttribute('stroke', INK[m]);
+       el.setAttribute('fill-opacity', '.035');
+       el.setAttribute('stroke-opacity', '.75');
+       el.setAttribute('stroke-width', '1.7');
+       el.setAttribute('data-v5414-biome', m);
+       var hatch = kids[i + 1];
+       if (hatch && hatch.getAttribute('fill') === 'url(#ecoHatch)' && hatch.parentNode) hatch.parentNode.removeChild(hatch);
+      }
+     }
+     var sg = document.createElementNS(SVGNS, 'g');
+     sg.id = 'eco-art';
+     sg.setAttribute('pointer-events', 'none');
+     var defsHtml = '';
+     for (var ai = 0; ai < BIOMES.length; ai++) {
+      var b = BIOMES[ai], cs = cells[b];
+      if (!cs || !cs.length) continue;
+      var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      for (var ci = 0; ci < cs.length; ci++) {
+       minX = Math.min(minX, cs[ci].x); maxX = Math.max(maxX, cs[ci].x);
+       minY = Math.min(minY, cs[ci].y); maxY = Math.max(maxY, cs[ci].y);
+      }
+      var W = maxX - minX + 45, H = maxY - minY + 52, cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+      var side = Math.max(185, Math.max(W, H) * 1.18);
+      var clipId = 'v5414EcoClip-' + b;
+      defsHtml += '<clipPath id="' + clipId + '" clipPathUnits="userSpaceOnUse">' + cs.map(function (c) { return '<polygon points="' + hexPoints(c.x, c.y) + '"/>'; }).join('') + '</clipPath>';
+      sg.insertAdjacentHTML('beforeend',
+       '<g clip-path="url(#' + clipId + ')"><image class="eco-art-crystal" data-v5414-biome="' + b + '" href="' + ART[b] + '" x="' + (cx - side / 2) + '" y="' + (cy - side / 2) + '" width="' + side + '" height="' + side + '" preserveAspectRatio="xMidYMid meet"/></g>');
+     }
+     if (defsHtml) {
+      var cg = document.createElementNS(SVGNS, 'g');
+      cg.id = 'eco-art-clips';
+      cg.innerHTML = defsHtml;
+      defs.appendChild(cg);
+     }
+     var labelsG = land.querySelector('g[font-weight="bold"]');
+     if (labelsG) land.insertBefore(sg, labelsG); else land.insertBefore(sg, land.firstChild);
+     /* 底部生态分布条：仅换掉三个被替换生态的文字色，都市灵潮保持原金色 */
+     var spans = document.querySelectorAll('#eco-strip > span');
+     for (var si = 0; si < spans.length && si < BIOMES.length; si++) spans[si].style.color = INK[BIOMES[si]];
+    }
+   }
+
+   /* ---------- B. 原红雾挑战点：红雾烟雾特效 ---------- */
+   var mist = (st && Array.isArray(st.v43Mist)) ? st.v43Mist : [];
+   if (mist.length) {
+    var redPolys = [];
+    var allLandPolys = land.querySelectorAll('polygon');
+    for (var qi = 0; qi < allLandPolys.length; qi++) {
+     if (allLandPolys[qi].getAttribute('stroke') === '#ff6b52') redPolys.push(allLandPolys[qi]);
+    }
+    var mistParent = redPolys.length ? redPolys[0].parentNode : null;
+    if (mistParent) {
+     /* 把旧的「红色实底 + 雾字」改为更轻的红色警示底 + 迷雾画面（保留虚线圈定格子） */
+     for (var ri = 0; ri < redPolys.length; ri++) {
+      var rp = redPolys[ri];
+      rp.setAttribute('fill', 'rgba(150,24,28,.18)');
+      rp.setAttribute('stroke', '#ff7a68');
+      var nxt = rp.nextElementSibling;
+      if (nxt && nxt.tagName && nxt.tagName.toLowerCase() === 'text' && nxt.textContent.trim() === '雾') rp.parentNode.removeChild(nxt);
+     }
+     var fogG = document.createElementNS(SVGNS, 'g');
+     fogG.id = 'v5414-fog-art';
+     fogG.setAttribute('pointer-events', 'none');
+     fogG.setAttribute('clip-path', 'none');
+     var fogCount = 0;
+     for (var mi = 0; mi < mist.length; mi++) {
+      var mm = mist[mi]; if (!mm) continue;
+      var mp = hexXY(mm.q, mm.r), fx = mp.x - px.x, fy = mp.y - px.y;
+      if (Math.abs(fx) >= width / 2 + 27 || Math.abs(fy) >= height / 2 + 28) continue;
+      var dur = (8 + (mi % 3)) + 's';
+      var delay = (-((mi * 1.9) % 7)).toFixed(2) + 's';
+      fogG.insertAdjacentHTML('beforeend',
+       '<image class="v5414-fog-img" href="' + FOG_ART + '" x="' + (fx - FOG_SIZE / 2) + '" y="' + (fy - FOG_SIZE / 2) + '" width="' + FOG_SIZE + '" height="' + FOG_SIZE + '" preserveAspectRatio="xMidYMid meet" style="--fog-dur:' + dur + ';--fog-delay:' + delay + '"/>');
+      fogCount++;
+     }
+     if (fogCount) {
+      land.insertBefore(fogG, mistParent);
+     }
+    }
+   }
+  } catch (e) {
+   if (window.console && console.error) console.error('v5414 地图生态美术', e);
+  }
+  return r;
+ };
+})();
+</script>
+
 </body></html>
