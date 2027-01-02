@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.8</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.9</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -377,7 +377,7 @@ const CARDS = {
   'P-08':{lvl:3,name:'裂空斩',form:'skill',cost:35,sk:'cleave',mult:2.45,evoTag:'yibian',desc:'伤害 ×2.45 · 武器耐久 −1'},
   'P-09':{lvl:3,name:'三连射',form:'skill',cost:35,sk:'rapid',mult:0.9,hits:3,ammo:3,desc:'耗 3 弹（不耗枪耐久）· 三枪各 ×0.9'},
   'P-10':{lvl:3,name:'雷霆突刺',form:'skill',cost:35,sk:'lunge',mult:2.35,hitB:15,evoTag:'yibian',desc:'伤害 ×2.35 · 命中 +15% · 武器耐久 −1'},
-  'P-20':{lvl:3,name:'引气诀',form:'skill',cost:30,sk:'guard',turns:3,pct:35,evoTag:'xiuxian',desc:'3 回合内受伤 −35% · 静心调息，气息绵长'},
+  'P-20':{lvl:3,name:'引气诀',form:'skill',cost:24,sk:'guard',turns:3,pct:45,guardStaRegen:10,evoTag:'xiuxian',desc:'3 回合内受伤 −45% · 减伤期间每回合额外回体 +10（含施放当回合，立即回复） · 静心调息，气息绵长'},
   /* ---- 紫 · 补给 ---- */
   'P-11':{lvl:3,name:'战地医疗包',form:'supply',size:[1,1],use:{hp:80},desc:'回血 +80（瞬发）'},
   'P-12':{lvl:3,name:'穿甲弹箱',form:'supply',size:[1,1],use:{ammo:6},desc:'打开后紫色子弹 +6（需使用才计入弹药）'},
@@ -795,7 +795,7 @@ function skillBrief(id){
   if(c.sk==='smoke') return `必定先手：施放后立即生效，再结算敌方行动 · ${c.turns} 回合闪避 +${buffVal(id,'smoke')}%`;
   if(c.sk==='roar') return `${c.turns} 次出手伤害 +${buffVal(id,'roar')}% · 暴击 +10%（施放当回合不计）`;
   if(c.sk==='follow') return `${c.turns} 次出手追击 ${buffVal(id,'follow')}%（每次出手命中后追加一击，只触发首击；施放当回合不计）`;
-  if(c.sk==='guard') return `${c.turns} 回合受伤 −${buffVal(id,'guard')}%`;
+  if(c.sk==='guard') return `${c.turns} 回合受伤 −${buffVal(id,'guard')}%${c.guardStaRegen?` · 减伤期间每回合额外回体 +${c.guardStaRegen}`:''}`;
   if(c.sk==='heal') return `回复最大生命 ${Math.round((c.hpPct||0.2)*100)}%（约 ${Math.round(maxHp()*(c.hpPct||0.2))} 点）· 占一个回合`;
   return c.desc||'';
 }
@@ -3226,6 +3226,11 @@ function cAfter(){
     if(CB.buffFresh && CB.buffFresh[k]){ delete CB.buffFresh[k]; continue; }
     CB.buffs[k]--; if(CB.buffs[k]<=0) cLog(`${BUFF_NAME[k]||k}结束了`);
   } } }
+  /* v5.4.9 引气诀：调息回体与减伤同步逐回合衰减（与铁壁等共用 guard 槽时不互相延长） */
+  if(CB.p20GuardTurns>0){
+    CB.p20GuardTurns--;
+    if(CB.p20GuardTurns===0) cLog('引气诀的调息回体结束了');
+  }
   if(CB.mutRage>0){ CB.mutRage--; if(CB.mutRage===0) cLog('狂化消退'); }
   CB.turns++;
   cStartTurn();
@@ -3670,7 +3675,15 @@ function cUseSkill(id){
     if(sk.sk==='guard'){
       /* v5.2：多个减伤技能按 1-(1-a)×(1-b) 叠乘，合计封顶 70% */
       CB.buffVal.guard = guardCombine(buffVal(id, 'guard'), id);
-      cLog(`${sk.name}：${skillBrief(id)}${Object.keys(CB.guardSrcs).length > 1 ? `（与场上其他减伤叠乘：现在共受伤 −${CB.buffVal.guard}%）` : ''}`);
+      var _p20Gain = 0;
+      if(sk.guardStaRegen){
+        /* v5.4.9 引气诀：减伤期间每回合额外回体；施放当回合计为第 1 回合，立即回复一次 */
+        CB.p20GuardTurns = Math.max(CB.p20GuardTurns || 0, sk.turns || 3);
+        var _p20Before = st.sta;
+        st.sta = Math.min(st.sta + sk.guardStaRegen, staMax());
+        _p20Gain = st.sta - _p20Before;
+      }
+      cLog(`${sk.name}：${skillBrief(id)}${Object.keys(CB.guardSrcs).length > 1 ? `（与场上其他减伤叠乘：现在共受伤 −${CB.buffVal.guard}%）` : ''}${sk.guardStaRegen ? `（当回合立即回体 +${_p20Gain}；减伤期间每回合额外回体 +${sk.guardStaRegen}）` : ''}`);
     } else {
       CB.buffVal[sk.sk] = buffVal(id, sk.sk);
       cLog(`${sk.name}：${skillBrief(id)}${sk.sk==='smoke'?'（本回合先手：闪避已生效，再由敌人行动）':''}`);
@@ -4247,7 +4260,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.4.8','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.4.9','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -12050,7 +12063,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<img class="brand-logo" src="assets/logo.webp" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><b>明日将至</b><small>v5.4.8</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b><small>v5.4.9</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12800,7 +12813,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.8"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.9"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
@@ -16070,6 +16083,25 @@ input,textarea,select{user-select:text;-webkit-user-select:text}
    return ok;
   };
  }
+})();
+
+/* =====================================================================
+ * v5.4.9-DeepSeek 增量模块 · 引气诀（P-20）：减伤期间每回合额外回体 +10
+ *  - 施放当回合立即回复 10 已在 cUseSkill 内结算（当回合计为第 1 回合）
+ *  - 之后 2 个回合开始时由 cStartTurn → staRegenTotal 各 +10
+ *  - p20GuardTurns 独立倒计时：与铁壁 / 护盾底牌 / 超载力场共用 guard 槽时不互相延长
+ *  - 作为最终 staRegenTotal 包装层追加，确保赤面屠夫等回体倍率不会把 +10 打折
+ * ===================================================================== */
+(function () {
+  'use strict';
+  if (typeof staRegenTotal === 'function') {
+    var _staRegenTotal549 = staRegenTotal;
+    staRegenTotal = function () {
+      var v = _staRegenTotal549.apply(this, arguments);
+      var on = (typeof CB !== 'undefined' && CB && !CB.over && (CB.p20GuardTurns || 0) > 0 && CB.buffs && CB.buffs.guard > 0);
+      return v + (on ? 10 : 0);
+    };
+  }
 })();
 </script>
 </body></html>
