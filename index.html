@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.6</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.7</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -2183,6 +2183,30 @@ function skForget(id){
   addLog(`遗忘 ${CARDS[id].name} —— 技能书不退回（熟练度保留）`);
   toast(`已遗忘 ${CARDS[id].name}（书不退回）`); renderOverlay();
 }
+/* v5.4.7：从仓库直接使用物资（与随身 useBag 同规则：applyUse / 手动吃口粮），消耗品数量 −1 */
+function wUseCons(cid){
+ if(!st || st.dead || CB || !atHome() || !LOADOUT_OPEN) return;
+ if(!(st.ware.cons[cid]>0)) return;
+ const c=CARDS[cid]; if(!c) return;
+ if(c.ration){
+   st.ware.cons[cid]--; if(!st.ware.cons[cid]) delete st.ware.cons[cid];
+   st.starveFrom=null; st.starveH=null;
+   const parts=applyRationBuff(c);
+   if(st.hour<18) st.ateEarly=true;
+   addLog(`吃掉（手动）${c.name}${parts.length?' → '+parts.join(' · '):' —— 一顿'}`,'log-hi');
+   toast(`已食用 ${c.name}${parts.length?'：'+parts.join(' · '):' —— 一顿'}`);
+   renderOverlay(); return;
+ }
+ if(!usableNow(cid,false)){ toast('这个物品现在不能使用'); return; }
+ const u=c.use||{};
+ const hpFull=!u.hp || st.hp>=maxHp(), staFull=!u.sta || st.sta>=staMax();
+ if(hpFull && staFull && !u.ammo && !u.buff && !c.mood){ toast('生命与体力已满，未消耗道具'); return; }
+ const txt=applyUse(cid,false);
+ st.ware.cons[cid]--; if(!st.ware.cons[cid]) delete st.ware.cons[cid];
+ addLog(`用 ${c.name}${txt?'：'+txt:'。'}`);
+ toast(`已使用 ${c.name}${txt?'：'+txt:''}`);
+ renderOverlay();
+}
 function wConsTake(cid){
   if(!st.ware.cons[cid]) return;
   const c = CARDS[cid];
@@ -4223,7 +4247,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.4.6','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.4.7','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -4431,6 +4455,7 @@ function handleClick(e){
     if(a==='w-tobag') return wEquipToBag(+arg);
     if(a==='w-zc') return wZcTake(arg);
     if(a==='w-cons') return wConsTake(arg);
+    if(a==='w-use') return wUseCons(arg);   /* v5.4.7：仓库物资直接使用 */
     if(a==='w-pack') return wPackTake(arg);
     if(a==='w-openpack') return wOpenPack(arg);
     if(a==='lo-stashpacks') return loStashPacks();
@@ -12025,7 +12050,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<img class="brand-logo" src="assets/logo.webp" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><b>明日将至</b><small>v5.4.6</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b><small>v5.4.7</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12775,7 +12800,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.6"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.7"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
@@ -13341,7 +13366,9 @@ function consPane(groups){
      return record('pack-'+k,it,'仓库 · '+n+' 包',ops,{amount:n,sub:'未开 '+total+' 张',desc:'共 '+total+' 张未开卡。打开时逐张翻开，携带取 1 包（'+it.cards.length+' 张），占 1 格。',reason});
    }
    const inBag=ammo?st.loadout.bag.filter(x=>x.cid===id).length:0;
-   const ops=ammo?btn('开启','ammo-box-open',{arg:id,cls:'primary'})+(n+inBag>1?btn('全部开启','ammo-box-open-all',{arg:id}):''):btn('携带',act,{arg:id,cls:'primary',dis:!room});
+   /* v5.4.7：仓库里的物资也能直接使用（消耗品 / 口粮），不必先携带；弹药箱仍走「开启」换弹流程。 */
+   const canUse=!ammo&&(usableNow(id,false)||!!c.ration);
+   const ops=ammo?btn('开启','ammo-box-open',{arg:id,cls:'primary'})+(n+inBag>1?btn('全部开启','ammo-box-open-all',{arg:id}):''):(canUse?btn('使用','w-use',{arg:id,cls:'primary'})+btn('携带',act,{arg:id,dis:!room}):btn('携带',act,{arg:id,cls:'primary',dis:!room}));
    return record(act+'-'+id,it,'仓库 · '+supplies[tab]+' ×'+n,ops,{amount:n,reason:ammo&&inBag?'另有随身 '+inBag+' 箱，优先开启随身弹药箱。':reason});
  });
  return ['<div class="ar-filters">'+filters+'</div>',arr.length?cards(arr):empty('暂无'+supplies[tab],tab==='packs'?'带回未开卡后，可在随身容器中将卡包存入仓库。':'在外探索或开卡获取物资，也可把随身物资收回仓库。')];
