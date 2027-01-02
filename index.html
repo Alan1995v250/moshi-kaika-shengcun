@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.2</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.4</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -682,7 +682,7 @@ function newGame(){
     skills:[], skProf:{}, martial:null, martialStudy:0,
     loadout:{ equip:{weapon:{cid:'W-01',dur:10,plus:0}, armor:{cid:'W-04',dur:10,plus:0}}, bag:[] },
     ware:{ equips:[], zc:{}, cons:{}, packs:[], skills:{} },
-    ammo:[12,0,0,0,0], cross:1,
+    ammo:[12,0,0,0,0], cross:1, stones:0,   /* v5.4.4：强化石 */
     well:null, heat:0, patrolTook:[],
     starveFrom:null, starveH:null, hype:0, buffBattle:null,
     staRegenT:0, luck:0, ateEarly:false,          
@@ -1343,6 +1343,60 @@ function legendFirstCheck(pools, lvls){
   st.legendFirstDone = true;
   if(top <= 4) grantTrialRedBlade();
 }
+/* ==================== v5.4.4 · 强化石（重复装备分解 → 自选强化 / 维修） ====================
+   重复装备不再自动合并强化：按品质分解为强化石，玩家在「整备 → 装备」自选强化哪一件。
+   - 重复分解所得：白1 / 绿2 / 蓝4 / 紫8 / 金16 / 彩32 / 红64
+   - 每级强化消耗（每一级都一样，不递增）：白2 / 绿3 / 蓝6 / 紫12 / 金24 / 彩48 / 红96
+   - 强化上限按品质：白·绿·蓝 +5，紫·金 +4，彩 +3，红 +3
+   - 强化成功即把耐久回满；到上限后按钮变成「维修」（每级消耗的一半，向上取整，回满耐久）
+   - 机械飞升路线保持原样（重复→仓库→拆零件），不参与强化石 */
+var STONE_BY_LVL = [1,2,4,8,16,32,64];      /* 重复装备分解所得强化石 */
+var UPG_COST_BY_LVL = [2,3,6,12,24,48,96];  /* 每级强化消耗（各级一致） */
+var UPG_CAP_BY_LVL = [5,5,5,4,4,3,3];       /* 强化上限：白绿蓝 5 / 紫金 4 / 彩红 3 */
+function _lvlIdx(c){ var l = (c && c.lvl) | 0; return l<0?0:(l>6?6:l); }
+function stoneOf(c){ return STONE_BY_LVL[_lvlIdx(c)]; }
+function upgCostOf(c){ return UPG_COST_BY_LVL[_lvlIdx(c)]; }
+function upgCapOf(c){ return UPG_CAP_BY_LVL[_lvlIdx(c)]; }
+function fixCostOf(c){ return Math.max(1, Math.ceil(upgCostOf(c)/2)); }
+function gearMaxDur(c){ return (c && c.dur) || 10; }
+function gearNoWear(c){ return !!(isGunCard(c) || (c && c.inf)); }
+function gearByArg(arg){
+  if(typeof arg==='string' && arg.indexOf('e:')===0) return st.loadout.equip[arg.slice(2)];
+  return st.ware.equips[+arg];
+}
+/* 强化：未满级时消耗 1 级强化石 → +1 并把耐久回满；已满级时转交维修 */
+function wUpgrade(arg){
+  if(st.route==='jixie') return;
+  var it = gearByArg(arg); if(!it) return;
+  var c = CARDS[it.cid]; if(!c || c.form!=='equip') return;
+  var plus = it.plus||0, cap = upgCapOf(c);
+  if(plus >= cap) return wRepair(arg);
+  var cost = upgCostOf(c), have = st.stones||0;
+  if(have < cost){ toast('强化石不足：需要 '+cost+'，当前 '+have+'（重复装备会自动分解成强化石）'); return; }
+  st.stones = have - cost;
+  it.plus = plus + 1;
+  it.dur = gearMaxDur(c);
+  addLog('强化 '+c.name+' +'+it.plus+'（耗 '+cost+' 强化石 · 耐久回满，余 '+st.stones+'）', 'log-hi');
+  toast(c.name+' 强化至 +'+it.plus+' · 耐久回满');
+  renderOverlay();
+}
+/* 维修：满级装备耐久未满时消耗该品质每级消耗的一半（向上取整）→ 耐久回满 */
+function wRepair(arg){
+  if(st.route==='jixie') return;
+  var it = gearByArg(arg); if(!it) return;
+  var c = CARDS[it.cid]; if(!c || c.form!=='equip') return;
+  if(gearNoWear(c)){ toast(c.name+' 耐久无限，不需要维修'); return; }
+  var maxDur = gearMaxDur(c);
+  var cur = (it.dur==null) ? maxDur : it.dur;
+  if(cur >= maxDur){ toast(c.name+' 耐久已满（'+maxDur+'/'+maxDur+'）'); return; }
+  var cost = fixCostOf(c), have = st.stones||0;
+  if(have < cost){ toast('强化石不足：维修需要 '+cost+'，当前 '+have); return; }
+  st.stones = have - cost;
+  it.dur = maxDur;
+  addLog('维修 '+c.name+'（耗 '+cost+' 强化石 · 耐久回满 '+maxDur+'/'+maxDur+'，余 '+st.stones+'）', 'log-hi');
+  toast(c.name+' 已修复 · 耐久 '+maxDur+'/'+maxDur);
+  renderOverlay();
+}
 function applyCard(id){
   st.stats.opened++;
   st.got = st.got || {}; if(id && CARDS[id]) st.got[id] = (st.got[id]||0) + 1;   /* v3.1：获得记录（线索检索用） */
@@ -1426,14 +1480,15 @@ function applyCard(id){
     const same = st.ware.equips.findIndex(x=>x.cid===id);
     const held=st.loadout.equip[c.sub];
     const brief = c.sub==='armor' ? `（护甲 ${c.armor}）` : `（伤害 ${c.dmg}）`;   /* v2.31：开出防具/武器一眼看到数值 */
-    if(st.route!=='jixie' && held && held.cid===id){held.plus=Math.min(5,(held.plus||0)+1); held.dur=(c.dur||10); addLog(`${c.name}${brief} 已强化至 +${held.plus}，耐久全满`);return;}
-    if(st.route!=='jixie' && same>=0){
-      st.ware.equips[same].plus = Math.min(5,(st.ware.equips[same].plus||0)+1);st.ware.equips[same].dur=(c.dur||10);
-      addLog(`获得 ${tag} ${c.name}${brief} —— 同名重复，仓库里那件强化 +${st.ware.equips[same].plus}`, 'log-hi');
-    } else {
-      st.ware.equips.push({cid:id, dur:(c.dur||10), plus:0});
-      addLog(`获得 ${tag} ${c.name}${brief} —— 进仓库（整备 → 装备）`, 'log-hi');
+    /* v5.4.4：非机械路线 —— 同名重复不再自动强化，按品质分解为强化石，由玩家在整备里自选强化/维修 */
+    if(st.route!=='jixie' && ((held && held.cid===id) || same>=0)){
+      const gain = stoneOf(c);
+      st.stones = (st.stones||0) + gain;
+      addLog(`获得 ${tag} ${c.name}${brief} —— 重复，分解为强化石 +${gain}（共 ${st.stones} · 到整备里自选强化）`, 'log-hi');
+      return;
     }
+    st.ware.equips.push({cid:id, dur:(c.dur||10), plus:0});
+    addLog(`获得 ${tag} ${c.name}${brief} —— 进仓库（整备 → 装备）`, 'log-hi');
     return;
   }
 }
@@ -2217,6 +2272,7 @@ function inGovDanger(){
 }
 function patrolTick(dt){
   if(PATROL || CB || OPEN || OPEN_CHOICE || OPEN10 || LOADOUT_OPEN) return;
+  if(((st && st.day) || 1) <= 3) return;   /* v5.4.3：前三天不出巡逻队 */
   if(!inGovDanger()) return;
   const seg = Math.max(1, Math.round(dt/0.5));
   const p1 = PATROL_P * (st.heat > 0 ? 2 : 1);
@@ -2224,6 +2280,7 @@ function patrolTick(dt){
   if(Math.random() < hit) triggerPatrol();
 }
 function triggerPatrol(){
+  if(((st && st.day) || 1) <= 3) return;   /* v5.4.3：前三天不出巡逻队（兜底） */
   const n = fieldCards();
   const r = Math.random();
   let kind = 'normal', fee = PATROL_FEE;
@@ -4102,7 +4159,7 @@ function goalsPanel(){return `<p>${statsLine()}</p><h3>生存目标 · 完成四
 const MANUAL_CHAPTERS=[
  ['怎么玩','白天出门搜寻未开卡，天黑前回安全屋过夜，靠开卡与升级一天天活下去。','移动、搜索、开锁、战斗都会推进时间；08:00 和 18:00 自动用餐，22:00 前入睡可得「精神饱满」，24:00 没回家只能露宿。'],
  ['移动与搜索','点亮边的相邻格子移动，一步 30 分钟；点远处会自动规划路线。','河只能走桥，山不能通过。搜索房屋、开郊野箱或击败怪物都会得到<b>未开卡</b>，带回家在「开卡」里翻开。'],
- ['开卡与仓库','每 5 张未开卡装成一包，回家在「开卡」里翻开。','开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。开卡可选常规 / 精英 / 血月 / 传奇四色卡背，单抽或十连；卡背与池子详情显示的是<b>即时出卡率</b>（按当前幸运、已拥有携行具与奇物、当日物资权重实时计算，含携行具直出与类别回退）。'],
+ ['开卡与仓库','每 5 张未开卡装成一包，回家在「开卡」里翻开。','开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。开卡可选常规 / 精英 / 血月 / 传奇四色卡背，单抽或十连；卡背与池子详情显示的是<b>即时出卡率</b>（按当前幸运、已拥有携行具与奇物、当日物资权重实时计算，含携行具直出与类别回退）。<br>重复开到的武器 / 护甲不再自动强化，而是按品质分解为<b>强化石</b>（白1 / 绿2 / 蓝4 / 紫8 / 金16 / 彩32 / 红64）。到整备 → 装备里自选强化哪一件：每级消耗 白2 / 绿3 / 蓝6 / 紫12 / 金24 / 彩48 / 红96 石（各级一样），强化同时回满耐久；上限 白绿蓝 +5、紫金 +4、彩红 +3，到顶后按钮变成维修。'],
  ['属性与判定','属性与各系精通在「整备 → 技能」顶部查看。',['敏捷影响先手、闪避、暴击与命中。枪械必定先手（敌方抢先时仍先手，但命中 −20%），命中和伤害吃敏捷，不磨耐久，只吃不低于自身颜色的子弹。','开锁熟练：成功撬锁 +2、失败 +1，满 10 点升 1 级；技能「遗忘」退回技能书（再学回来不亏），重复技能书「研习」提升熟练。']],
  ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。',['每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。','近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。枪械施放刀系技能（劈 / 斩 / 突刺，如「湮灭」）按 50% 基础攻击结算；弩（弓弩）不能施展近战技能，只用于普攻射击。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。','敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。蓄力或重击回合被单次打掉 ≥35% 生命上限会「破势」：打断并眩晕 2 回合（按削血上限生效前的原始伤害判定；被眩晕或霸体挣脱都不会恢复被打断的蓄力）。第 5 回合起敌人会越来越狂暴。','每场战斗结束后会检查主武器：损坏或没有可用子弹会弹窗提醒。']],
  ['吃饭与睡觉','08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。','没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。'],
@@ -4166,7 +4223,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.4.2','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.4.4','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -4369,6 +4426,8 @@ function handleClick(e){
   if(LOADOUT_OPEN){
     if(a==='lo-close'){ if(st.guideBag===1) st.guideBag=2; LOADOUT_OPEN=false; render(); return; }
     if(a==='w-equip') return wEquipToSlot(+arg);
+    if(a==='w-up') return wUpgrade(arg);   /* v5.4.4：强化（满级后自动转维修） */
+    if(a==='w-fix') return wRepair(arg);   /* v5.4.4：维修（满级装备） */
     if(a==='w-tobag') return wEquipToBag(+arg);
     if(a==='w-zc') return wZcTake(arg);
     if(a==='w-cons') return wConsTake(arg);
@@ -4416,6 +4475,7 @@ function resume(){
  if(st.route===undefined) st.route=null; if(st.routeStage===undefined) st.routeStage=0;
  if(st.unknown===undefined) st.unknown = st.route ? {route: st.route, awake:true} : null;   /* 旧 v3.0 已激活路线 → 视为初见进化已发生 */
  if(st.spiPts===undefined) st.spiPts = 0;   /* v3.2：补隐藏心绪累积 */
+ if(st.stones===undefined) st.stones = 0;   /* v5.4.4：旧档补强化石 */
  if(st.evoVer!==3){   /* v3.3-kimi：修仙属性门槛随首次异象成长同步上调，老档未觉醒线索重算并尊重已拿过的首次记录 */
    const oldVer = st.evoVer;
    st.evoVer=3;
@@ -6880,7 +6940,7 @@ routeInfoText = function () {
         }
         if (c.stun > 0 && Math.random() < CFG.b.tideTenacity) {
           c.stun = 0;
-          /* v5.5：挣脱眩晕 ≠ 恢复蓄力/重击；与 apex 同规则，把已蓄的动作降回普通攻击 */
+          /* v5.4+：挣脱眩晕 ≠ 恢复蓄力/重击；与 apex 同规则，把已蓄的动作降回普通攻击 */
           if (c.intent === 'charge' || c.intent === 'heavy') c.intent = 'atk';
           cLog('潮汐之兽从眩晕中挣脱！');
         }
@@ -10045,6 +10105,7 @@ routeInfoText = function () {
   }
   patrolTick = function (dt) {
     if (PATROL || CB || OPEN || OPEN_CHOICE || OPEN10 || LOADOUT_OPEN) return;
+    if (((st && st.day) || 1) <= 3) return;   /* v5.4.3：前三天不出巡逻队 */
     if (!inGovDanger()) return;
     var PT = EV.patrol || {};
     var seg = Math.max(1, Math.round(dt / PT.sliceHours));
@@ -11950,7 +12011,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<img class="brand-logo" src="assets/logo.webp" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><b>明日将至</b><small>v5.4.2</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b><small>v5.4.4</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12700,7 +12761,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.2"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.4"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
@@ -12753,7 +12814,7 @@ aside .rod{display:none}
 }
 @media(max-height:540px){.v5-book .v5-cover{height:84px}.v5-book .v5-wordmark{font-size:32px}.v5-cover .v5-coordinates{display:none}}
 @media(prefers-reduced-motion:reduce){#side *,#top *,.v5-book *,.v5-index *,.panel:has(>.present) .present *,#land .pulse{animation:none!important;transition:none!important}}
-/* v5.5 · 新主视觉 Logo：附件透明底图裁去透明留白后的 logo.png（520×500，1.04:1），可随容器缩放 */
+/* v5.4+ · 新主视觉 Logo：附件透明底图裁去透明留白后的 logo.png（520×500，1.04:1），可随容器缩放 */
 #top{padding-top:6px;padding-bottom:6px}
 #top .brand{gap:10px}
 #top .brand-logo{display:block;flex:none;height:66px;width:auto;aspect-ratio:520/500;object-fit:contain;padding:2px;border-radius:50%;background:radial-gradient(circle,rgba(246,229,186,.96) 0%,rgba(234,211,160,.8) 54%,rgba(198,157,92,.28) 76%,rgba(160,118,58,0) 82%);filter:drop-shadow(0 2px 5px rgba(0,0,0,.58));user-select:none;-webkit-user-drag:none}
@@ -13138,6 +13199,41 @@ const ui={side:'stock',group:'all',packs:false,key:'',entries:new Map(),cache:ne
 const packMode=it=>it.kind==='pack';
 const equipped=slot=>(slot==='rig'||slot==='pack')?(st[slot]?{cid:st[slot]}:null):st.loadout.equip[slot];
 const canWield=c=>!(st.route==='yibian'&&c.sub==='weapon'&&isGunCard(c));
+/* v5.4.4 强化石：整备台里的强化 / 维修按钮与说明（数值来自主脚本 stoneOf/upgCostOf/upgCapOf/fixCostOf） */
+function enhanceText(it){
+ const c=CARDS[it.cid];if(!c||c.form!=='equip')return '';
+ const plus=it.plus||0,cap=Math.max(upgCapOf(c),plus),gain=plus?(' · 当前'+(c.sub==='armor'?'护甲 '+(c.armor+plus):'伤害 '+(c.dmg*(1+0.1*plus)).toFixed(1))):'';
+ if(plus>=cap){
+  if(gearNoWear(c))return '强化 +'+plus+'/'+cap+'（已满）';
+  const maxDur=gearMaxDur(c),cur=(it.dur==null?maxDur:it.dur);
+  return '强化 +'+plus+'/'+cap+gain+'（已满）· 维修 '+fixCostOf(c)+' 石回满耐久（当前 '+cur+'/'+maxDur+'）';
+ }
+ return '强化 +'+plus+'/'+cap+gain+' · 下一级 '+upgCostOf(c)+' 石（'+(c.sub==='armor'?'+1 护甲':'伤害 +10%')+' · 耐久回满）';
+}
+function enhanceOps(it,arg){
+ const c=CARDS[it.cid];if(st.route==='jixie'||!c||c.form!=='equip')return '';
+ const plus=it.plus||0,cap=upgCapOf(c),have=st.stones||0;
+ if(plus>=cap){
+  if(gearNoWear(c))return btn('已强化满','w-up',{dis:true});
+  const cost=fixCostOf(c),maxDur=gearMaxDur(c),cur=(it.dur==null?maxDur:it.dur),full=cur>=maxDur;
+  return btn('维修 '+cost+' 石','w-fix',{arg,cls:(full||have<cost)?'':'primary',dis:full||have<cost});
+ }
+ const cost=upgCostOf(c);
+ return btn('强化 '+cost+' 石','w-up',{arg,cls:have>=cost?'primary':'',dis:have<cost});
+}
+function enhanceReason(it){
+ const c=CARDS[it.cid];if(st.route==='jixie'||!c||c.form!=='equip')return '';
+ const plus=it.plus||0,cap=upgCapOf(c),have=st.stones||0;
+ if(plus>=cap){
+  if(gearNoWear(c))return '';
+  const maxDur=gearMaxDur(c),cur=(it.dur==null?maxDur:it.dur);
+  if(cur>=maxDur)return '耐久已满（'+maxDur+'/'+maxDur+'），无需维修。';
+  if(have<fixCostOf(c))return '维修需 '+fixCostOf(c)+' 强化石，当前只有 '+have+'。';
+  return '';
+ }
+ if(have<upgCostOf(c))return '强化需 '+upgCostOf(c)+' 强化石，当前只有 '+have+'（重复装备会自动分解为强化石）。';
+ return '';
+}
 function fit(it){
  const c=CARDS[it.cid],k=(c.size||[1,1]).join()+'-'+!!c.noPocket+'-'+packMode(it);
  if(!ui.cache.has(k))ui.cache.set(k,layoutItems([...st.loadout.bag,it]).overflow.length===0);
@@ -13146,8 +13242,10 @@ function fit(it){
 function record(key,it,source,ops,extra={}){
  const c=CARDS[it.cid],p=packMode(it),lv=p?PACK_LVL[packKind(it)]:c.lvl;
  const name=p?PACK_NAME[packKind(it)]:c.name+(it.plus?' +'+it.plus:'');
- const desc=label(it).split('｜').slice(1).join(' · ');
+ let desc=label(it).split('｜').slice(1).join(' · ');
+ if(extra.more)desc+=(desc?' · ':'')+extra.more;
  const data={key,it,c,lv,name,source,ops,desc,amount:1,reason:'',...extra};
+ delete data.more;
  if(p&&!extra.desc)data.desc=it.cards.length+' 张未开卡 · 回到安全屋开卡';
  ui.entries.set(key,data);
  return data;
@@ -13175,7 +13273,9 @@ function kitPane(L,used,total){
  const slots=Object.entries(slotName).map(([key,title])=>{
    const it=equipped(key);
    if(!it)return '<button class="ar-vacancy" data-act="gear-tab" data-arg="gear" data-slot="'+key+'">'+mark(key)+'<span class="ar-caption"><small>'+title+'</small><b>未穿戴 ＋</b></span></button>';
-   const d=record('eq-'+key,it,'已穿戴 · '+title,btn('卸下','lo-unequip',{arg:key,cls:'primary'}));
+   const c=CARDS[it.cid],equip=c.form==='equip';
+   const ops=(equip?enhanceOps(it,'e:'+key):'')+btn('卸下','lo-unequip',{arg:key,cls:equip?'':'primary'});
+   const d=record('eq-'+key,it,'已穿戴 · '+title,ops,{more:equip?enhanceText(it):'',reason:equip?enhanceReason(it):''});
    return card(d,'<span class="ar-caption"><small>'+title+' · '+conditionText(it)+'</small><b>'+esc(d.name)+'</b></span>','ar-eq');
  }).join('');
  const bag=st.loadout.bag,packCount=bag.filter(packMode).length;
@@ -13190,19 +13290,20 @@ function kitPane(L,used,total){
    }).join('');
    return '<div class="ar-box"><small>'+b.name+' <b>'+n+'/'+b.cells.length+' 格</b></small><div class="ar-bag" style="--n:'+b.cols+'">'+grid+items+'</div></div>';
  }).join('');
- return '<div class="ar-kit">'+profile+line('已穿戴','护甲 '+armorVal()+' · 敏捷 '+st.attrs.agi)+'<div class="ar-grid-equipped">'+slots+'</div>'+line('随身容器','已用 '+used+'/'+total+' 格 · 余 '+(total-used)+' 格')+'<div class="ar-containers'+(L.boxes.length===3?' ar-all':'')+'">'+containers+'</div>'+(packCount?btn('卡包全部存入仓库 · '+packCount+' 包','lo-stashpacks'):'')+'<p class="ar-note">选中物品查看详情。胸挂能放单列短物，背包能放长物，口袋只收单格物品。</p></div>';
+ return '<div class="ar-kit">'+profile+line('已穿戴','护甲 '+armorVal()+' · 敏捷 '+st.attrs.agi+(st.route==='jixie'?'':' · 强化石 '+(st.stones||0)))+'<div class="ar-grid-equipped">'+slots+'</div>'+line('随身容器','已用 '+used+'/'+total+' 格 · 余 '+(total-used)+' 格')+'<div class="ar-containers'+(L.boxes.length===3?' ar-all':'')+'">'+containers+'</div>'+(packCount?btn('卡包全部存入仓库 · '+packCount+' 包','lo-stashpacks'):'')+'<p class="ar-note">选中物品查看详情。胸挂能放单列短物，背包能放长物，口袋只收单格物品。</p></div>';
 }
 function gearPane(gear){
  const counts={all:gear.length,weapon:0,armor:0,rig:0,pack:0};
  gear.forEach(o=>counts[CARDS[o.it.cid].sub]++);
  const filters=Object.entries(groupNames).map(([k,t])=>'<button type="button" data-filter="'+k+'" class="'+(k===ui.group?'primary':'')+'" aria-pressed="'+(k===ui.group)+'">'+t+'<small>'+counts[k]+'</small></button>').join('');
  const arr=gear.filter(o=>ui.group==='all'||CARDS[o.it.cid].sub===ui.group).map(({it,i})=>{
-   const c=CARDS[it.cid],carrier=c.form==='carrier',deny=!canWield(c),room=carrier||fit(it);
-   const reason=[deny?'血肉路线不能装备枪械。':'',room?'':'携带需要 '+(c.size||[1,1]).join('×')+' 空位，当前容器放不下。'].join('');
-   const ops=carrier?btn('穿戴','wear',{arg:it.cid,cls:'primary'}):btn('装备','w-equip',{arg:i,cls:deny?'':'primary',dis:deny})+btn('携带','w-tobag',{arg:i,cls:deny?'primary':'',dis:!room});
-   return record((carrier?'closet-':'wh-')+i+'-'+it.cid,it,'仓库 · '+slotName[c.sub],ops,{reason,sub:slotName[c.sub]+' · '+conditionText(it)});
+   const c=CARDS[it.cid],carrier=c.form==='carrier',equip=c.form==='equip',deny=!canWield(c),room=carrier||fit(it);
+   const reason=[deny?'血肉路线不能装备枪械。':'',room?'':'携带需要 '+(c.size||[1,1]).join('×')+' 空位，当前容器放不下。',equip?enhanceReason(it):''].filter(Boolean).join(' ');
+   const ops=(equip?enhanceOps(it,i):'')+(carrier?btn('穿戴','wear',{arg:it.cid,cls:'primary'}):btn('装备','w-equip',{arg:i,cls:deny?'':'primary',dis:deny})+btn('携带','w-tobag',{arg:i,cls:deny?'primary':'',dis:!room}));
+   return record((carrier?'closet-':'wh-')+i+'-'+it.cid,it,'仓库 · '+slotName[c.sub],ops,{reason,sub:slotName[c.sub]+' · '+conditionText(it)+(equip&&(it.plus||0)>0?' · 强化 +'+it.plus+'/'+Math.max(upgCapOf(c),it.plus||0):''),more:equip?enhanceText(it):''});
  });
- return ['<div class="ar-filters">'+filters+'</div>',arr.length?cards(arr):empty('暂无'+(ui.group==='all'?'备用装备':groupNames[ui.group]),'探索街区，把未开卡带回安全屋。开出的装备和卸下的物品会存放在这里。')];
+ const stoneBar=st.route==='jixie'?'':'<div class="ar-line">强化石<small>余 '+(st.stones||0)+' · 重复装备自动分解</small></div>';
+ return ['<div class="ar-filters">'+filters+'</div>',stoneBar+(arr.length?cards(arr):empty('暂无'+(ui.group==='all'?'备用装备':groupNames[ui.group]),'探索街区，把未开卡带回安全屋。开出的装备和卸下的物品会存放在这里。'))];
 }
 function consPane(groups){
  const tab=ui.packs?'packs':window.v423ConsTab();
@@ -15770,6 +15871,106 @@ input,textarea,select{user-select:text;-webkit-user-select:text}
   }catch(e){if(window.console)console.error(e)}
   return r;
  };
+})();
+</script>
+<script>
+/* ==================== v5.4.3 · 击穿 → 易伤（2 回合）+ 前三天不刷巡逻队 ==================== */
+(function v543PierceVuln(){
+ 'use strict';
+ var VULN_TURNS = 2;          /* 击穿后易伤覆盖的玩家行动回合数 */
+ var VULN_CAP_PCT = 1.0;      /* 易伤上限 +100% */
+
+ /* 当前敌人的单回合承伤上限比例：apex 28% / 潮汐 34% */
+ function lockCapPct(cb){
+  try {
+   if (cb._apexMech40 && typeof PRESS40 !== 'undefined' && PRESS40.enabled && PRESS40.apexTurnLossCap > 0) return PRESS40.apexTurnLossCap;
+   if (cb._t422Tide && window.V422_CFG && window.V422_CFG.enabled && window.V422_CFG.b && window.V422_CFG.b.tideTurnLossCap > 0) return window.V422_CFG.b.tideTurnLossCap;
+  } catch (e) {}
+  return 0;
+ }
+
+ /* ---------- 1. 易伤增伤 + 击穿判定（最外层包装 dmgEnemy422） ---------- */
+ if (typeof dmgEnemy422 === 'function') {
+  var _dmg543 = dmgEnemy422;
+  dmgEnemy422 = function (cb, d) {
+   var d0 = d;   /* 未经易伤加成的原始伤害：击穿只按它判定，避免易伤自我刷新成永久 */
+   /* 1a) 易伤增伤：仍处于易伤期 → 本次原始伤害 ×(1+易伤) */
+   try {
+    if (cb && d > 0 && cb._vulnT > 0 && cb._vulnP > 0) {
+     d = Math.round(d * (1 + cb._vulnP));
+     arguments[1] = d;
+    }
+   } catch (e) {}
+   var before = 0;
+   try { before = (cb && typeof cb.hp === 'number') ? cb.hp : 0; } catch (e) {}
+   var res = _dmg543.apply(this, arguments);
+   /* 1b) 击穿：单次原始伤害被单回合承伤上限夹断（溢出被吞）→ 施加/刷新易伤 */
+   try {
+    if (cb && d0 > 0 && before > 0 && !cb.over) {
+     var capPct = lockCapPct(cb);
+     if (capPct > 0) {
+      var cap = Math.round((cb.max || 0) * capPct);
+      var start = (cb._turnStartHp != null) ? cb._turnStartHp : before;
+      var floor = Math.max(0, Math.round(start - cap));
+      var rawAfter = before - d0;
+      if (cap > 0 && floor > 0 && d0 > cap && rawAfter < floor) {
+       var overflow = floor - rawAfter;
+       var pct = Math.min(VULN_CAP_PCT, Math.max(0.05, Math.round(overflow / cap * 100) / 100));
+       var had = (cb._vulnT > 0);
+       var oldP = cb._vulnP || 0;
+       cb._vulnT = VULN_TURNS;
+       cb._vulnP = pct;
+       cb._vulnFresh = true;               /* 击穿这一回合不扣持续时间 */
+       var tk = (cb.turns == null ? -1 : cb.turns);
+       if ((!had || pct > oldP + 0.001) && cb._vulnLogTurn !== tk) {
+        cb._vulnLogTurn = tk;
+        if (typeof cLog === 'function') {
+         cLog('⚡ 击穿！' + (cb.name || '敌方') + ' 承伤上限被打穿（溢出 ' + overflow + '）—— 陷入「易伤」：接下来 ' + VULN_TURNS + ' 回合受到伤害 +' + Math.round(pct * 100) + '%');
+        }
+       }
+      }
+     }
+    }
+   } catch (e) {}
+   return res;
+  };
+ }
+
+ /* ---------- 2. 易伤计时（每个玩家行动结束扣 1 回合，击穿当回合不扣） ---------- */
+ if (typeof cAfter === 'function') {
+  var _after543 = cAfter;
+  cAfter = function () {
+   try {
+    var cb = (typeof CB !== 'undefined') ? CB : null;
+    if (cb && !cb.over) {
+     if (cb._vulnFresh) cb._vulnFresh = false;
+     else if (cb._vulnT > 0) {
+      cb._vulnT--;
+      if (cb._vulnT <= 0) { cb._vulnT = 0; cb._vulnP = 0; cb._vulnLogTurn = -1; }
+     }
+    }
+   } catch (e) {}
+   return _after543.apply(this, arguments);
+  };
+ }
+
+ /* ---------- 3. 战斗面板常驻提示：易伤状态一眼可见 ---------- */
+ if (typeof fight === 'function') {
+  var _fight543 = fight;
+  fight = function () {
+   var html = _fight543.apply(this, arguments);
+   try {
+    var c = (typeof CB !== 'undefined') ? CB : null;
+    if (c && !c.over && c._vulnT > 0 && html && html.indexOf('v543-vuln') < 0) {
+     var txt = '易伤 · ' + (c.name || '敌方') + '：接下来 ' + c._vulnT + ' 回合受到伤害 +' + Math.round((c._vulnP || 0) * 100) + '%（击穿触发）';
+     var box = '<div class="intent v543-vuln" style="background:#4a2b12;color:#ffd9a0">' + txt + '</div>';
+     if (html.indexOf('<div class="energy">') >= 0) html = html.replace('<div class="energy">', box + '<div class="energy">');
+     else html = html + box;
+    }
+   } catch (e) {}
+   return html;
+  };
+ }
 })();
 </script>
 </body></html>
