@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.10</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.11</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -340,10 +340,10 @@ const CARDS = {
   /* v2.35：五级弹药箱数量统一固定 +6 发（区别只在子弹级别，不在数量） */
   'S-W4':{lvl:0,name:'弹匣盒',form:'supply',size:[1,1],use:{ammo:6},desc:'打开后白色子弹 +6（需使用才计入弹药）'},
   'S-G1':{lvl:1,name:'急救包',form:'supply',size:[1,1],use:{hp:45},desc:'回血 +45（瞬发）'},
-  'S-G2':{lvl:1,name:'体力药剂',form:'supply',size:[1,1],use:{sta:35},desc:'战斗瞬发 · 体力 +35（不占回合）'},
+  'S-G2':{lvl:1,name:'体力药剂',form:'supply',size:[1,1],use:{sta:55},desc:'战斗瞬发 · 体力 +55（不占回合）'},
   'S-G3':{lvl:1,name:'战地急救包',form:'supply',size:[1,1],use:{hp:60},desc:'回血 +60（瞬发）'},
   'S-G4':{lvl:1,name:'弹药箱',form:'supply',size:[1,1],use:{ammo:6},desc:'打开后绿色子弹 +6（需使用才计入弹药）'},
-  'S-G5':{lvl:1,name:'肾上腺素',form:'supply',size:[1,1],use:{sta:50},desc:'战斗瞬发 · 体力 +50（不占回合）'},
+  'S-G5':{lvl:1,name:'肾上腺素',form:'supply',size:[1,1],use:{sta:30,hp:20},desc:'战斗瞬发 · 体力 +30 · 回血 +20（不占回合）'},
   'S-G6':{lvl:1,name:'止血喷雾',form:'supply',size:[1,1],use:{hp:30},desc:'回血 +30（瞬发）'},
   'S-G7':{lvl:1,name:'营养液',form:'supply',size:[1,1],use:{hp:15,sta:15},desc:'回血 +15（瞬发）· 战斗中另 +15 体力'},
   'S-G8':{lvl:1,name:'能量冲剂',form:'supply',size:[1,1],use:{buff:{dmg:1.10,hit:10,label:'下一战：伤 +10% · 命 +10%'}},desc:'战斗外使用 · 下一场战斗 伤害 +10% · 命中 +10%'},
@@ -4261,7 +4261,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.4.10','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.4.11','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -7375,8 +7375,8 @@ routeInfoText = function () {
   CARDS['S-G6'].desc = '战斗外使用 · 下一场战斗 每回合回血 +4';
 
   /* ---------- 4. 回体数值上抬 ---------- */
-  CARDS['S-G2'].use.sta = 40; CARDS['S-G2'].desc = '战斗瞬发 · 体力 +40（不占回合）';
-  CARDS['S-G5'].use.sta = 55; CARDS['S-G5'].desc = '战斗瞬发 · 体力 +55（不占回合）';
+  CARDS['S-G2'].use.sta = 55; CARDS['S-G2'].desc = '战斗瞬发 · 体力 +55（不占回合）';
+  CARDS['S-G5'].use = { sta: 30, hp: 20 }; CARDS['S-G5'].desc = '战斗瞬发 · 体力 +30 · 回血 +20（不占回合）';
   CARDS['S-B4'].use.sta = 70; CARDS['S-B4'].desc = '战斗瞬发 · 体力 +70（不占回合）';
   CARDS['P-13'].use.sta = 95; CARDS['P-13'].desc = '战斗瞬发 · 体力 +95（不占回合）';
   CARDS['L-W1'].use.sta = 20; CARDS['L-W1'].desc = '战斗瞬发 · 体力 +20';
@@ -12064,7 +12064,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<img class="brand-logo" src="assets/logo.webp" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><b>明日将至</b><small>v5.4.10</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b><small>v5.4.11</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12814,7 +12814,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.10"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.11"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
