@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.12</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b292b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="明日将至"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/webp" href="assets/logo.webp"><title>明日将至 · v5.4.13</title><style>:root{--ink:#372814;--teal:#143636;--sand:#ffdfa0;--edge:#b88b45;--font:"STKaiti","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;--paper:radial-gradient(ellipse at 54% 46%,#f9edcb9c,#e7cb9044 58%,#9a5b2044 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23s)' d='M0 0H185V185H0z'/%3E%3C/svg%3E") 0 0/185px,#ead3a0}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#93683180 transparent}
 body{margin:0;background:#241711;color:var(--ink);font:15px/1.5 "Microsoft Yahei","Noto Sans CJK SC",sans-serif}
 body:where([data-time]):before{content:"";position:fixed;inset:0;z-index:-2;background:url('@@DSH_ART_BODY_v233@@') center/100% 100% no-repeat}
@@ -3292,6 +3292,16 @@ function hurtPlayer(raw, txt, heavy){
 function cMobAct(isFirst){
   if(!CB) return;
   CB.staggerUsed = false;
+  /* v5.4.13：破势是独立于普通眩晕的强制打断。无论最后一击是否附带震慑/修仙眩晕、
+     也无论敌人是否有霸体/潮汐挣脱，都必定只让当前这次蓄力/重击作废，且仅跳过这一次行动。 */
+  if(CB._burstBreak432){
+    CB._burstBreak432 = false;
+    CB.stun = 0;
+    CB.pendingHeavy = false;
+    if(CB.intent === 'charge' || CB.intent === 'heavy') CB.intent = 'atk';
+    cLog(`${CB.name} 被破势打断 —— 本回合无法行动`);
+    return;
+  }
   if(CB.stun > 0){
     CB.stun--;
     CB.pendingHeavy = false;
@@ -4199,7 +4209,7 @@ const MANUAL_CHAPTERS=[
  ['移动与搜索','点亮边的相邻格子移动，一步 30 分钟；点远处会自动规划路线。','河只能走桥，山不能通过。搜索房屋、开郊野箱或击败怪物都会得到<b>未开卡</b>，带回家在「开卡」里翻开。'],
  ['开卡与仓库','每 5 张未开卡装成一包，回家在「开卡」里翻开。','开出的装备、物资、技能书进仓库，属性卡与奇物直接生效。在家点「整备」换装备、带物资：口袋 5 格 + 胸挂 + 背包就是随身容量。开卡可选常规 / 精英 / 血月 / 传奇四色卡背，单抽或十连；卡背与池子详情显示的是<b>即时出卡率</b>（按当前幸运、已拥有携行具与奇物、当日物资权重实时计算，含携行具直出与类别回退）。<br>重复开到的武器 / 护甲不再自动强化，而是按品质分解为<b>强化石</b>（白1 / 绿2 / 蓝4 / 紫8 / 金16 / 彩32 / 红64）。到整备 → 装备里自选强化哪一件：每级消耗 白2 / 绿3 / 蓝6 / 紫12 / 金24 / 彩48 / 红96 石（各级一样），强化同时回满耐久；上限 白绿蓝 +5、紫金 +4、彩红 +3，到顶后按钮变成维修。'],
  ['属性与判定','属性与各系精通在「整备 → 技能」顶部查看。',['敏捷影响先手、闪避、暴击与命中。枪械必定先手（敌方抢先时仍先手，但命中 −20%），命中和伤害吃敏捷，不磨耐久，只吃不低于自身颜色的子弹。','开锁熟练：成功撬锁 +2、失败 +1，满 10 点升 1 级；技能「遗忘」退回技能书（再学回来不亏），重复技能书「研习」提升熟练。']],
- ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。',['每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。','近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。枪械施放刀系技能（劈 / 斩 / 突刺，如「湮灭」）按 50% 基础攻击结算；弩（弓弩）不能施展近战技能，只用于普攻射击。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。','敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。蓄力或重击回合被单次打掉 ≥35% 生命上限会「破势」：打断并眩晕 2 回合（按削血上限生效前的原始伤害判定；被眩晕或霸体挣脱都不会恢复被打断的蓄力）。第 5 回合起敌人会越来越狂暴。','每场战斗结束后会检查主武器：损坏或没有可用子弹会弹窗提醒。']],
+ ['战斗','回合制：普攻耗体力，防守减伤，闪避每场 2 次（耗体 6，闪开可反击），待机回体。',['每回合恢复 8 点体力；普攻、技能、防守、闪避、撤离都要消耗体力。','近战武器磨损耐久；枪械不磨耐久，只吃不低于枪械颜色的子弹（先耗最低级）。枪械施放刀系技能（劈 / 斩 / 突刺，如「湮灭」）按 50% 基础攻击结算；弩（弓弩）不能施展近战技能，只用于普攻射击。弹药箱要先打开才计入随身弹药；换枪时没有可用子弹会弹出缺弹提醒。','敌人蓄力后是重击，可防守或闪避；猛扑必中，只能防守或硬吃。蓄力或重击回合被单次打掉 ≥35% 生命上限会「破势」：必定打断当前这次蓄力/重击，并让敌人本回合无法行动（按削血上限生效前的原始伤害判定；破势打断不可被霸体或潮汐挣脱，也不附带下回合眩晕）。第 5 回合起敌人会越来越狂暴。','每场战斗结束后会检查主武器：损坏或没有可用子弹会弹窗提醒。']],
  ['吃饭与睡觉','08:00 和 18:00 自动吃口粮；22:00 前在安全屋睡下，次日头两场战斗「精神饱满」。','没口粮会饿肚子、掉命中与伤害。24:00 还没回家只能露宿，会掉耐久也可能被夜袭。回家睡觉会直接跳到次日 08:00。'],
  ['门、锁与卡池','撬锁、钥匙卡或砸门进屋，开门方式会改变屋里的卡池。','打开后该屋卡池升半级，搜出的卡约一半来自精英池、一半来自常规池；撬锁失败会损坏锁芯，只能改砸门或离开。'],
  ['悬赏、地标与变强','开卡拿更好的武器、护甲、技能书和属性；升级与使用武器都会提升对应精通。',['三处地标首次搜索有额外奖励：医院治疗 25、农贸两份口粮、学校开锁熟练 +5。','悬赏每天刷新在离安全屋 3～10 格，避开地标、红雾、首领与当前所在格；地图上的悬赏令图标标出目标，可用「地标寻路」规划路线。','第 9 天后夜里可能出现血月：怪物更强，掉落也更好。触发超凡进化后，打开顶部「进化」面板查看本路线的成长与突破条件。']],
@@ -4261,7 +4271,7 @@ function renderOverlay(){
  if(m.type==='skills')return show('幸存者档案',skillBook(),close);
  if(m.type==='evolve')return show((st.unknown && !st.unknown.awake) ? '未知物品' : '进化', evolvePanel(), close, (st.unknown && st.unknown.awake) ? 'wide' : '');
  if(m.type==='mutworld')return show('世界大异变 · 生态与资源', worldMutPanelHtml(), close, 'wide');
- if(m.type==='menu')return show('明日将至 · v5.4.12','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
+ if(m.type==='menu')return show('明日将至 · v5.4.13','<p>'+statsLine()+'</p><p>'+(saveOK?'此浏览器已自动保存进度。更换文件路径、浏览器或清理网站数据可能使进度不可用。':'浏览器禁用了本地存储，当前进度仅在本页有效。')+'</p>',close+btn('导出 / 导入存档','save-io')+btn('重新开始','reset-check',{cls:'warn'}));
  if(m.type==='reset-check')return show('放弃本局？','<p>重开后当前地图和存档会被新周目替换。</p>',close+btn('确定重开','restart',{cls:'warn'}));
  if(m.type==='item'){
   const it=m.it,c=CARDS[it.cid],usable=c.ration||c.form==='equip'||usableNow(it.cid,false);
@@ -6338,7 +6348,8 @@ cStartTurn = function () {
 /* apex 高阶霸体：在敌方行动前按概率挣脱眩晕（不改动玩家技能函数本体） */
 const _cAfterP40 = cAfter;
 cAfter = function () {
-  if (CB && CB._apexMech40 && PRESS40.enabled && PRESS40.apexTenacity > 0 && CB.stun > 0) {
+  /* v5.4.13：破势打断不可被高阶霸体立刻挣脱 */
+  if (CB && CB._apexMech40 && PRESS40.enabled && PRESS40.apexTenacity > 0 && CB.stun > 0 && !CB._burstBreak432) {
     if (Math.random() < PRESS40.apexTenacity) {
       CB.stun = 0;
       /* v5.3 修复：霸体挣脱眩晕 ≠ 恢复蓄力。打断时已作废的蓄力/重击不再回炉 */
@@ -6977,7 +6988,8 @@ routeInfoText = function () {
           c._tidePhase = 2;
           cLog(`「潮汐之兽」进入第二阶段 · 狂潮！重击升级为「狂潮重击」×${CFG.b.tidePhase2Heavy}（仍先蓄力一回合预告，可眩晕/闪避/防守应对）`);
         }
-        if (c.stun > 0 && Math.random() < CFG.b.tideTenacity) {
+        /* v5.4.13：破势打断不可被潮汐之兽立刻挣脱，也不附带下回合眩晕 */
+        if (c.stun > 0 && !c._burstBreak432 && Math.random() < CFG.b.tideTenacity) {
           c.stun = 0;
           /* v5.4+：挣脱眩晕 ≠ 恢复蓄力/重击；与 apex 同规则，把已蓄的动作降回普通攻击 */
           if (c.intent === 'charge' || c.intent === 'heavy') c.intent = 'atk';
@@ -9852,7 +9864,7 @@ routeInfoText = function () {
     const burstNeed = Math.max(1, Math.ceil((c.max || 0) * BURST.thresholdPct));
     const intent = c.stun ? '眩晕 · 无法行动' : ({ charge: '正在蓄力 · 下回合重击', combo: '连击 · 两次攻击', heavy: '重击 · 本回合高伤害', pounce: '猛扑 · 必中', atk: m.normal })[c.intent];
     /* v4.3.3：意图只陈述事实，不给「建议防守/闪避」；机制提醒放到更小的字号 */
-    const intentTip = c.stun ? '' : ({ charge: '本回合打掉 ≥' + burstNeed + ' 可打断并眩晕（仅蓄力阶段有效）', combo: '闪避只躲首击', heavy: '', pounce: '', atk: '' })[c.intent] || '';
+    const intentTip = c.stun ? '' : ({ charge: '本回合打掉 ≥' + burstNeed + ' 可破势打断，使敌人本回合无法行动（仅蓄力/重击阶段有效）', combo: '闪避只躲首击', heavy: '', pounce: '', atk: '' })[c.intent] || '';
     const p = strikePlan(1, 0), ci = critInfo(), w = weaponInfo();
     const title = '<div class="between fighttitle">遭遇战　·　第 ' + (c.turns + 1) + ' 回合 '
       + (c.enemyFirst ? '· 敌方先手' : (c.gunFirst ? (c.gunPreempt ? '· 你先手（枪械强抢先 · 命中 −' + GUN_PREEMPT_HIT + '%）' : '· 你先手（枪械必定先手）') : '· 你先手'))
@@ -10021,7 +10033,7 @@ routeInfoText = function () {
  *  均来自 numbers_432.json 及 v432_numbers.js 的运行时同步。
  *  1) 前 N 天怪物 / 悬赏强度下调（按天系数，超过 early.maxDay 恢复原值）
  *  2) 前 N 天胖尸·铁甲尸出场权重下调
- *  3) 破势：单回合打掉 ≥阈值最大生命 → 打断并眩晕
+ *  3) 破势：单回合打掉 ≥阈值最大生命 → 打断当前蓄力/重击，仅跳过本次行动（v5.4.13）
  *  4) 闪避 / 体力 / 巡逻队
  *  5) 战斗中随时切换 bag 内武器
  *  6) 首领全天可讨伐，地图 / 顶栏 / 行动栏都有标记与寻路
@@ -10085,9 +10097,11 @@ routeInfoText = function () {
     };
   }
 
-  /* ==================== 2b. 破势：单回合打掉 ≥35% 最大生命 → 打断并眩晕 ==================== */
+  /* ==================== 2b. 破势：单回合打掉 ≥35% 最大生命 → 破势打断 ==================== */
   /* 统计一个完整回合内玩家对当前敌人的累计实际扣血（含普攻 / 多段 / 追击 / 技能 / 底牌道具 / 反击 / 炮台）；
-     新回合以 cStartTurn 为界清零。达到 ceil(最大生命×35%) 即打断蓄力并令敌人下一次行动眩晕。 */
+     新回合以 cStartTurn 为界清零。达到 ceil(最大生命×35%) 即破势打断。
+     v5.4.13：破势 = 必定取消当前这次蓄力/重击，并仅跳过本回合这一次敌方行动；
+     不再借用可被覆盖/挣脱的普通眩晕层数，也不留下下回合眩晕。 */
   var turnBurst432 = { dmg: 0, broken: false };
   if (typeof cStartTurn === 'function') {
     var _cStartTurn432 = cStartTurn;
@@ -10133,10 +10147,11 @@ routeInfoText = function () {
             var need = Math.max(1, Math.ceil((cb.max || 0) * BURST.thresholdPct));
             if (!turnBurst432.broken && turnBurst432.dmg >= need) {
               turnBurst432.broken = true;
-              /* 2 层：本回合敌方行动先消耗 1 层（打断蓄力/重击），留 1 层让它下一回合继续眩晕 */
-              cb.stun = Math.max(cb.stun || 0, BURST.stunTurns || 0);
+              /* v5.4.13：独立的破势打断标记优先于普通眩晕与逃脱判定；本次行动结束后清零，只跳过一次 */
+              cb._burstBreak432 = true;
+              cb.stun = Math.max(cb.stun || 0, BURST.stunTurns || 1);
               cb.pendingHeavy = false;
-              cLog('💥 破势！本回合累计造成 ' + turnBurst432.dmg + ' 伤害（≥ 最大生命 ' + Math.round(BURST.thresholdPct * 100) + '%）—— ' + cb.name + ' 的动作被打断，下一回合眩晕');
+              cLog('💥 破势！本回合累计造成 ' + turnBurst432.dmg + ' 伤害（≥ 最大生命 ' + Math.round(BURST.thresholdPct * 100) + '%）—— ' + cb.name + ' 的蓄力/重击被打断，本回合无法行动');
             }
           }
         }
@@ -12073,7 +12088,7 @@ aside .rod{display:none}
     $('top').innerHTML =
       '<div class="brand">' +
         '<img class="brand-logo" src="assets/logo.webp" alt="明日将至" draggable="false">' +
-        '<span class="brand-copy"><b>明日将至</b><small>v5.4.12</small></span>' +
+        '<span class="brand-copy"><b>明日将至</b><small>v5.4.13</small></span>' +
       '</div>' +
       '<div class="day" title="当前是第几天"><span class="day-unit">第</span><b>' + pad2(st.day) + '</b><span class="day-unit">天</span>' + cycleHtml + '</div>' +
       '<div class="time" title="当前时间"><span class="sun">' + (st.hour < 18 ? '☀' : '☾') + '</span><b>' + fmtTime(st.hour) + '</b></div>' +
@@ -12823,7 +12838,7 @@ aside .rod{display:none}
 .v5-index .v423-codex-body small{color:#bbcbc4}
 .v5-index .v5-null{grid-column:1/-1;text-align:center}
 .v5-index footer span{color:#c9cdbb;font-size:13px}
-.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.12"]{border:4px double #bc924e;border-radius:9px}
+.panel:has(>.present),.panel[aria-label^="弹药匣"],.panel[aria-label="明日将至 · v5.4.13"]{border:4px double #bc924e;border-radius:9px}
 .panel:has(>.present) .present .v5-glyph,.receipt article .v5-glyph,.panel[aria-label^="弹药匣"] article .v5-glyph{background-color:#142b2c;border-radius:7px;box-shadow:0 1px 0 2px #4f3c25,0 6px 12px #34220f45;outline:1px solid #edce88;outline-offset:-4px}
 .panel:has(>.present) .present .v5-glyph{width:122px}
 .panel[aria-label^="弹药匣"]{width:min(680px,96vw)}
@@ -15261,7 +15276,7 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
     if (key === 'tide') {
       lines.push('潮汐壁垒：每回合最多被削减 ' + pct(cfgNum(t4, 'tideTurnLossCap', 0.34)) + '% 最大生命，溢出的伤害会被吸收。');
       lines.push('狂潮：生命降至 ' + pct(cfgNum(t4, 'tidePhase2At', 0.5)) + '% 后进入第二阶段，重击倍率 ×' + cfgNum(t4, 'tidePhase2Heavy', 2.3) + '。');
-      lines.push('挣脱：被眩晕后，每次行动前有 ' + pct(cfgNum(t4, 'tideTenacity', 0.55)) + '% 概率强行挣脱离场控制，但不会恢复已作废的蓄力。');
+      lines.push('挣脱：被普通眩晕后，每次行动前有 ' + pct(cfgNum(t4, 'tideTenacity', 0.55)) + '% 概率强行挣脱（不恢复已作废的蓄力）；「破势」打断必定生效，无法挣脱。');
       if (c._t422Tide) {
         var phase2 = c.hp <= c.max * cfgNum(t4, 'tidePhase2At', 0.5);
         lines.push('当前：' + (phase2 ? '第二阶段 · 狂潮' : '第一阶段') + ' · 本回合承伤上限 ' + Math.max(0, Math.round((c._turnStartHp || c.max || 0) * cfgNum(t4, 'tideTurnLossCap', 0.34))) + ' 点 · 已吸收 ' + Math.max(0, c._tideAbsorb || 0) + ' 点');
@@ -15279,7 +15294,7 @@ compact.addEventListener('change',()=>{const root=document.querySelector('.panel
         lines.push('深渊侵蚀：每次命中你叠加 1 层（上限 ' + cfgNum(c4, 'abyssErosionMax', 4) + '），每层使你受到的伤害 +' + pct(cfgNum(c4, 'abyssErosionTaken', 0.05)) + '%，并让它回复自身最大生命 ' + pct(cfgNum(c4, 'abyssErosionHeal', 0.02)) + '% × 层数；你未命中时掉 1 层。');
         lines.push('当前：侵蚀 ' + ero + ' / ' + cfgNum(c4, 'abyssErosionMax', 4) + ' 层 · 你受伤 +' + pct(cfgNum(c4, 'abyssErosionTaken', 0.05) * ero) + '%');
       }
-      lines.push('高阶霸体：每回合最多被削减 ' + pct(cfgNum(P4, 'apexTurnLossCap', 0.28)) + '% 最大生命；眩晕后每次行动前有 ' + pct(cfgNum(P4, 'apexTenacity', 0.54)) + '% 概率强行挣脱（不恢复已作废的蓄力）。');
+      lines.push('高阶霸体：每回合最多被削减 ' + pct(cfgNum(P4, 'apexTurnLossCap', 0.28)) + '% 最大生命；被普通眩晕后每次行动前有 ' + pct(cfgNum(P4, 'apexTenacity', 0.54)) + '% 概率强行挣脱（不恢复已作废的蓄力）；「破势」打断必定生效，无法挣脱。');
       if (typeof st !== 'undefined' && st && st.route === 'jixie') lines.push('机械克制：你的护盾每回合回复量 −' + pct(cfgNum(P4, 'apexShieldRegenCut', 0.85)) + '%，但护盾可吸收的伤害 +' + pct(cfgNum(P4, 'apexShieldDamageBonus', 0.05)) + '%。');
     } else if ((key === 'mechlord' || key === 'abyss') && (c._apex40 || m.elite40)) {
       lines.push('当前遭遇尚未激活高阶霸体与超载 / 侵蚀机制，只保留基础数值、护甲与通用意图。');
